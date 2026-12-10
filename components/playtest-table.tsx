@@ -78,6 +78,13 @@ function isSavedGame(value: unknown): value is SavedGame {
   );
 }
 
+function formatCardFront(front: string): string {
+  return front.replace(
+    /\s+(?=(?:Stage 1 Character|Setting|Present|Call|Situation|On success|On failure|Requires|Echo):)/g,
+    "\n",
+  );
+}
+
 function shuffle<T,>(items: T[]): T[] {
   const shuffled = [...items];
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
@@ -87,13 +94,15 @@ function shuffle<T,>(items: T[]): T[] {
   return shuffled;
 }
 
-function initialDrawPiles(decks: Deck[]): Record<string, string[]> {
-  return Object.fromEntries(decks.map((deck) => [deck.id, deck.cards.map((card) => card.id)]));
+function shuffledDrawPiles(decks: Deck[]): Record<string, string[]> {
+  return Object.fromEntries(
+    decks.map((deck) => [deck.id, shuffle(deck.cards.map((card) => card.id))]),
+  );
 }
 
 export function PlaytestTable({ decks }: { decks: Deck[] }) {
   const [activeDeckId, setActiveDeckId] = useState(decks[0]?.id ?? "");
-  const [drawPiles, setDrawPiles] = useState(() => initialDrawPiles(decks));
+  const [drawPiles, setDrawPiles] = useState(() => shuffledDrawPiles(decks));
   const [tableCards, setTableCards] = useState<TableCard[]>([]);
   const [characters, setCharacters] = useState<CharacterToken[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -113,7 +122,7 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
         const parsed: unknown = JSON.parse(saved);
         if (!isSavedGame(parsed)) throw new Error("Saved table data has an unexpected format.");
 
-        const pileState = initialDrawPiles(decks);
+        const pileState = shuffledDrawPiles(decks);
         for (const deck of decks) {
           const knownCards = new Set(deck.cards.map((card) => card.id));
           const remaining = parsed.drawPiles[deck.id];
@@ -126,8 +135,11 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
         setDrawPiles(pileState);
         setTableCards(parsed.tableCards);
         setCharacters(parsed.characters);
+      } else {
+        setDrawPiles(shuffledDrawPiles(decks));
       }
     } catch (reason) {
+      setDrawPiles(shuffledDrawPiles(decks));
       setMessage(reason instanceof Error ? reason.message : "Could not restore the saved table.");
     } finally {
       setLoaded(true);
@@ -225,14 +237,14 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
   }
 
   function resetTable() {
-    if (!window.confirm("Reset the whole table? This clears all cards and characters and restores every deck to its original order.")) {
+    if (!window.confirm("Reset the whole table? This clears all cards and characters and shuffles every deck.")) {
       return;
     }
     setActiveDeckId(decks[0]?.id ?? "");
-    setDrawPiles(initialDrawPiles(decks));
+    setDrawPiles(shuffledDrawPiles(decks));
     setTableCards([]);
     setCharacters([]);
-    setMessage("Table reset. All decks are back to their original order.");
+    setMessage("Table reset. Every deck has been shuffled.");
   }
 
   function startDrag(event: PointerEvent<HTMLElement>, itemId: string, itemType: DragState["itemType"]) {
@@ -368,7 +380,7 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
                   <div className="card-ornament"><span /><span /><span /></div>
                   <div className="card-copy">
                     <h2>{card.name}</h2>
-                    <p>{card.front}</p>
+                    <p>{formatCardFront(card.front)}</p>
                   </div>
                   <div className="card-bottomline">DECK &amp; LORE</div>
                 </div>
@@ -449,8 +461,8 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
         <button
           className="tool-button reset-tool"
           onClick={resetTable}
-          title="Reset table and restore every deck"
-          aria-label="Reset table and restore every deck"
+          title="Reset table and shuffle every deck"
+          aria-label="Reset table and shuffle every deck"
         >
           <RotateCcw size={16} />
           <span>Reset</span>

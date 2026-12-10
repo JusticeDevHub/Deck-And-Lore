@@ -243,6 +243,7 @@ button:disabled { cursor: not-allowed; }
   color: #69756a;
   font-size: clamp(10px, .92vw, 12px);
   line-height: 1.55;
+  white-space: pre-line;
 }
 .card-bottomline {
   padding-top: 8px;

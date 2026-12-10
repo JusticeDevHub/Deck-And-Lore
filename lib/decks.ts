@@ -16,8 +16,8 @@ function displayName(fileName: string): string {
   if (!match) return title;
   const order = Number(match[1]);
   if (order >= 1 && order <= 8) return `Stage ${order}: ${title}`;
-  if (slug === "09-known-lands") return "Known Lands";
-  if (slug === "10-the-wilds") return "The Wilds";
+  if (slug === "09-environment-setting") return "Environment: Setting";
+  if (slug === "10-environment-feature") return "Environment: Feature";
   return title;
 }
 

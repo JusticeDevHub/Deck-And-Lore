@@ -1,11 +1,61 @@
 name,front
-"The Glass That Never Dries","Setting: Closing time at Margot's inn, rain ticking against the shutters. Present: Margot and the guild collector. Situation: The collector pours clipped coins onto the bar and demands the difference before anyone leaves. Requires: Words or Coin. Echo: A player with a Debt or Secrets Motive may reveal it."
-"The Broken Market Bell","Setting: Morning market beneath the town's cracked bell. Present: The watch captain and the blacksmith. Situation: The bell breaks loose, pinning a stallkeeper beneath its timber mount as the crowd surges. Requires: Steel or Wild. Echo: A player with a Protection or Justice Motive may reveal it."
-"The Last Ferry","Setting: The dusk crossing, loaded with winter stores. Present: The ferryman and the young thief. Situation: A frayed cable parts; the ferry swings toward the weir while a strongbox slides toward the water. Requires: Wild or Steel. Echo: A player with a Debt or Protection Motive may reveal it."
-"The Reversed Boundary Stone","Setting: The village shrine, where two families have brought harvest oaths. Present: The shrine keeper and the traveling scholar. Situation: A boundary stone stands between their offerings, freshly uprooted and reversed; each family claims it proves ownership. Requires: Lore or Words. Echo: A player with a Justice or Secrets Motive may reveal it."
-"The Sword Before the Plow","Setting: The smithy during the noon rush. Present: The blacksmith and the watch captain. Situation: The blacksmith has forged a fine sword for the captain, but the farmer whose plow was promised a month ago has just returned. Requires: Steel or Words. Echo: A player with a Duty or Justice Motive may reveal it."
-"The Missing Household","Setting: A public reading of the winter census outside the guildhall. Present: The guild collector and the traveling scholar. Situation: A household has been left off the grain roll; the clerk offers to restore it if someone first pays its arrears. Requires: Coin or Lore. Echo: A player with a Debt or Justice Motive may reveal it."
-"The Unclaimed Coat","Setting: Margot's taproom after a merchants' supper. Present: Margot and the young thief. Situation: A merchant leaves wearing the wrong coat; the remaining coat holds private letters and a child's glove, and its owner demands a public search. Requires: Shadow or Words. Echo: A player with a Secrets or Protection Motive may reveal it."
-"The Millrace","Setting: The mill above a flooded herb garden. Present: The miller and the herbalist. Situation: The mill wheel will not stop, and its belt is dragging the herbalist's drying racks toward the race. Requires: Wild or Steel. Echo: A player with a Protection or Duty Motive may reveal it."
-"The Dog Beneath the Altar","Setting: Evening prayer at the shrine. Present: The shrine keeper and the watch captain. Situation: A frightened dog crouches beneath the altar with a stolen purse; its owner is absent, and the purse's owner demands immediate punishment. Requires: Wild or Words. Echo: A player with a Justice or Protection Motive may reveal it."
-"Supper for Twelve","Setting: Margot's inn, where a wedding feast has taken shelter from its flooded hall. Present: Margot, the shrine keeper, and the guild collector. Situation: There are places for eight and guests for twelve, and both families expect the collector's empty chair to belong to them. Requires: Words or Coin. Echo: A player with a Family or Debt Motive may reveal it."
+"The Miller's Jammed Wheel","Stage 1 Character: Generate a village miller; give them a name and one memorable detail.
+
+At sunrise, the mill wheel groaned, shuddered, and stopped. A flour-dusted miller glanced at the sacks piling by the door. “If I cannot free the wheel before noon, the village will have no flour. Will you help?”
+
+On success: The wheel turns, and the miller can finish the day's work.
+On failure: The belt snaps, but the grain can still be carried by hand."
+"The Shepherd's Lost Lamb","Stage 1 Character: Generate a village shepherd; give them a name and one memorable detail.
+
+On a grassy hill, a lamb has wedged itself among thorny brambles. The shepherd kneels nearby, trying not to frighten it. “The flock is moving on. Can you help me bring the little one back?”
+
+On success: The lamb is safely returned to the flock.
+On failure: The flock starts down the hill, and the shepherd must gather them before searching again."
+"The Inn's Leaky Roof","Stage 1 Character: Generate an innkeeper; give them a name and one memorable detail.
+
+Rain taps at the windows of a roadside inn. A loose roof tile lets water drip onto a guest's bed, and the innkeeper looks up at the darkening sky. “Could you help me patch that before the room floods?”
+
+On success: The room stays dry, and the innkeeper thanks you with a warm meal.
+On failure: The bedding is soaked, so the innkeeper moves the guest into the common room."
+"The Stuck Village Gate","Stage 1 Character: Generate a village gatekeeper; give them a name and one memorable detail.
+
+As evening settles over the village, the wooden gate jams halfway shut. The gatekeeper braces a shoulder against it, but the old hinges will not move. “Will you lend me a hand before nightfall?”
+
+On success: The gate closes and latches.
+On failure: It stays open, so the gatekeeper asks neighbors to take turns keeping watch."
+"The Herb Basket in the Wind","Stage 1 Character: Generate an herb-gatherer; give them a name and one memorable detail.
+
+A gust sweeps through a garden, scattering herbs across the path just as rain begins to fall. The herb-gatherer hurries after them. “These are for tonight's remedies. Help me gather what we can?”
+
+On success: The herbs are gathered before the rain.
+On failure: Some are spoiled, and the herb-gatherer must find replacements tomorrow."
+"The Loose Ferry Oar","Stage 1 Character: Generate a village ferryperson; give them a name and one memorable detail.
+
+Halfway across a quiet river, an oar slips from its lock. The ferryperson catches the rope and calls across the rocking boat, “Can you secure the oar before we drift downstream?”
+
+On success: The oar is secured, and the boat reaches the landing.
+On failure: The boat drifts to a muddy bank, where the ferryperson needs help pushing it free."
+"The Overturned Handcart","Stage 1 Character: Generate a village blacksmith; give them a name and one memorable detail.
+
+Beside the blacksmith's workshop, a coal cart has tipped over and blocked the door. The blacksmith sets down a hammer with a sigh. “I need to get inside before the forge cools. Could you help me right the cart?”
+
+On success: The cart is righted, and the coal is saved.
+On failure: The cart is moved, but some coal spills into the mud."
+"The Misdelivered Parcel","Stage 1 Character: Generate a young parcel runner; give them a name and one memorable detail.
+
+Along the market lane, a parcel sits at the wrong doorstep. Its label has blurred in the rain, and the young runner looks worried. “I promised it would arrive today. Can you help me find its owner?”
+
+On success: The parcel reaches the right home before the market closes.
+On failure: The owner has gone home, and the runner promises to try again tomorrow."
+"The Unreadable Map","Stage 1 Character: Generate a traveling mapmaker; give them a name and one memorable detail.
+
+Rain has blurred the ink on a map spread across a shaded table. The mapmaker traces a fading line with one finger. “I know this path, but the landmarks are gone. Will you help me piece the route together?”
+
+On success: The route is clear, and the mapmaker sets out with confidence.
+On failure: The map remains uncertain, so the mapmaker decides to ask directions along the way."
+"The Shrine's Stubborn Door","Stage 1 Character: Generate a village shrine-keeper; give them a name and one memorable detail.
+
+Just before the evening gathering, the shrine's wooden door sticks fast in the damp. The shrine-keeper tests the swollen frame, careful not to break it. “Could you help me open it before everyone arrives?”
+
+On success: The door opens quietly, and the gathering begins on time.
+On failure: The door opens with a loud crack, and everyone inside turns to look."

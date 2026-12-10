@@ -29,13 +29,13 @@ These pillars are non-negotiable.
 
 The game follows an eight-stage hero's journey, closely related to Dan Harmon's Story Circle. Eight color-coded Stage decks are laid in a row; the box insert is the map. One card is drawn blind and shared from each Stage deck. Players never select the Stage card.
 
-**Digital playtest prototype:** Use eight Stage decks of 10 cards each and two Environment decks of 15 cards each: **Known Lands** before the threshold and **The Wilds** from Stage 3 onward. This is a 110-card, 10-deck starting set; counts and content are provisional for tuning.
+**Digital playtest prototype:** Use eight Stage decks of 10 cards each, two Environment decks of 15 cards each (**Environment: Setting** and **Environment: Feature**), and three hand-card decks of 20 cards each (**Common**, **Rare**, and **Mythical**). Draw one card from each Environment deck to create a shared setting. This is a 170-card, 13-deck starting set; counts and content are provisional for tuning.
 
 | # | Stage | Reveal on entry | Function |
 |---|---|---|---|
-| 1 | The Ordinary World | Look layer, free | Establishes the scene; draw an Environment card. |
+| 1 | The Ordinary World | Look layer, free | Establishes the scene; draw one card from each Environment deck. |
 | 2 | The Call to Adventure | None | The Call cannot be refused. Refusal advances Doom, but the Call still happens. |
-| 3 | The Mentor & The Threshold | Profession layer | A Mentor NPC grants a shared ability; the Environment deck shifts to “wild.” |
+| 3 | The Mentor & The Threshold | Profession layer | A Mentor NPC grants a shared ability; the journey crosses the threshold. |
 | 4 | The Road of Trials | None | All probes and situations gain +1 Difficulty from this stage onward. |
 | 5 | The Discovery | Trauma layer | The situation reframes the quest; one player chooses who must reveal a Motive. |
 | 6 | The Ordeal | Agenda layer and The Turn | Reveal all remaining Motives. The most-Escalated character becomes the Antagonist. |
@@ -96,7 +96,7 @@ Layer revelation follows the journey clock and is automatic at stage entry. Ther
 
 #### The Drowned Courier
 
-A Stage 2 Call card and the quest's recurring spine: a body and a sealed letter bearing a noble sigil.
+An optional messenger encounter from an earlier draft, no longer the fixed spine of Stage 2.
 
 #### The Disgraced Knight
 
@@ -104,7 +104,7 @@ A Motive card. Its trigger is the appearance of a noble sigil, which the player 
 
 #### Oathkeeper
 
-**Weapon · Steel · Relic ◆◆◆**  
+**Weapon · Steel · Mythical ◆◆◆**
 +2 at all times; once per game, treat one failed roll as 10+.
 
 #### The Greymaw Pack
@@ -119,7 +119,7 @@ Every situation uses the same mechanic:
 
 Any approach may be attempted bare. A Requires line grants a bonus; it is never a gate.
 
-Base Difficulty is 8. It increases by 1 from Stage 4 and by another 1 at the Ordeal, reaching 10 at Stage 6. Disposition and Environment modifiers may also apply.
+Base Difficulty is 8. It increases by 1 from Stage 4 and by another 1 at the Ordeal, reaching 10 at Stage 6. Disposition modifiers may also apply.
 
 ### Working band interpretation
 
@@ -139,9 +139,9 @@ This produces the authored bands at each standard Difficulty:
 
 ### Outcomes
 
-- **Full success:** Draw one common item through 3-pick-1.
+- **Any success:** Draw one Rare card, with a maximum of one Rare earned per stage.
 - **Success with cost:** Draw an Event card and apply it. If a Right Tool was committed, treat the result as a full success instead.
-- **Failure:** Apply the Failure Event, attach an Escalation to the most-involved character, and advance Doom by 1.
+- **Failure:** Lose the committed hand card, apply the Failure Event, attach an Escalation to the most-involved character, and advance Doom by 1.
 
 ### The six tags
 
@@ -159,7 +159,7 @@ All player cards share one pool with three types and three rarities.
 
 - **Types:** Abilities, Items, Weapons. Types provide flavor.
 - **Tags:** Steel, Words, Shadow, Lore, Coin, Wild. Tags provide mechanics.
-- **Rarities:** Common ◆, Rare ◆◆, Relic ◆◆◆. Rarity establishes the power ceiling.
+- **Rarities:** Common ◆, Rare ◆◆, Mythical ◆◆◆. Rarity establishes the power ceiling.
 
 ### Card anatomy
 
@@ -175,21 +175,20 @@ There is no keyword vocabulary. Effects are plain sentences interpreted by the t
 
 ### Acquisition and pacing
 
-- Each player starts with two commons.
-- Commons flow from full successes.
-- Rares are milestone-earned, with a maximum of one per stage. Sources include clean exits, won Agenda disputes, fully revealed stacks, and allied NPC gifts.
-- Relics are earned only through fulfilled Agendas. Draw two and keep one; the table helps interpret the match.
+- Each player starts with two Commons.
+- A success allows a Rare draw, with a maximum of one Rare earned per stage.
+- Mythicals are exceptional rewards for major story milestones, such as a fulfilled Agenda; draw two and keep one.
 - Trading between players is free.
 
-Target composition is approximately 40 commons, 20 rares, and 12 relics. Commons have rough tag parity, skewed slightly against the journey's demands. Relics span all three types and count as wild tag.
+The playtest hand decks contain 20 cards each: 20 Commons, 20 Rares, and 20 Mythicals. Commons are everyday tools and imperfect gear; Rares offer distinctive weapons, summons, abilities, and items; Mythicals are exceptional, story-shaping versions of those effects.
 
 ## 7. The Draw Law
 
-> **World draws are blind and shared. Personal draws are 3-pick-1, with rejects placed on the bottom of the deck.**
+> **World draws are blind and shared. Personal draws are made from the relevant hand deck.**
 
 - **Blind and shared:** Stage cards, Environment cards, Events, and Escalations.
-- **3-pick-1:** Items and Motives.
-- **2-pick-1:** Relics.
+- **Hand cards:** Start with two Commons; success allows a Rare draw; major milestones can award Mythicals.
+- **3-pick-1:** Motives.
 
 An optional variant splits personal cards into Ability, Item, and Weapon piles, adding a “which pile?” decision. Test the unified pool first.
 
@@ -263,11 +262,11 @@ The finale has three beats:
 2. **The Clash**
 3. **The Choice**
 
-The party rolls once per beat. Resolve powers and relics fire. The Antagonist, including a villain player character, spends Escalations for +1 per beat.
+The party rolls once per beat. Resolve powers and Mythical cards fire. The Antagonist, including a villain player character, spends Escalations for +1 per beat.
 
 **Finale Difficulty:** 10 + the Antagonist's Escalations.
 
-Party power comes from 2d6, rare cards worth approximately +2–3, fulfilled Agenda Resolve powers worth +2 each, and relics. One fulfilled Agenda should leave the party just short; two or three should produce an earned climax.
+Party power comes from 2d6, Rare cards worth approximately +2–3, fulfilled Agenda Resolve powers worth +2 each, and Mythical cards. One fulfilled Agenda should leave the party just short; two or three should produce an earned climax.
 
 The finale is a tug-of-war between accumulated harm and accumulated meaning. Read the ending from the cards on the table; dice execute the verdict rather than replacing it. The great relic weapon is earned by completing an arc, not bought.
 
@@ -277,15 +276,9 @@ After the final beat, each player answers the epilogue prompt:
 
 ## 11. Environment Cards
 
-The digital playtest prototype splits environments into two 15-card decks. **Known Lands** covers the more peaceful, familiar places before crossing the threshold (Stages 1–2); **The Wilds** covers dramatic, dangerous places from Stage 3 onward. Draw one environment blind and share it with the table at stage entry. These prototype names and counts are provisional.
+The digital playtest prototype uses two 15-card decks: **Environment: Setting** and **Environment: Feature**. Draw one card blind from each and combine them into a shared environment. The Setting paints a vivid, broad picture of a place; the Feature adds something specific, such as the people who live there, a custom, a landmark, or an unusual presence. These decks are used throughout the journey, with no threshold-based switch.
 
-Each Environment may contain:
-
-- **Atmosphere:** Tag Difficulty shifts, such as “Exposed: Shadow +1.”
-- **Feature:** A fiction hook, such as a worn milestone that Lore may read.
-- **Spirit of the place:** A local rule, such as “The first Summon played here gains +1.”
-
-Environments should remain load-bearing through people, weather, and old stones—not monsters. There is no creature deck.
+Environment cards create atmosphere and invite the players to imagine the rest of the place. They do not add difficulty modifiers or local rules. Features should combine freely with any Setting; there is no creature deck.
 
 ## 12. Creatures: Summons Only
 
@@ -299,7 +292,7 @@ Ability cards with “Summon:” text create temporary characters.
 - Each summon has a Nature line.
 - Violating its Nature causes an Escalation. It then remains in the world and is eligible for The Turn.
 
-A wronged summon is a first-class emergent Antagonist. Relic summons, such as an ancestral wolf-spirit earned through a fulfilled arc, are permanent and have a once-per-game effect.
+A wronged summon is a first-class emergent Antagonist. Mythical summons, such as an ancestral wolf-spirit earned through a fulfilled arc, are permanent and have a once-per-game effect.
 
 ## 13. Player-Count Scaling
 
@@ -349,203 +342,37 @@ The full vision contains approximately 300–350 cards.
 | Component | Count | Notes |
 |---|---:|---|
 | Stage decks | 80 in the prototype; 80–96 base target | Eight decks of 10 cards in the prototype; 10–12 per deck in the base game, 160 in deluxe. |
-| Environment decks | 30 in the prototype | 15 Known Lands and 15 The Wilds; shared blind draws. |
+| Environment decks | 30 in the prototype | 15 Settings and 15 Features; draw one from each for a shared environment. |
 | Authored cast | Approximately 56 | About 14 characters with four layers each. |
 | Generative NPC pools | Approximately 40 | Optional Look, Trauma, and Agenda draws. |
 | Motive deck | Approximately 20 | Double-sided; roughly one-third beginner-marked. |
-| Personal commons | 40 | Abilities, Items, and Weapons. |
-| Personal rares | 20 | Maximum one earned per stage. |
-| Personal relics | 12 | Earned through fulfilled Agendas. |
+| Common hand cards | 20 | Everyday tools and imperfect gear. |
+| Rare hand cards | 20 | Weapons, summons, abilities, and rare items; at most one earned per stage. |
+| Mythical hand cards | 20 | Exceptional, story-shaping items and abilities earned at milestones. |
 | Event deck | Approximately 30 | Act-breaks, Failure Events, and Escalations; includes The Turn. |
 | Other components | — | Two six-sided dice, eight-space Doom track, and Escalation tokens. |
 
 ## 17. Draft Stage 1 Deck: The Ordinary World
 
-### Shared rules text
+Each of the ten Stage 1 cards presents one familiar, low-stakes challenge involving a single generated character. Give the character a name and one memorable detail; carry that same character into Stage 2. Resolve the challenge with one roll and use the card's success or failure text for the immediate outcome. Success and failure also follow the standard hand-card rules.
 
-**On entering:** Draw one Environment card. Reveal the Look layers of all characters present. This is free.
+**On entering:** Draw one card from each Environment deck and reveal the Look layers of all characters present. This is free.
 
-**Requires:** Listed tags grant the Right Tool bonus; they never prevent another approach.
+**Exit:** After resolving the challenge, the featured character is the group's connection to Stage 2: they bring or endorse the randomly drawn Call and ask the players to act. The Stage 1 result can affect their mood or willingness to help, but does not determine which Stage 2 card is drawn.
 
-**Exit:** Resolve the situation with one challenge roll, then proceed to Stage 2.
-
-Supporting-role names are provisional until the fixed cast conflict web is complete.
-
-### 1. The Glass That Never Dries
-
-**Setting:** Closing time at Margot's inn. Rain ticks against the shutters.  
-**Present:** Margot, the guild collector.  
-**Situation:** The collector pours clipped coins onto the bar and demands the difference before anyone leaves.  
-**Requires:** Words or Coin.  
-**Echo:** One player with a **Debt or Secrets** Motive may reveal it.
-
-### 2. The Broken Market Bell
-
-**Setting:** Morning market beneath the town's cracked bell.  
-**Present:** The watch captain, the blacksmith.  
-**Situation:** The bell breaks loose, pinning a stallkeeper beneath its timber mount as the crowd surges.  
-**Requires:** Steel or Wild.  
-**Echo:** One player with a **Protection or Justice** Motive may reveal it.
-
-### 3. The Last Ferry
-
-**Setting:** The dusk crossing, loaded with winter stores.  
-**Present:** The ferryman, the young thief.  
-**Situation:** A frayed cable parts; the ferry swings toward the weir while a strongbox slides toward the water.  
-**Requires:** Wild or Steel.  
-**Echo:** One player with a **Debt or Protection** Motive may reveal it.
-
-### 4. The Reversed Boundary Stone
-
-**Setting:** The village shrine, where two families have brought harvest oaths.  
-**Present:** The shrine keeper, the traveling scholar.  
-**Situation:** A boundary stone stands between their offerings, freshly uprooted and reversed; each family claims it proves ownership.  
-**Requires:** Lore or Words.  
-**Echo:** One player with a **Justice or Secrets** Motive may reveal it.
-
-### 5. The Sword Before the Plow
-
-**Setting:** The smithy during the noon rush.  
-**Present:** The blacksmith, the watch captain.  
-**Situation:** The blacksmith has forged a fine sword for the captain, but the farmer whose plow was promised a month ago has just returned.  
-**Requires:** Steel or Words.  
-**Echo:** One player with a **Duty or Justice** Motive may reveal it.
-
-### 6. The Missing Household
-
-**Setting:** A public reading of the winter census outside the guildhall.  
-**Present:** The guild collector, the traveling scholar.  
-**Situation:** A household has been left off the grain roll; the clerk offers to restore it if someone first pays its arrears.  
-**Requires:** Coin or Lore.  
-**Echo:** One player with a **Debt or Justice** Motive may reveal it.
-
-### 7. The Unclaimed Coat
-
-**Setting:** Margot's taproom after a merchants' supper.  
-**Present:** Margot, the young thief.  
-**Situation:** A merchant leaves wearing the wrong coat; the remaining coat holds private letters and a child's glove, and its owner demands a public search.  
-**Requires:** Shadow or Words.  
-**Echo:** One player with a **Secrets or Protection** Motive may reveal it.
-
-### 8. The Millrace
-
-**Setting:** The mill above a flooded herb garden.  
-**Present:** The miller, the herbalist.  
-**Situation:** The mill wheel will not stop, and its belt is dragging the herbalist's drying racks toward the race.  
-**Requires:** Wild or Steel.  
-**Echo:** One player with a **Protection or Duty** Motive may reveal it.
-
-### 9. The Dog Beneath the Altar
-
-**Setting:** Evening prayer at the shrine.  
-**Present:** The shrine keeper, the watch captain.  
-**Situation:** A frightened dog crouches beneath the altar with a stolen purse; its owner is absent, and the purse's owner demands immediate punishment.  
-**Requires:** Wild or Words.  
-**Echo:** One player with a **Justice or Protection** Motive may reveal it.
-
-### 10. Supper for Twelve
-
-**Setting:** Margot's inn, where a wedding feast has taken shelter from its flooded hall.  
-**Present:** Margot, the shrine keeper, the guild collector.  
-**Situation:** There are places for eight and guests for twelve, and both families expect the collector's empty chair to belong to them.  
-**Requires:** Words or Coin.  
-**Echo:** One player with a **Family or Debt** Motive may reveal it.
+The ten situations are **The Miller's Jammed Wheel**, **The Shepherd's Lost Lamb**, **The Inn's Leaky Roof**, **The Stuck Village Gate**, **The Herb Basket in the Wind**, **The Loose Ferry Oar**, **The Overturned Handcart**, **The Misdelivered Parcel**, **The Unreadable Map**, and **The Shrine's Stubborn Door**. Full card text is in `data/decks/01-the-ordinary-world.csv`.
 
 ## 18. Draft Stage 2 Deck: The Call to Adventure
 
-All Stage 2 variants preserve the drowned courier and sealed noble letter as the shared story spine. This ensures that Margot's sigil and the Disgraced Knight Motive remain relevant in every session.
-
-### Shared connective line
-
-> The ordinary world gives way.
-
-### Shared rules text
+Stage 2 is a random Call to Adventure, independent of the Stage 1 situation. No card assumes a particular Stage 1 challenge or outcome. The featured Stage 1 character brings or endorses the call, so any Stage 1 card can lead into any Stage 2 card.
 
 **On entering:** Reveal no additional character layers.
 
-**The Call:** The drowned courier carries a sealed letter bearing a noble sigil. Its destination is plainly written. Deliver it. This Call cannot be refused: refusal advances Doom by 1, and the party must still follow the letter's road.
+**The Call:** The request cannot be refused. Refusal advances Doom by 1, and the party still proceeds toward the call.
 
-**Exit:** Resolve the situation with one challenge roll. Whatever the result, the party proceeds with the letter.
+**Resolution:** Each card gives the party a concrete obstacle or problem to face as they answer the call. Resolve it with one challenge roll; the result shapes the journey but does not cancel the call.
 
-### 1. The Drowned Courier
-
-**Setting:** The riverbank at dawn, where a body has caught in the reeds.  
-**Present:** The ferryman, the watch captain.  
-**Situation:** The captain orders the body and letter taken to the guildhall as evidence while the current begins stripping away the bank.  
-**Requires:** Words or Wild.  
-**Echo:** One player with a **Duty or Secrets** Motive may reveal it.
-
-### 2. The Empty Saddle
-
-**Setting:** The courier's sweating horse stands beside the road; its rider lies beneath it, one boot caught in a stirrup.  
-**Present:** The blacksmith, the young thief.  
-**Situation:** The horse bolts whenever anyone approaches, and the courier's sealed letter case is still strapped to the saddle.  
-**Requires:** Wild or Shadow.  
-**Echo:** One player with a **Protection or Freedom** Motive may reveal it.
-
-### 3. The Toll of the Dead
-
-**Setting:** The old bridge, where an impromptu funeral party has stopped.  
-**Present:** The guild collector, the ferryman.  
-**Situation:** The collector claims the courier's possessions against an unpaid debt and holds out a hand for the letter.  
-**Requires:** Coin or Words.  
-**Echo:** One player with a **Debt or Duty** Motive may reveal it.
-
-### 4. Ink in the Rain
-
-**Setting:** An open road beneath a downpour, the courier's body sheltered under a tilted cart.  
-**Present:** The traveling scholar, the shrine keeper.  
-**Situation:** Rain threatens the courier's other deliveries while the surrounding travelers demand to know whether their own letters died with him.  
-**Requires:** Lore or Shadow.  
-**Echo:** One player with a **Knowledge or Duty** Motive may reveal it.
-
-### 5. The Wake at Margot's Inn
-
-**Setting:** The courier lies beneath a clean sheet while neighbors bring candles and weak beer.  
-**Present:** Margot, the guild collector.  
-**Situation:** A drunken mourner recognizes the noble sigil and loudly toasts the house's return, turning the wake into an argument.  
-**Requires:** Words or Shadow.  
-**Echo:** One player with a **Secrets or Duty** Motive may reveal it.
-
-### 6. A Knock After Closing
-
-**Setting:** Margot's darkened inn, hours after the last customers left.  
-**Present:** Margot, the watch captain.  
-**Situation:** Children leave the courier's body on the doorstep; the captain orders the doors opened, and someone inside bolts them.  
-**Requires:** Shadow or Words.  
-**Echo:** One player with a **Protection or Duty** Motive may reveal it.
-
-### 7. The Procession at the Gate
-
-**Setting:** Market Street, rapidly filling with mourners.  
-**Present:** The shrine keeper, the watch captain.  
-**Situation:** Mourners carry the body toward the shrine while the captain orders closed the gate leading toward the letter's destination.  
-**Requires:** Words or Steel.  
-**Echo:** One player with a **Duty or Freedom** Motive may reveal it.
-
-### 8. The Other Envelope
-
-**Setting:** The guildhall steps, where the courier's belongings are laid out beneath an oilcloth.  
-**Present:** The traveling scholar, the guild collector.  
-**Situation:** A second envelope slips from the courier's boot, unsealed and addressed only to “the heir”; everyone sees it before the scholar can cover it.  
-**Requires:** Lore or Shadow.  
-**Echo:** One player with a **Secrets or Knowledge** Motive may reveal it.
-
-### 9. The Ferryman's Recognition
-
-**Setting:** The ferry landing, with the river rising against its pilings.  
-**Present:** The ferryman, the shrine keeper.  
-**Situation:** The ferryman recognizes the courier as someone who once saved his life and refuses to move the body until proper burial rites are promised.  
-**Requires:** Wild or Words.  
-**Echo:** One player with a **Duty or Debt** Motive may reveal it.
-
-### 10. The Sigil Recognized
-
-**Setting:** The town gate, where the courier's letter is being entered in the watch ledger.  
-**Present:** Margot, the watch captain, the guild collector.  
-**Situation:** Margot sees the sigil and drops her glass; the captain orders everyone searched as the collector reaches for the letter.  
-**Requires:** Shadow or Words.  
-**Echo:** One player with a **Secrets or Family** Motive may reveal it.
+The ten calls are **The Dark Signal**, **The Missing Caravan**, **The Rising River**, **The Stranger's Destination**, **The Empty Watchpost**, **The Bell Beyond the Woods**, **The Fallen Pass**, **Medicine for the Far Village**, **Ash on the Wind**, and **The Missing Guide**. Full card text is in `data/decks/02-the-call-to-adventure.csv`.
 
 ## 19. Rules Decisions Still to Confirm
 
@@ -555,11 +382,11 @@ All Stage 2 variants preserve the drowned courier and sealed noble letter as the
 
 ## 20. Open Work
 
-1. ~~Draft Stage 1 and Stage 2 deck contents.~~ Initial ten-card drafts are included above; playtesting and revision remain.
+1. ~~Draft Stage 1 and Stage 2 deck contents.~~ Ten-card drafts are in the corresponding CSV decks; playtesting and revision remain.
 2. Build the approximately 14-character cast conflict web, including archetypes, layers, Knacks, Echo categories, foil pairs, and likely Antagonist paths.
 3. Write the Event deck: act-breaks for Stages 3–8, approximately 15 Failure Events, and approximately six Escalation types.
-4. Create item lists by tag, 10–12 summons, and 12 relics spanning all three types.
+4. Expand the hand-card pools with more items by tag, 10–12 summons, and additional Mythical cards spanning all three types.
 5. Write 20 Motive cards with triggers, reveal scripts, conflict tags, fulfillment conditions, and Resolve backs.
 6. Write the one-page rulebook.
 7. Build an index-card playtest kit and run at least 20 sessions of blind deck draws. Tune Doom, finale math, rare pacing, and tag distribution.
-8. Prepare the art and manufacturing plan: deluxe Stage depth, relic foils, and the eight-deck box-insert layout.
+8. Prepare the art and manufacturing plan: deluxe Stage depth, Mythical foils, and the deck-box layout.
