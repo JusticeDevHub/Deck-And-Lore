@@ -29,6 +29,8 @@ These pillars are non-negotiable.
 
 The game follows an eight-stage hero's journey, closely related to Dan Harmon's Story Circle. Eight color-coded Stage decks are laid in a row; the box insert is the map. One card is drawn blind and shared from each Stage deck. Players never select the Stage card.
 
+**Digital playtest prototype:** Use eight Stage decks of 10 cards each and two Environment decks of 15 cards each: **Known Lands** before the threshold and **The Wilds** from Stage 3 onward. This is a 110-card, 10-deck starting set; counts and content are provisional for tuning.
+
 | # | Stage | Reveal on entry | Function |
 |---|---|---|---|
 | 1 | The Ordinary World | Look layer, free | Establishes the scene; draw an Environment card. |
@@ -49,7 +51,7 @@ The game follows an eight-stage hero's journey, closely related to Dan Harmon's 
 - Exit condition: resolve the situation with one challenge roll, then proceed
 - Echo: an optional, category-based Motive hook using “may”
 
-The base game contains 10–12 cards per Stage deck. A deluxe tier may contain 20 per stage. At 160 cards, deluxe Stage decks are the largest card-count and art-budget driver; the preferred production plan is a 10–12-card base set plus a depth expansion.
+The current playtest prototype contains 10 cards per Stage deck. The eventual base game may contain 10–12 cards per Stage deck. A deluxe tier may contain 20 per stage. At 160 cards, deluxe Stage decks are the largest card-count and art-budget driver; the preferred production plan is a 10–12-card base set plus a depth expansion.
 
 Theme each Stage deck internally for tonal consistency. For example, all Stage 4 cards should be travel or road scenes. Include a generic connective line that can follow any card from the preceding stage.
 
@@ -275,7 +277,7 @@ After the final beat, each player answers the epilogue prompt:
 
 ## 11. Environment Cards
 
-The Environment deck contains approximately 24 cards. Draw one blind and shared at stage entry.
+The digital playtest prototype splits environments into two 15-card decks. **Known Lands** covers the more peaceful, familiar places before crossing the threshold (Stages 1–2); **The Wilds** covers dramatic, dangerous places from Stage 3 onward. Draw one environment blind and share it with the table at stage entry. These prototype names and counts are provisional.
 
 Each Environment may contain:
 
@@ -346,8 +348,8 @@ The full vision contains approximately 300–350 cards.
 
 | Component | Count | Notes |
 |---|---:|---|
-| Stage decks | Approximately 90 | Eight decks of 10–12 cards; 160 in deluxe. |
-| Environment deck | Approximately 24 | Shared blind draws. |
+| Stage decks | 80 in the prototype; 80–96 base target | Eight decks of 10 cards in the prototype; 10–12 per deck in the base game, 160 in deluxe. |
+| Environment decks | 30 in the prototype | 15 Known Lands and 15 The Wilds; shared blind draws. |
 | Authored cast | Approximately 56 | About 14 characters with four layers each. |
 | Generative NPC pools | Approximately 40 | Optional Look, Trauma, and Agenda draws. |
 | Motive deck | Approximately 20 | Double-sided; roughly one-third beginner-marked. |

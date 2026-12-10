@@ -2,7 +2,6 @@ export type CardDefinition = {
   id: string;
   name: string;
   front: string;
-  back: string;
 };
 
 export type Deck = {
@@ -57,7 +56,7 @@ export function parseCsv(text: string): string[][] {
   return rows;
 }
 
-export function cardsFromCsv(text: string): CardDefinition[] {
+export function cardsFromCsv(text: string, idPrefix = "card"): CardDefinition[] {
   const [headerRow, ...dataRows] = parseCsv(text);
   if (!headerRow) throw new Error("The CSV is empty.");
 
@@ -65,7 +64,6 @@ export function cardsFromCsv(text: string): CardDefinition[] {
   const indexes = {
     name: headers.indexOf("name"),
     front: headers.indexOf("front"),
-    back: headers.indexOf("back"),
   };
   const missing = Object.entries(indexes)
     .filter(([, index]) => index === -1)
@@ -77,23 +75,14 @@ export function cardsFromCsv(text: string): CardDefinition[] {
   const cards = dataRows.map((values, index) => {
     const name = values[indexes.name]?.trim() ?? "";
     const front = values[indexes.front]?.trim() ?? "";
-    const back = values[indexes.back]?.trim() ?? "";
-    if (!name || !front || !back) {
-      throw new Error(`Row ${index + 2} needs a name, front, and back value.`);
+    if (!name || !front) {
+      throw new Error(`Row ${index + 2} needs a name and front value.`);
     }
-    return { id: createId(), name, front, back };
+    return { id: `${idPrefix}-${index + 1}`, name, front };
   });
 
   if (!cards.length) throw new Error("The CSV has headers but no cards.");
   return cards;
-}
-
-export function toCsv(cards: CardDefinition[]): string {
-  const escape = (value: string) => `"${value.replaceAll('"', '""')}"`;
-  return [
-    ["name", "front", "back"].map(escape).join(","),
-    ...cards.map((card) => [card.name, card.front, card.back].map(escape).join(",")),
-  ].join("\r\n");
 }
 
 export function createId(): string {
