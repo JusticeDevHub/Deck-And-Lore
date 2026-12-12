@@ -1,11 +1,61 @@
 name,front
-"The Dark Signal","Setting: A ridge road with a view of the neighboring valley. Present: The character from Stage 1 and a breathless runner. Call: The signal fire at a nearby village has gone dark, and the runner asks for help reaching it. The Stage 1 character asks the party to go. Situation: The road's footbridge has lost several planks, leaving a narrow gap above the stream. Requires: Wild or Steel. Echo: A player with a Duty or Protection Motive may reveal it."
-"The Missing Caravan","Setting: A fork in the old trade road beyond the familiar farms. Present: The character from Stage 1 and a worried teamster. Call: A supply caravan has not reached the next settlement, and the teamster asks the party to find its last camp. The Stage 1 character agrees to lead the search. Situation: Several sets of wagon tracks split across a muddy crossroads. Requires: Lore or Wild. Echo: A player with a Debt or Protection Motive may reveal it."
-"The Rising River","Setting: A riverside track leading away from the village. Present: The character from Stage 1 and a soaked messenger. Call: A flood is rising upstream, and a hamlet beyond the bend needs warning. The Stage 1 character asks the party to carry the message. Situation: The messenger's boat is pinned against the bank by branches and fast water. Requires: Wild or Steel. Echo: A player with a Family or Duty Motive may reveal it."
-"The Stranger's Destination","Setting: A crossroads just beyond the last familiar fields. Present: The character from Stage 1 and a traveler with a sealed note. Call: The traveler must reach a distant hilltop before sunset but cannot safely make the journey alone. The Stage 1 character asks the party to escort them. Situation: The traveler's horse has shied from the road and will not pass a narrow ravine. Requires: Words or Wild. Echo: A player with a Protection or Secrets Motive may reveal it."
-"The Empty Watchpost","Setting: An outlying watchpost above a wooded road. Present: The character from Stage 1 and a village messenger. Call: No signal has come from the watchpost for two nights, and the messenger asks the party to check on its keeper. The Stage 1 character urges them to go. Situation: The post's heavy door is barred from the inside. Requires: Steel or Shadow. Echo: A player with a Justice or Secrets Motive may reveal it."
-"The Bell Beyond the Woods","Setting: A forest road where a distant bell can be heard through the trees. Present: The character from Stage 1 and a pilgrim. Call: A bell is ringing from a shrine that should be empty, and the pilgrim asks someone to find out why. The Stage 1 character asks the party to accompany them. Situation: The bell's sound shifts direction whenever the group leaves the path. Requires: Lore or Wild. Echo: A player with a Knowledge or Freedom Motive may reveal it."
-"The Fallen Pass","Setting: A mountain road disappearing beneath a fresh rockslide. Present: The character from Stage 1 and a traveler from the far side. Call: A settlement beyond the pass is cut off, and the traveler asks for help getting supplies through. The Stage 1 character asks the party to find a way across. Situation: Loose stones keep shifting above the only visible route. Requires: Steel or Lore. Echo: A player with a Duty or Wild Motive may reveal it."
-"Medicine for the Far Village","Setting: A roadside shelter with a nearly empty medicine satchel. Present: The character from Stage 1 and a village healer. Call: A nearby settlement has run out of medicine, and the healer asks the party to bring the remaining supplies there. The Stage 1 character volunteers to go with them. Situation: The shortest path crosses a flooded field with no clear footing. Requires: Wild or Lore. Echo: A player with a Family or Protection Motive may reveal it."
-"Ash on the Wind","Setting: A hilltop where gray flakes drift down from the distant uplands. Present: The character from Stage 1 and a farmer from beyond the ridge. Call: Ash is falling on the farmer's fields, and they ask the party to find its source before the crops are covered. The Stage 1 character asks the party to help. Situation: A gust sweeps the ash into the air, hiding the trail ahead. Requires: Lore or Shadow. Echo: A player with a Knowledge or Duty Motive may reveal it."
-"The Missing Guide","Setting: A trailhead at the edge of the settled country. Present: The character from Stage 1 and a searcher carrying a torn map. Call: A guide failed to return from a nearby wilderness route, and the searcher asks the party to find them. The Stage 1 character offers to join the search. Situation: The guide's tracks end at a stream that has risen since morning. Requires: Wild or Lore. Echo: A player with a Family or Protection Motive may reveal it."
+"The Map Beneath the Quarry","The person you met spreads a map across the table. The quarry was opened over a mark that does not appear on any recent chart: a stair descending beneath the mountain. Since the first stones were cut, trouble has spread across the valley. “Come with me to the quarry. We need to find what lies below before the next blast reaches it.”
+
+Requires: Lore or Wild. Echo: A player with a Knowledge or Secrets Motive may reveal it."
+"The Mountain's Warning","A deep note rolls through the hills, though no horn or bell has sounded. The person you met says it began when the quarry reopened—and each time it returns, another place is struck by disaster. “Walk with me to the ridge and find the source. If that sound is a warning, we cannot wait for it to ring again.”
+
+Requires: Wild or Lore. Echo: A player with a Duty or Protection Motive may reveal it."
+"The Road of Fallen Stones","The person you met lays a trail of strange black stones before you. Each was found near a recent accident, and all point toward the reopened quarry. “Help me follow them to where they came from. Whatever is moving beneath that mountain is reaching farther each day.”
+
+Requires: Wild or Steel. Echo: A player with a Knowledge or Freedom Motive may reveal it."
+"The Old Boundary","A line of ancient standing stones has appeared on the hillsides, uncovered by rain and tremors. The person you met found the same marks carved beneath the quarry floor. “Come see them with me. If the quarry has broken an old boundary, we must learn what it was meant to hold back.”
+
+Requires: Lore or Wild. Echo: A player with a Secrets or Duty Motive may reveal it."
+"The Missing Pages","The person you met found a page from a forgotten chronicle caught in the quarry's runoff. It tells of a mountain that must never be opened, but the rest of the account is missing. “The old archive may have the answer. Will you travel there with me before the quarry cuts deeper?”
+
+Requires: Lore or Shadow. Echo: A player with a Knowledge or Secrets Motive may reveal it."
+"The Light Below","At night, a pale light shines from cracks in the quarry face, far beneath the deepest cut. The person you met has seen it grow brighter with every blast. “Come with me into the works. We need to reach that light before it finds a way out.”
+
+Requires: Steel or Shadow. Echo: A player with a Courage or Secrets Motive may reveal it."
+"The Water's Hidden Course","The person you met traces the streams on a valley map. They no longer flow where the old maps say they should; all the new channels lead beneath the reopened quarry. “Help me follow the water underground. If we find what changed its course, we may stop the floods before they reach the lowlands.”
+
+Requires: Wild or Lore. Echo: A player with a Family or Knowledge Motive may reveal it."
+"The Name in the Stone","A newly split slab bears a name carved in letters no one in the valley can read. The person you met has found the same name in a song passed down through their family. “Come with me to the old shrine. If the quarry has uncovered what that name belongs to, we should learn it before anyone else does.”
+
+Requires: Lore or Words. Echo: A player with a Family or Secrets Motive may reveal it."
+"The Silent Animals","Every animal near the quarry has gone quiet. The person you met says the silence began after the first deep blast—and now it is spreading through the woods. “Walk with me to the old forest boundary. Something there may know what has awakened beneath the hill.”
+
+Requires: Wild or Lore. Echo: A player with a Protection or Knowledge Motive may reveal it."
+"The Unfinished Signal","A beacon on the far ridge has begun flashing at night, though its tower has been empty for generations. The person you met says the pattern matches an old warning carved near the quarry. “We must reach that tower and read the signal before it stops—or before something answers.”
+
+Requires: Wild or Steel. Echo: A player with a Duty or Secrets Motive may reveal it."
+"The Road Beyond the Valley","A weathered milestone has emerged from the earth beside the quarry road. Its inscription names a place beyond the mountains that no current map records. The person you met asks you to travel there with them: “The old road may lead to the people who first sealed this place. We need to find them.”
+
+Requires: Wild or Lore. Echo: A player with a Freedom or Knowledge Motive may reveal it."
+"The Cracked Bell","The person you met holds a small bronze bell found in the quarry rubble. It rings by itself whenever the mountain trembles. An inscription inside says it was made to warn the valley of a coming darkness. “Help me find the tower where it belongs. We need to hear the full warning.”
+
+Requires: Lore or Steel. Echo: A player with a Duty or Secrets Motive may reveal it."
+"The Smoke Without Fire","A thin gray cloud rises from the quarry at dawn, though the fires there have all been put out. The person you met says the cloud has begun to cover the high passes. “Come with me to the source. If it reaches the other side of the mountains, the valley will not be the only place in danger.”
+
+Requires: Wild or Lore. Echo: A player with a Protection or Freedom Motive may reveal it."
+"The Door in the Deep Cut","A worker's sketch shows a stone doorway beneath the newest quarry face, sealed with a symbol found on the valley's oldest boundary stones. The person you met asks you to go with them and find the doorway. “If it was sealed for a reason, we need to know that reason before the next blast.”
+
+Requires: Steel or Lore. Echo: A player with a Justice or Secrets Motive may reveal it."
+"The Starless Night","For one hour, every star vanished above the quarry. The person you met saw a single point of light remain, shining from below the mountain. “The old observatory can tell us what that light means. Come with me before the sky changes again.”
+
+Requires: Lore or Wild. Echo: A player with a Knowledge or Courage Motive may reveal it."
+"The Lost Work Crew","A quarry crew went below the new cut and returned with no memory of the hours they were gone. Now the foreperson has vanished on the same path. The person you met asks you to search with them. “We have to bring them back—and learn what is taking people beneath the mountain.”
+
+Requires: Steel or Shadow. Echo: A player with a Family or Protection Motive may reveal it."
+"The Valley's First Song","The person you met hums a tune their grandmother taught them. The melody matches the rhythm of the quarry blasts, though it is far older than the works. “There is a stone circle beyond the ridge where this song was first sung. Come with me. It may tell us how to quiet what we have woken.”
+
+Requires: Words or Wild. Echo: A player with a Family or Knowledge Motive may reveal it."
+"The Empty Watchtower","An abandoned watchtower has lit its fire for the first time in a hundred years. The person you met found the same tower marked on a map beneath the quarry. “We need to climb up and see what it is watching for. If the old defenses are waking, the threat must be close.”
+
+Requires: Wild or Steel. Echo: A player with a Duty or Protection Motive may reveal it."
+"The Stone That Remembers","A split rock from the quarry bears a vivid image of the valley before its villages were built. The person you met believes the mountain is showing what happened the last time it was opened. “Come with me to the place marked in the stone. We may be able to stop history from repeating.”
+
+Requires: Lore or Wild. Echo: A player with a Knowledge or Secrets Motive may reveal it."
+"The Call from Below","The person you met heard their own name spoken from deep inside the reopened quarry. Since then, the tremors have grown stronger, and the old boundary stones have begun to crack. “I will go down there—but not alone. Come with me and help discover what is calling before the mountain breaks open.”
+
+Requires: Courage or Steel. Echo: A player with a Family or Secrets Motive may reveal it."

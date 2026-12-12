@@ -45,6 +45,35 @@ type DragState = {
   startY: number;
 };
 
+type BoardView = {
+  scale: number;
+  x: number;
+  y: number;
+};
+
+type TouchPoint = {
+  x: number;
+  y: number;
+};
+
+type PinchGesture = {
+  pointerIds: [number, number];
+  startDistance: number;
+  startScale: number;
+  anchorX: number;
+  anchorY: number;
+};
+
+type CardTextScroll = {
+  pointerId: number;
+  lastY: number;
+  element: HTMLDivElement;
+};
+
+const INITIAL_BOARD_VIEW: BoardView = { scale: 1, x: 0, y: 0 };
+const MIN_BOARD_SCALE = 0.65;
+const MAX_BOARD_SCALE = 2.5;
+
 function isSavedGame(value: unknown): value is SavedGame {
   if (!value || typeof value !== "object") return false;
   const game = value as Partial<SavedGame>;
@@ -100,6 +129,43 @@ function shuffledDrawPiles(decks: Deck[]): Record<string, string[]> {
   );
 }
 
+function clampBoardView(view: BoardView, width: number, height: number): BoardView {
+  const panMarginX = width * 0.2;
+  const panMarginY = height * 0.2;
+  const minX = Math.min(0, width * (1 - view.scale)) - panMarginX;
+  const maxX = Math.max(0, width * (1 - view.scale)) + panMarginX;
+  const minY = Math.min(0, height * (1 - view.scale)) - panMarginY;
+  const maxY = Math.max(0, height * (1 - view.scale)) + panMarginY;
+  return {
+    ...view,
+    x: Math.max(minX, Math.min(maxX, view.x)),
+    y: Math.max(minY, Math.min(maxY, view.y)),
+  };
+}
+
+function randomVisiblePosition(
+  width: number,
+  height: number,
+  itemWidth: number,
+  itemHeight: number,
+  view: BoardView,
+): TouchPoint {
+  const visibleLeft = Math.max(0, -view.x / view.scale);
+  const visibleTop = Math.max(0, -view.y / view.scale);
+  const visibleRight = Math.min(width, (width - view.x) / view.scale);
+  const visibleBottom = Math.min(height, (height - view.y) / view.scale);
+  const maxItemX = Math.max(0, width - itemWidth);
+  const maxItemY = Math.max(0, height - itemHeight);
+  const minX = Math.min(maxItemX, visibleLeft);
+  const minY = Math.min(maxItemY, visibleTop);
+  const maxX = Math.max(minX, Math.min(maxItemX, visibleRight - itemWidth));
+  const maxY = Math.max(minY, Math.min(maxItemY, visibleBottom - itemHeight));
+  return {
+    x: minX + Math.random() * (maxX - minX),
+    y: minY + Math.random() * (maxY - minY),
+  };
+}
+
 export function PlaytestTable({ decks }: { decks: Deck[] }) {
   const [activeDeckId, setActiveDeckId] = useState(decks[0]?.id ?? "");
   const [drawPiles, setDrawPiles] = useState(() => shuffledDrawPiles(decks));
@@ -108,12 +174,28 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
   const [loaded, setLoaded] = useState(false);
   const [message, setMessage] = useState("");
   const [dragging, setDragging] = useState<string | null>(null);
+  const [boardView, setBoardView] = useState(INITIAL_BOARD_VIEW);
   const boardRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState | null>(null);
   const dragMovedRef = useRef(false);
+  const boardViewRef = useRef(INITIAL_BOARD_VIEW);
+  const touchPointsRef = useRef(new Map<number, TouchPoint>());
+  const pinchGestureRef = useRef<PinchGesture | null>(null);
+  const multiTouchRef = useRef(false);
+  const suppressBoardClickRef = useRef(false);
+  const cardTextScrollRef = useRef<CardTextScroll | null>(null);
 
   const activeDeck = decks.find((deck) => deck.id === activeDeckId) ?? decks[0];
   const drawPile = activeDeck ? drawPiles[activeDeck.id] ?? [] : [];
+
+  function updateBoardView(view: BoardView) {
+    const board = boardRef.current;
+    const nextView = board
+      ? clampBoardView(view, board.clientWidth, board.clientHeight)
+      : view;
+    boardViewRef.current = nextView;
+    setBoardView(nextView);
+  }
 
   useEffect(() => {
     try {
@@ -167,21 +249,24 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
       return;
     }
 
-    const bounds = boardRef.current?.getBoundingClientRect();
+    const board = boardRef.current;
     const mobile = window.matchMedia("(max-width: 680px)").matches;
     const cardWidth = mobile
       ? Math.min(174, Math.max(136, window.innerWidth * 0.42))
       : Math.min(196, Math.max(148, window.innerWidth * 0.15));
-    const maxX = bounds ? Math.max(0, bounds.width - cardWidth) : 0;
-    const maxY = bounds ? Math.max(0, bounds.height - cardWidth / 0.69) : 0;
+    const width = board?.clientWidth ?? 0;
+    const height = board?.clientHeight ?? 0;
+    const position = board
+      ? randomVisiblePosition(width, height, cardWidth, cardWidth / 0.69, boardViewRef.current)
+      : { x: 0, y: 0 };
 
     setTableCards((current) => [
       ...current,
       {
         ...definition,
         id: createId(),
-        x: bounds ? (Math.random() * maxX / bounds.width) * 100 : 50,
-        y: bounds ? (Math.random() * maxY / bounds.height) * 100 : 30,
+        x: width ? (position.x / width) * 100 : 50,
+        y: height ? (position.y / height) * 100 : 30,
         flipped: false,
       },
     ]);
@@ -214,18 +299,21 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
       return;
     }
 
-    const board = boardRef.current?.getBoundingClientRect();
+    const board = boardRef.current;
     const tokenSize = 58;
-    const maxX = board ? Math.max(0, board.width - tokenSize) : 0;
-    const maxY = board ? Math.max(0, board.height - tokenSize) : 0;
+    const width = board?.clientWidth ?? 0;
+    const height = board?.clientHeight ?? 0;
+    const position = board
+      ? randomVisiblePosition(width, height, tokenSize, tokenSize, boardViewRef.current)
+      : { x: 0, y: 0 };
     const label = availableLabels[Math.floor(Math.random() * availableLabels.length)];
     setCharacters((current) => [
       ...current,
       {
         id: createId(),
         label,
-        x: board ? (Math.random() * maxX / board.width) * 100 : 50,
-        y: board ? (Math.random() * maxY / board.height) * 100 : 30,
+        x: width ? (position.x / width) * 100 : 50,
+        y: height ? (position.y / height) * 100 : 30,
       },
     ]);
     setMessage(`Character ${label} added to the board.`);
@@ -244,18 +332,135 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
     setDrawPiles(shuffledDrawPiles(decks));
     setTableCards([]);
     setCharacters([]);
+    updateBoardView(INITIAL_BOARD_VIEW);
     setMessage("Table reset. Every deck has been shuffled.");
+  }
+
+  function trackTouchStart(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType !== "touch") return;
+    if ((event.target as HTMLElement).closest("button, a, select, input, .tool-dock, .board-topbar, .toast")) {
+      return;
+    }
+    const touchPoints = touchPointsRef.current;
+    touchPoints.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (touchPoints.size < 2 || pinchGestureRef.current) return;
+
+    const pointerIds = [...touchPoints.keys()];
+    const firstId = pointerIds[0];
+    const secondId = pointerIds[1];
+    const first = firstId === undefined ? undefined : touchPoints.get(firstId);
+    const second = secondId === undefined ? undefined : touchPoints.get(secondId);
+    const board = boardRef.current;
+    if (firstId === undefined || secondId === undefined || !first || !second || !board) return;
+
+    const distance = Math.max(1, Math.hypot(second.x - first.x, second.y - first.y));
+    const midpointX = (first.x + second.x) / 2;
+    const midpointY = (first.y + second.y) / 2;
+    const bounds = board.getBoundingClientRect();
+    const view = boardViewRef.current;
+    pinchGestureRef.current = {
+      pointerIds: [firstId, secondId],
+      startDistance: distance,
+      startScale: view.scale,
+      anchorX: (midpointX - bounds.left - view.x) / view.scale,
+      anchorY: (midpointY - bounds.top - view.y) / view.scale,
+    };
+    multiTouchRef.current = true;
+    suppressBoardClickRef.current = true;
+    cardTextScrollRef.current = null;
+    dragRef.current = null;
+    setDragging(null);
+    dragMovedRef.current = true;
+    board.setPointerCapture(firstId);
+    board.setPointerCapture(secondId);
+    event.preventDefault();
+  }
+
+  function trackTouchMove(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType !== "touch") return;
+    const touchPoints = touchPointsRef.current;
+    if (!touchPoints.has(event.pointerId)) return;
+    touchPoints.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+    const gesture = pinchGestureRef.current;
+    const first = gesture ? touchPoints.get(gesture.pointerIds[0]) : undefined;
+    const second = gesture ? touchPoints.get(gesture.pointerIds[1]) : undefined;
+    const board = boardRef.current;
+    if (!gesture || !first || !second || !board) return;
+
+    const distance = Math.max(1, Math.hypot(second.x - first.x, second.y - first.y));
+    const scale = Math.max(
+      MIN_BOARD_SCALE,
+      Math.min(MAX_BOARD_SCALE, gesture.startScale * (distance / gesture.startDistance)),
+    );
+    const bounds = board.getBoundingClientRect();
+    updateBoardView({
+      scale,
+      x: (first.x + second.x) / 2 - bounds.left - gesture.anchorX * scale,
+      y: (first.y + second.y) / 2 - bounds.top - gesture.anchorY * scale,
+    });
+    event.preventDefault();
+  }
+
+  function trackTouchEnd(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType !== "touch") return;
+    const gesture = pinchGestureRef.current;
+    touchPointsRef.current.delete(event.pointerId);
+    if (gesture?.pointerIds.includes(event.pointerId)) {
+      pinchGestureRef.current = null;
+      dragRef.current = null;
+      setDragging(null);
+    }
+    if (multiTouchRef.current && touchPointsRef.current.size === 0) {
+      multiTouchRef.current = false;
+      window.setTimeout(() => {
+        dragMovedRef.current = false;
+        suppressBoardClickRef.current = false;
+      }, 0);
+    }
+  }
+
+  function suppressGestureClick(event: MouseEvent<HTMLElement>) {
+    if (!suppressBoardClickRef.current) return;
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  function startCardTextScroll(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "touch" || touchPointsRef.current.size > 1) return;
+    cardTextScrollRef.current = {
+      pointerId: event.pointerId,
+      lastY: event.clientY,
+      element: event.currentTarget,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function moveCardTextScroll(event: PointerEvent<HTMLDivElement>) {
+    const scroll = cardTextScrollRef.current;
+    if (!scroll || scroll.pointerId !== event.pointerId) return;
+    scroll.element.scrollTop -= event.clientY - scroll.lastY;
+    scroll.lastY = event.clientY;
+    event.preventDefault();
+  }
+
+  function stopCardTextScroll(event: PointerEvent<HTMLDivElement>) {
+    if (cardTextScrollRef.current?.pointerId === event.pointerId) {
+      cardTextScrollRef.current = null;
+    }
   }
 
   function startDrag(event: PointerEvent<HTMLElement>, itemId: string, itemType: DragState["itemType"]) {
     if ((event.target as HTMLElement).closest("button")) return;
     if (itemType === "card" && (event.target as HTMLElement).closest(".card-copy")) return;
+    if (event.pointerType === "touch" && touchPointsRef.current.size > 1) return;
     const bounds = event.currentTarget.getBoundingClientRect();
+    const scale = boardViewRef.current.scale;
     dragRef.current = {
       itemId,
       itemType,
-      offsetX: event.clientX - bounds.left,
-      offsetY: event.clientY - bounds.top,
+      offsetX: (event.clientX - bounds.left) / scale,
+      offsetY: (event.clientY - bounds.top) / scale,
       startX: event.clientX,
       startY: event.clientY,
     };
@@ -275,9 +480,15 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
 
     const boardBounds = board.getBoundingClientRect();
     const cardBounds = event.currentTarget.getBoundingClientRect();
-    const x = Math.max(0, Math.min(boardBounds.width - cardBounds.width, event.clientX - boardBounds.left - drag.offsetX));
-    const y = Math.max(0, Math.min(boardBounds.height - cardBounds.height, event.clientY - boardBounds.top - drag.offsetY));
-    const nextPosition = { x: (x / boardBounds.width) * 100, y: (y / boardBounds.height) * 100 };
+    const view = boardViewRef.current;
+    const width = board.clientWidth;
+    const height = board.clientHeight;
+    const itemWidth = cardBounds.width / view.scale;
+    const itemHeight = cardBounds.height / view.scale;
+    if (width === 0 || height === 0) return;
+    const x = Math.max(0, Math.min(width - itemWidth, (event.clientX - boardBounds.left - view.x) / view.scale - drag.offsetX));
+    const y = Math.max(0, Math.min(height - itemHeight, (event.clientY - boardBounds.top - view.y) / view.scale - drag.offsetY));
+    const nextPosition = { x: (x / width) * 100, y: (y / height) * 100 };
     if (itemType === "card") {
       setTableCards((current) =>
         current.map((card) => card.id === itemId ? { ...card, ...nextPosition } : card),
@@ -311,8 +522,23 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
   if (!activeDeck) return null;
 
   return (
-    <main className="app-shell">
-      <div className="table-surface" ref={boardRef} aria-label="Playtest board">
+    <main
+      className="app-shell"
+      onPointerDownCapture={trackTouchStart}
+      onPointerMoveCapture={trackTouchMove}
+      onPointerUpCapture={trackTouchEnd}
+      onPointerCancelCapture={trackTouchEnd}
+      onClickCapture={suppressGestureClick}
+    >
+      <div
+        className="table-surface"
+        ref={boardRef}
+        aria-label="Playtest board. Drag cards with one finger; use two fingers to pan and zoom."
+      >
+        <div
+          className="table-content"
+          style={{ transform: `translate(${boardView.x}px, ${boardView.y}px) scale(${boardView.scale})` }}
+        >
         {characters.map((character) => (
           <div
             key={character.id}
@@ -378,7 +604,13 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
                     <span className="card-index">✳</span>
                   </div>
                   <div className="card-ornament"><span /><span /><span /></div>
-                  <div className="card-copy">
+                  <div
+                    className="card-copy"
+                    onPointerDown={startCardTextScroll}
+                    onPointerMove={moveCardTextScroll}
+                    onPointerUp={stopCardTextScroll}
+                    onPointerCancel={stopCardTextScroll}
+                  >
                     <h2>{card.name}</h2>
                     <p>{formatCardFront(card.front)}</p>
                   </div>
@@ -406,6 +638,7 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
             </div>
           </article>
         ))}
+        </div>
       </div>
 
       {tableCards.length === 0 && characters.length === 0 && (
@@ -471,7 +704,7 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
 
       <div className="board-hint">
         <MousePointer2 size={14} />
-        <span>Drag to arrange <i>·</i> Tap to flip</span>
+        <span>Drag to arrange <i>·</i> Tap to flip <i>·</i> Two fingers to pan and zoom</span>
       </div>
 
       {message && (

@@ -56,15 +56,15 @@ button:disabled { cursor: not-allowed; }
   z-index: 1;
   inset: 0;
   overflow: hidden;
-  touch-action: manipulation;
+  pointer-events: none;
+  touch-action: none;
 }
 
-.table-surface::after {
+.table-content {
   position: absolute;
   inset: 0;
-  border: 1px solid #ffffff50;
-  content: "";
   pointer-events: none;
+  transform-origin: top left;
 }
 
 .empty-board {
@@ -95,6 +95,7 @@ button:disabled { cursor: not-allowed; }
   z-index: 3;
   width: clamp(148px, 14vw, 196px);
   aspect-ratio: .69;
+  pointer-events: auto;
   touch-action: manipulation;
   user-select: none;
   cursor: grab;
@@ -118,6 +119,7 @@ button:disabled { cursor: not-allowed; }
   z-index: 4;
   width: 58px;
   height: 58px;
+  pointer-events: auto;
   display: grid;
   place-items: center;
   border: 2px solid #f8f6ea;
