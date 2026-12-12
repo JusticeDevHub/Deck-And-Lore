@@ -29,7 +29,7 @@ These pillars are non-negotiable.
 
 The game follows an eight-stage hero's journey, closely related to Dan Harmon's Story Circle. Eight color-coded Stage decks are laid in a row; the box insert is the map. One card is drawn blind and shared from each Stage deck. Players never select the Stage card.
 
-**Digital playtest prototype:** Use eight Stage decks of 10 cards each, two Environment decks of 15 cards each (**Environment: Setting** and **Environment: Feature**), and three hand-card decks of 20 cards each (**Common**, **Rare**, and **Mythical**). Draw one card from each Environment deck to create a shared setting. This is a 170-card, 13-deck starting set; counts and content are provisional for tuning.
+**Digital playtest prototype:** Use eight Stage decks of 10 cards each, two Environment decks of 20 cards each (**Environment: Setting** and **Environment: Feature**), and three hand-card decks of 20 cards each (**Common**, **Rare**, and **Mythical**). Draw one card from each Environment deck to create a shared setting. This is a 180-card, 13-deck starting set; counts and content are provisional for tuning.
 
 | # | Stage | Reveal on entry | Function |
 |---|---|---|---|
@@ -47,8 +47,8 @@ The game follows an eight-stage hero's journey, closely related to Dan Harmon's 
 - Setting
 - Present: which characters appear
 - On entering: which layer, if any, is revealed
-- Situation and its Requires line or lines
-- Exit condition: resolve the situation with one challenge roll, then proceed
+- Situation and its Requires line or lines, when the stage uses them
+- Exit condition: resolve the situation with one challenge roll, then proceed; Stage 2 instead proceeds after the Call
 - Echo: an optional, category-based Motive hook using “may”
 
 The current playtest prototype contains 10 cards per Stage deck. The eventual base game may contain 10–12 cards per Stage deck. A deluxe tier may contain 20 per stage. At 160 cards, deluxe Stage decks are the largest card-count and art-budget driver; the preferred production plan is a 10–12-card base set plus a depth expansion.
@@ -233,6 +233,7 @@ At setup, each player draws three Motives, keeps one, and places the rejects on 
 
 ### Hidden side
 
+- **Call script:** A short, first-person reason for embarking on the journey, read aloud during Stage 2 without exposing the rest of the hidden Agenda.
 - **Trigger:** Category-based and optional; the player “may reveal.”
 - **Reveal text:** Short, sayable dialogue—a script, not an improvisation prompt.
 - **Boon:** A reward on reveal, such as +1 to a roll or a card draw.
@@ -342,7 +343,7 @@ The full vision contains approximately 300–350 cards.
 | Component | Count | Notes |
 |---|---:|---|
 | Stage decks | 80 in the prototype; 80–96 base target | Eight decks of 10 cards in the prototype; 10–12 per deck in the base game, 160 in deluxe. |
-| Environment decks | 30 in the prototype | 15 Settings and 15 Features; draw one from each for a shared environment. |
+| Environment decks | 40 in the prototype | 20 Settings and 20 Features; draw one from each for a shared environment. |
 | Authored cast | Approximately 56 | About 14 characters with four layers each. |
 | Generative NPC pools | Approximately 40 | Optional Look, Trauma, and Agenda draws. |
 | Motive deck | Approximately 20 | Double-sided; roughly one-third beginner-marked. |
@@ -354,25 +355,25 @@ The full vision contains approximately 300–350 cards.
 
 ## 17. Draft Stage 1 Deck: The Ordinary World
 
-Each of the ten Stage 1 cards presents one familiar, low-stakes challenge involving a single generated character. Give the character a name and one memorable detail; carry that same character into Stage 2. Resolve the challenge with one roll and use the card's success or failure text for the immediate outcome. Success and failure also follow the standard hand-card rules.
+Each of the ten Stage 1 cards introduces the setting through one environmental occurrence with clear, impersonal wrongness that causes one specific incident for a single generated character. The character is an incidental victim, never chosen or personally targeted by the occurrence. Give the character a name and one memorable detail; carry that same character into Stage 2. The featured character asks for one specific action. Resolve the challenge with one roll and use the card's success or failure text for the immediate outcome. The featured person briefly offers what they can when requesting help and personally grants that reward on success; one player draws a Rare card. On failure, apply a final consequence such as a death or destroyed property; the outcome must not leave anyone trapped, missing, awaiting treatment, or otherwise requiring another scene before Stage 2. Failure also follows the standard hand-card rules. End with the featured person's unease about the incident, without explaining the larger pattern or introducing another task.
 
 **On entering:** Draw one card from each Environment deck and reveal the Look layers of all characters present. This is free.
 
-**Exit:** After resolving the challenge, the featured character is the group's connection to Stage 2: they bring or endorse the randomly drawn Call and ask the players to act. The Stage 1 result can affect their mood or willingness to help, but does not determine which Stage 2 card is drawn.
+**Exit:** After resolving the challenge, the featured character is the group's connection to Stage 2: they bring the randomly drawn Call and reveal that the incident was part of a larger pattern. The Stage 1 result can affect their mood, but does not determine which Stage 2 card is drawn.
 
-The ten situations are **The Miller's Jammed Wheel**, **The Shepherd's Lost Lamb**, **The Inn's Leaky Roof**, **The Stuck Village Gate**, **The Herb Basket in the Wind**, **The Loose Ferry Oar**, **The Overturned Handcart**, **The Misdelivered Parcel**, **The Unreadable Map**, and **The Shrine's Stubborn Door**. Full card text is in `data/decks/01-the-ordinary-world.csv`.
+The ten openings are **Forest Fire**, **Heavy Snow**, **The Rising River**, **The Red Fog**, **The Locust Sky**, **The Earth Tremor**, **The Long Night**, **The Howling Pack**, **The Sleeping Village**, and **The Whispering Rain**. Full card text is in `data/decks/01-the-ordinary-world.csv`; detailed writing guidance is in `STAGE_1_DESIGN.md`.
 
 ## 18. Draft Stage 2 Deck: The Call to Adventure
 
-Stage 2 is a random Call to Adventure, independent of the Stage 1 situation. No card assumes a particular Stage 1 challenge or outcome. The featured Stage 1 character brings or endorses the call, so any Stage 1 card can lead into any Stage 2 card.
+Stage 2 is a random Call to Adventure that reframes any Stage 1 incident without assuming its outcome. The featured Stage 1 character uses generic language such as “strange incidents like these,” explains that these incidents have become more frequent ever since a particular event or change, and speculates about the connection in their own words rather than through narrator-labeled theories. They acknowledge the players' Stage 1 intervention without assuming its outcome, then make a desperate plea because they now believe the players may be willing and capable of addressing the larger problem. They ask the players to investigate the suspected source but do not join the journey. Each gives a concrete reason to remain behind. Any Stage 1 card can lead into any Stage 2 card, and the ten cards do not share a fixed place or cause.
 
 **On entering:** Reveal no additional character layers.
 
-**The Call:** The request cannot be refused. Refusal advances Doom by 1, and the party still proceeds toward the call.
+**The Call:** The request cannot be refused. Refusal advances Doom by 1, and the party still proceeds toward the call. After the featured person makes the request, each player in turn reads their Motive's Call script aloud, establishing why their character embarks on the journey.
 
-**Resolution:** Each card gives the party a concrete obstacle or problem to face as they answer the call. Resolve it with one challenge roll; the result shapes the journey but does not cancel the call.
+**Transition:** Stage 2 has no challenge roll or outcome text. After the Call scripts are read, proceed to Stage 3.
 
-The ten calls are **The Dark Signal**, **The Missing Caravan**, **The Rising River**, **The Stranger's Destination**, **The Empty Watchpost**, **The Bell Beyond the Woods**, **The Fallen Pass**, **Medicine for the Far Village**, **Ash on the Wind**, and **The Missing Guide**. Full card text is in `data/decks/02-the-call-to-adventure.csv`.
+The ten calls are **The Relit Beacon**, **The Road Through the Hill**, **Where the River Turned**, **The Opened Ice House**, **The Empty Barrow**, **The Thirteenth Bell**, **The Surveyor's Map**, **The Sleeping Beast**, **The Glass Rain**, and **The Merchant's Black Seeds**. Full card text is in `data/decks/02-the-call-to-adventure.csv`.
 
 ## 19. Rules Decisions Still to Confirm
 

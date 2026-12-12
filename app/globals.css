@@ -43,6 +43,7 @@ button:disabled { cursor: not-allowed; }
   height: 100dvh;
   overflow: hidden;
   isolation: isolate;
+  touch-action: none;
   background-color: #e6e8dc;
   background-image:
     radial-gradient(ellipse at 48% 47%, #f1f1e8 0%, #e8eade 47%, #dfe3d6 100%),
@@ -56,7 +57,7 @@ button:disabled { cursor: not-allowed; }
   z-index: 1;
   inset: 0;
   overflow: hidden;
-  pointer-events: none;
+  pointer-events: auto;
   touch-action: none;
 }
 
@@ -96,7 +97,7 @@ button:disabled { cursor: not-allowed; }
   width: clamp(148px, 14vw, 196px);
   aspect-ratio: .69;
   pointer-events: auto;
-  touch-action: manipulation;
+  touch-action: none;
   user-select: none;
   cursor: grab;
   filter: drop-shadow(0 5px 8px #283c2b21);
@@ -210,10 +211,10 @@ button:disabled { cursor: not-allowed; }
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   padding: 2px 3px;
   overflow: auto;
-  touch-action: pan-y;
+  touch-action: none;
   scrollbar-color: #82927d #e8e8dc;
   scrollbar-width: auto;
 }

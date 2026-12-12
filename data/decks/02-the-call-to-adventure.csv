@@ -1,61 +1,91 @@
 name,front
-"The Map Beneath the Quarry","The person you met spreads a map across the table. The quarry was opened over a mark that does not appear on any recent chart: a stair descending beneath the mountain. Since the first stones were cut, trouble has spread across the valley. “Come with me to the quarry. We need to find what lies below before the next blast reaches it.”
+"The Relit Beacon","The person you met stares at the light burning in the abandoned watchtower.
 
-Requires: Lore or Wild. Echo: A player with a Knowledge or Secrets Motive may reveal it."
-"The Mountain's Warning","A deep note rolls through the hills, though no horn or bell has sounded. The person you met says it began when the quarry reopened—and each time it returns, another place is struck by disaster. “Walk with me to the ridge and find the source. If that sound is a warning, we cannot wait for it to ring again.”
+“You stood with me when this happened. I think you may be able to do something about what is behind it. Ever since that beacon was relit, things like this have been happening more and more often. I think it is calling something toward us.”
 
-Requires: Wild or Lore. Echo: A player with a Duty or Protection Motive may reveal it."
-"The Road of Fallen Stones","The person you met lays a trail of strange black stones before you. Each was found near a recent accident, and all point toward the reopened quarry. “Help me follow them to where they came from. Whatever is moving beneath that mountain is reaching farther each day.”
+They turn back to you, fighting to keep their voice steady.
 
-Requires: Wild or Steel. Echo: A player with a Knowledge or Freedom Motive may reveal it."
-"The Old Boundary","A line of ancient standing stones has appeared on the hillsides, uncovered by rain and tremors. The person you met found the same marks carved beneath the quarry floor. “Come see them with me. If the quarry has broken an old boundary, we must learn what it was meant to hold back.”
+“I hate to ask more of you, but please—go to the tower and find out what that light is doing. I have to stay and warn the others.”
 
-Requires: Lore or Wild. Echo: A player with a Secrets or Duty Motive may reveal it."
-"The Missing Pages","The person you met found a page from a forgotten chronicle caught in the quarry's runoff. It tells of a mountain that must never be opened, but the rest of the account is missing. “The old archive may have the answer. Will you travel there with me before the quarry cuts deeper?”
+Each player, in turn, reads their Motive's Call script aloud."
+"The Road Through the Hill","The person you met points down the surveyors' new road with a shaking hand.
 
-Requires: Lore or Shadow. Echo: A player with a Knowledge or Secrets Motive may reveal it."
-"The Light Below","At night, a pale light shines from cracks in the quarry face, far beneath the deepest cut. The person you met has seen it grow brighter with every blast. “Come with me into the works. We need to reach that light before it finds a way out.”
+“I saw how you responded today. You did not wait for someone else to act. That is why I am asking you. Ever since the surveyors cut through the old hill, strange incidents like these have been spreading along their road. I think they broke into something down there.”
 
-Requires: Steel or Shadow. Echo: A player with a Courage or Secrets Motive may reveal it."
-"The Water's Hidden Course","The person you met traces the streams on a valley map. They no longer flow where the old maps say they should; all the new channels lead beneath the reopened quarry. “Help me follow the water underground. If we find what changed its course, we may stop the floods before they reach the lowlands.”
+They swallow hard.
 
-Requires: Wild or Lore. Echo: A player with a Family or Knowledge Motive may reveal it."
-"The Name in the Stone","A newly split slab bears a name carved in letters no one in the valley can read. The person you met has found the same name in a song passed down through their family. “Come with me to the old shrine. If the quarry has uncovered what that name belongs to, we should learn it before anyone else does.”
+“Please, follow the road to the final cutting and see what they left open. I cannot go—I have families here who will not leave their homes unless I help them.”
 
-Requires: Lore or Words. Echo: A player with a Family or Secrets Motive may reveal it."
-"The Silent Animals","Every animal near the quarry has gone quiet. The person you met says the silence began after the first deep blast—and now it is spreading through the woods. “Walk with me to the old forest boundary. Something there may know what has awakened beneath the hill.”
+Each player, in turn, reads their Motive's Call script aloud."
+"Where the River Turned","The person you met watches the river as though expecting it to rise again.
 
-Requires: Wild or Lore. Echo: A player with a Protection or Knowledge Motive may reveal it."
-"The Unfinished Signal","A beacon on the far ridge has begun flashing at night, though its tower has been empty for generations. The person you met says the pattern matches an old warning carved near the quarry. “We must reach that tower and read the signal before it stops—or before something answers.”
+“You were willing to help a stranger. Perhaps you can help the whole valley. Ever since the river changed course, incidents like these have become too frequent to ignore. I think something came downstream when it turned. I do not know what, and I am afraid to guess.”
 
-Requires: Wild or Steel. Echo: A player with a Duty or Secrets Motive may reveal it."
-"The Road Beyond the Valley","A weathered milestone has emerged from the earth beside the quarry road. Its inscription names a place beyond the mountains that no current map records. The person you met asks you to travel there with them: “The old road may lead to the people who first sealed this place. We need to find them.”
+They look at the people still living beside the water.
 
-Requires: Wild or Lore. Echo: A player with a Freedom or Knowledge Motive may reveal it."
-"The Cracked Bell","The person you met holds a small bronze bell found in the quarry rubble. It rings by itself whenever the mountain trembles. An inscription inside says it was made to warn the valley of a coming darkness. “Help me find the tower where it belongs. We need to hear the full warning.”
+“Please, go to the place where the river changed and find out what caused it. I will stay and get these people away from the banks.”
 
-Requires: Lore or Steel. Echo: A player with a Duty or Secrets Motive may reveal it."
-"The Smoke Without Fire","A thin gray cloud rises from the quarry at dawn, though the fires there have all been put out. The person you met says the cloud has begun to cover the high passes. “Come with me to the source. If it reaches the other side of the mountains, the valley will not be the only place in danger.”
+Each player, in turn, reads their Motive's Call script aloud."
+"The Opened Ice House","The person you met speaks in a whisper, as though the cold might overhear.
 
-Requires: Wild or Lore. Echo: A player with a Protection or Freedom Motive may reveal it."
-"The Door in the Deep Cut","A worker's sketch shows a stone doorway beneath the newest quarry face, sealed with a symbol found on the valley's oldest boundary stones. The person you met asks you to go with them and find the doorway. “If it was sealed for a reason, we need to know that reason before the next blast.”
+“After what I saw today, I think you can face what is inside that place. Ever since the sealed ice house was opened, strange incidents like these have been occurring throughout the valley. I think something inside was keeping the natural order still. Now that stillness is breaking.”
 
-Requires: Steel or Lore. Echo: A player with a Justice or Secrets Motive may reveal it."
-"The Starless Night","For one hour, every star vanished above the quarry. The person you met saw a single point of light remain, shining from below the mountain. “The old observatory can tell us what that light means. Come with me before the sky changes again.”
+They take a breath before asking.
 
-Requires: Lore or Wild. Echo: A player with a Knowledge or Courage Motive may reveal it."
-"The Lost Work Crew","A quarry crew went below the new cut and returned with no memory of the hours they were gone. Now the foreperson has vanished on the same path. The person you met asks you to search with them. “We have to bring them back—and learn what is taking people beneath the mountain.”
+“Please, go to the ice house and find out what was sealed inside. I have to stay and organize shelter before conditions grow worse. I do not know who else to ask.”
 
-Requires: Steel or Shadow. Echo: A player with a Family or Protection Motive may reveal it."
-"The Valley's First Song","The person you met hums a tune their grandmother taught them. The melody matches the rhythm of the quarry blasts, though it is far older than the works. “There is a stone circle beyond the ridge where this song was first sung. Come with me. It may tell us how to quiet what we have woken.”
+Each player, in turn, reads their Motive's Call script aloud."
+"The Empty Barrow","The person you met grips a written list of the laborers who opened the old barrow.
 
-Requires: Words or Wild. Echo: A player with a Family or Knowledge Motive may reveal it."
-"The Empty Watchtower","An abandoned watchtower has lit its fire for the first time in a hundred years. The person you met found the same tower marked on a map beneath the quarry. “We need to climb up and see what it is watching for. If the old defenses are waking, the threat must be close.”
+“You did not turn away when this happened. I need people who will not turn away now. Ever since that barrow was opened, incidents like this have become more common. I think it was never a tomb. I think it was a lock, and we have weakened it.”
 
-Requires: Wild or Steel. Echo: A player with a Duty or Protection Motive may reveal it."
-"The Stone That Remembers","A split rock from the quarry bears a vivid image of the valley before its villages were built. The person you met believes the mountain is showing what happened the last time it was opened. “Come with me to the place marked in the stone. We may be able to stop history from repeating.”
+They hold the list tighter.
 
-Requires: Lore or Wild. Echo: A player with a Knowledge or Secrets Motive may reveal it."
-"The Call from Below","The person you met heard their own name spoken from deep inside the reopened quarry. Since then, the tremors have grown stronger, and the old boundary stones have begun to crack. “I will go down there—but not alone. Come with me and help discover what is calling before the mountain breaks open.”
+“Please, go down there and examine whatever remains of that lock. I will stay and record what the laborers remember. Some of their memories are already fading.”
 
-Requires: Courage or Steel. Echo: A player with a Family or Secrets Motive may reveal it."
+Each player, in turn, reads their Motive's Call script aloud."
+"The Thirteenth Bell","The person you met flinches as the abandoned clocktower creaks in the wind.
+
+“You saw what one of these incidents could do, and you tried to stop it. I think you can reach the source. Ever since the clocktower struck thirteen, incidents like these have been happening closer together. I do not think the bell is causing them. I think it is counting down, and tonight it will strike again.”
+
+They look toward the houses where people are beginning to gather.
+
+“Please, go to the tower before it sounds and find out what it is counting. I will stay and get everyone indoors. We are running out of time.”
+
+Each player, in turn, reads their Motive's Call script aloud."
+"The Surveyor's Map","The person you met unrolls a local map, weighing its corners with trembling hands.
+
+“You helped when I had no right to expect it. I am asking again because I think you can do something about this. Ever since the royal surveyors redrew this region, strange incidents like these have been multiplying. I think the map is changing the land.”
+
+They jab a finger at the provincial archive marked beside it.
+
+“Please, go there and find the original map. I will stay and copy every new report. If the records begin changing too, we may lose our only proof of what this place used to be.”
+
+Each player, in turn, reads their Motive's Call script aloud."
+"The Sleeping Beast","The person you met speaks softly, though the enormous beast is far away in the forest.
+
+“I watched you act when the moment came. I think you can face whatever is happening in that forest. Ever since the beast appeared, incidents like this have been happening more often. I think it is dreaming them. I think we are living inside whatever it sees behind its eyes.”
+
+They glance toward the village's only road out.
+
+“Please, go to the forest and find out what it is dreaming. If it wakes, I will get everyone moving. Someone has to stay here, and someone has to go. I am asking you to go.”
+
+Each player, in turn, reads their Motive's Call script aloud."
+"The Glass Rain","The person you met holds up a fragment of glass wrapped in a cloth.
+
+“You proved you would help when it mattered. I think you can discover what is behind this. Ever since that rain fell, strange incidents like these have become more frequent. I think these fragments are pieces of something, and every day I become more certain that they are trying to come together.”
+
+They place the bundle carefully on the ground.
+
+“Please, go to the old weather tower, where most of the glass fell, and find out what is taking shape. I will stay and keep everyone away from the fragments before anyone else touches them.”
+
+Each player, in turn, reads their Motive's Call script aloud."
+"The Merchant's Black Seeds","The person you met places a sealed packet on the table as though it might bite.
+
+“You know what these incidents are like. You faced one yourself. I think you can follow this back to its beginning. Ever since the traveling merchant sold these black seeds, incidents like this have been occurring more often along the trade roads. I do not think they were meant to be sold. I think they were meant to be scattered.”
+
+They push the packet away.
+
+“Please, follow the merchant's route to the next market and find out where these seeds came from. I will stay and stop anyone planting the packets that remain. If more are already on their way, we have to know.”
+
+Each player, in turn, reads their Motive's Call script aloud."
