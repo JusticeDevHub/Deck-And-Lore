@@ -1,0 +1,41 @@
+name,front
+"The Flooded Crossing","A flooded river has covered the crossing, and the current is pulling at the party's supplies. Secure a rope and get everyone and everything across.
+
+On success: The party reaches the far bank with its equipment dry.
+On failure: Everyone reaches the far bank, but a bundle of supplies is swept away."
+"The Fallen Pass","A rockslide has buried the mountain path. Clear a route before night forces the party into the exposed valley below.
+
+On success: The party opens the path and crosses before dark.
+On failure: The party climbs over the slide after dark, losing food and time but reaching the other side."
+"The Frightened Herd","A terrified herd blocks the road, crushing everything caught beneath its hooves. Calm or redirect the animals before they scatter the party's equipment.
+
+On success: The herd parts, and the party continues with its supplies intact.
+On failure: The party escapes the road, but its provisions are trampled before the herd passes."
+"The Contradictory Signposts","Every signpost at the crossroads points toward a different destination, and their arrows change whenever the party looks away. Determine which road is real.
+
+On success: The party finds the true road and a shorter route through the hills.
+On failure: The party loses half a day to false turns before finally finding the road again."
+"The Cart on the Bridge","A broken cart loaded with stone blocks a narrow bridge. Move it before the bridge gives way beneath its weight.
+
+On success: The cart is cleared, and the party salvages useful materials from its cargo.
+On failure: The cart and its cargo fall into the gorge, but the bridge remains standing and the party crosses."
+"The Dark Mile","Darkness fills the next mile of road so completely that even lanterns illuminate only a few steps. Keep the party together and find a way through.
+
+On success: The party emerges with its bearings and its light still burning.
+On failure: The party emerges exhausted at dawn, having abandoned supplies while searching for the road."
+"The Returning Milestone","The party passes the same milestone for the third time. The road is folding back on itself. Find a way to break the loop.
+
+On success: The road straightens, and the party reaches unfamiliar country by midday.
+On failure: The party escapes the loop at dusk, but its food is gone and the lost day cannot be recovered."
+"The Whiteout Ridge","Snow blinds the party on an exposed ridge, and the trail has vanished beneath fresh drifts. Find shelter or a safe path down.
+
+On success: The party reaches a sheltered hollow with enough fuel for a warm fire.
+On failure: The party survives the ridge but abandons blankets and provisions in the snow."
+"The Toll at the Broken Gate","Armed guards at a ruined tollgate demand payment from anyone entering the region. Get the party through with its journey intact.
+
+On success: The guards allow the party through with its supplies and equipment.
+On failure: The guards take the party's provisions before opening the gate."
+"The Fallen Tree Bridge","A fallen tree forms the only bridge across a deep gorge, and its trunk is slick with rain. Get the party and its equipment safely across.
+
+On success: Everyone reaches the far side with their equipment secure.
+On failure: The party reaches the far side safely, but one pack breaks free and falls into the gorge."

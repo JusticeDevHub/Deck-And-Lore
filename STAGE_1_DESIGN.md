@@ -15,6 +15,10 @@ Stage 1 should answer:
 
 It should not explain the larger pattern, identify its source, or give the featured character a personal mystery.
 
+## Environment cards
+
+Environment cards provide flavor only. They do not constrain Stage 1 geography. A Stage 1 card may introduce the local forest, river, bridge, fields, stable, or settlement its incident requires.
+
 ## Narrative sequence
 
 Each card follows six beats.
@@ -27,13 +31,13 @@ The occurrence is larger than the featured character. It did not happen solely t
 
 ### 2. The incident
 
-The occurrence causes one concrete incident. A forest fire traps a woodcutter's cart; heavy snow collapses a farmer's stable; a flood tears a ferry from its mooring.
+The occurrence causes one concrete incident. A forest fire traps a woodcutter's cart; heavy snow collapses a stablekeeper's stable; a flood tears a ferry from its mooring.
 
 The incident needs an immediate potential cost, but it should remain a single scene rather than a sequence of tasks.
 
 ### 3. The incidental victim
 
-Generate one ordinary person caught in the incident. Give them a name and one memorable detail, then carry that same person into Stage 2.
+**Generate a Character** as the ordinary local person caught in the incident. Draw their Identity, place their character piece, and attach a face-down Motive, then carry that same person into Stage 2.
 
 The victim is interchangeable. Another person in the same place could have suffered the same incident. They are not chosen, personally targeted, uniquely affected, or connected to the phenomenon by blood, history, possession, or identity.
 
@@ -41,13 +45,13 @@ The featured person must survive and remain able to deliver the Stage 2 Call.
 
 ### 4. The intervention
 
-The featured person asks for one specific action and briefly offers what little they can give in return: “This is all I can give you.” Resolve that action with one roll.
+The featured person asks for one specific action. Resolve that action with one roll. Do not negotiate or offer a reward during the emergency.
 
 Do not print a `Requires` line. The players choose their approach and resolve it through the core challenge rules.
 
 ### 5. The consequence
 
-On success, resolve the immediate danger. The featured person personally grants the promised reward, then state: **One player draws a Rare card.**
+On success, resolve the immediate danger. The featured person rewards the players for their help, then state: **One player draws a Rare card.**
 
 On failure, apply a final consequence: an animal dies, a home burns, a boat is destroyed, a harvest is lost, or someone dies outright.
 
@@ -77,11 +81,11 @@ Do not add a clue object, hidden passage, prophecy, or mysterious discovery. The
 ## Card format
 
 ```text
-Stage 1 Character: Generate an ordinary local person; give them a name and one memorable detail.
+Generate a Character as the ordinary local person.
 
-Describe the environmental occurrence. Show the specific incident it caused and the person caught in it. End with their request for one specific action and their brief offer: “This is all I can give you.”
+Describe the environmental occurrence. Show the specific incident it caused and the person caught in it. End with their request for one specific action.
 
-On success: Resolve the incident. The featured person grants the promised reward. One player draws a Rare card.
+On success: Resolve the incident. The featured person rewards the players for their help. One player draws a Rare card.
 On failure: Apply a final consequence that requires no additional scene.
 
 Close with the person's brief expression of unease about the occurrence or its effect on the surrounding setting.
@@ -93,7 +97,13 @@ Stage 1 provides the incident and the person. Stage 2 provides the pattern.
 
 The same person returns in Stage 2 and reveals that incidents like this have become more frequent since a particular event or change. They acknowledge the players' earlier intervention, voice a personal guess about the connection, then desperately ask the players to investigate the suspected source without joining them because they believe the players may be willing and capable of helping. After the request, each player reads their Motive's Call script aloud.
 
-Stage 2 must not assume whether the Stage 1 intervention succeeded. The featured person can bring the Call after either relief or loss.
+Stage 2 must not assume whether the Stage 1 intervention succeeded. The featured person can bring the Call after either relief or loss. Acknowledge the players' willingness and effort rather than implying that they resolved the incident successfully.
+
+Every Stage 2 card must work after every Stage 1 card. It may rely only on the shared history of the local, the incident, the attempted intervention, and the local's survival. Stage 2 introduces its trailhead as new information; it must not assume Stage 1's geography, environmental occurrence, imagery, or outcome. When the trailhead is in a different place, use a transition such as “Later.”
+
+The local's suspicion must remain uncertain, including in the investigation request. Give the players a reliable destination or lead without instructing them to confirm a premise the local only guessed. Avoid fixed deadlines and additional supernatural effects that would constrain Stage 3 or later cards.
+
+When the players depart, move the local's character piece to **Home / Left Behind**. The local does not accompany the journey, but their Identity and Motive remain available if the story returns to them.
 
 ## Review checklist
 
@@ -105,7 +115,7 @@ Before accepting a Stage 1 card, confirm:
 4. Could the same incident have happened to anyone in the same circumstances?
 5. Is the featured person free of personal targeting or special significance?
 6. Is there one request and one roll, with no `Requires` line?
-7. Does the featured person offer a reward and personally grant it on success, allowing one player to draw a Rare card?
+7. Does the featured person reward the players on success, allowing one player to draw a Rare card?
 8. Does failure end the immediate incident without creating another task?
 9. Does the featured person survive to deliver the Stage 2 Call?
 10. Does the closing unease concern the setting rather than explain a mystery?
