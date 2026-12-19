@@ -1,7 +1,7 @@
 # Deck and Lore — Game Design
 
 **Status:** Active story-engine redesign — design v2.0  
-**Updated:** 2026-12-14  
+**Updated:** 2026-12-15  
 **Format:** GM-less cooperative storytelling card game  
 **Players:** 1–8; designed for 2–4, with solo supported  
 **Session length:** 40–60 minutes remains the target; timing for twelve stages is unverified  
@@ -31,7 +31,7 @@ The target structure is twelve stages. Each stage has a distinct narrative funct
 | # | Stage | Function |
 |---:|---|---|
 | 1 | **The Incident** | An unusual environmental occurrence harms an ordinary local. The players intervene, and the local rewards success with a Rare draw. |
-| 2 | **The Call** | The same local acknowledges the intervention, reveals a growing pattern, offers a trailhead, and asks for help while remaining behind. Each player reads a Motive Call script. |
+| 2 | **The Call** | The same local acknowledges the intervention, reveals a growing pattern, offers a trailhead, and asks for help while remaining behind. Generate a Destination from the Stage 2 landmark and two Environment cards, then each player reads a Motive Call script. |
 | 3 | **The Mentor and the Road** | Resolve a Road Challenge on the way to the Stage 2 destination. A powerful Mentor recognizes the shared journey, offers guidance about that destination, grants a Mythical draw, and departs. |
 | 4 | **The Threshold** | The party crosses into a different space: another country, an enchanted region, a hidden society, or territory where old assumptions no longer apply. |
 | 5 | **The First Trial** | An NPC and challenge provide the first substantial piece of the truth. |
@@ -58,10 +58,13 @@ A Stage card presents, as applicable:
 1. The current scene.
 2. Any supporting-deck draw.
 3. Character generation.
-4. The encounter.
-5. The challenge and roll.
-6. The appropriate outcome.
-7. Guidance, rewards, and transition text.
+4. Destination generation.
+5. The encounter.
+6. The challenge and roll.
+7. The appropriate outcome.
+8. Guidance, rewards, and transition text.
+
+This list is an inventory of possible elements, not a required sequence. The printed card controls when each element appears.
 
 A controlling Stage card may instruct the players to draw from a supporting deck. Supporting cards remain independent and contain no instructions for future draws.
 
@@ -325,6 +328,14 @@ The resulting combination is:
 
 Environment cards provide narrative context only. They do not replace or invalidate the Stage 2 landmark, add difficulty modifiers, or establish the actual mechanism. With 10 Stage 2 cards, 10 Settings, and 10 Features, the system provides 1,000 destination combinations.
 
+When writing Environment cards:
+
+- A **Setting** supplies a broad region rather than a second investigation landmark.
+- A **Feature** supplies a local detail or nearby inhabitants rather than a second destination.
+- Every Setting and Feature must work with every Stage 2 landmark.
+- Neither deck may establish the actual mechanism or require a particular Stage 1 outcome, Mentor, Identity, or Motive.
+- The Stage 2 landmark may introduce any geography it requires; the Environment cards must not contradict or invalidate it.
+
 ## 14. Creatures and summons
 
 Creatures exist when a story or card invokes them. There is no creature deck or wandering-monster ecology.
@@ -376,7 +387,9 @@ A possible full production target is approximately 300 cards: twelve Stage decks
 
 Each Stage 1 card introduces the setting through one environmental occurrence with clear, impersonal wrongness. That occurrence causes one specific incident for an incidental local victim.
 
-The card asks for one action and resolves it with one roll. On success, the local rewards the players and one player draws a Rare card. On failure, the consequence is final: property, animals, resources, or lives are lost without creating another required rescue or treatment scene.
+The card asks for one action, then instructs: **Describe how you help, then make the challenge roll.** Resolve that action with one roll. On success, the local expresses gratitude through a brief in-world gesture broad enough to accommodate any Rare card type, and one player draws a Rare card. On failure, the consequence is final: property, animals, resources, or lives are lost without creating another required rescue or treatment scene.
+
+Present the occurrence's clearest uncanny detail in the opening rather than withholding it for the closing unease. Give each outcome one brief human reaction so the local's relief, gratitude, grief, or physical response accompanies what was saved or lost.
 
 The local survives to deliver Stage 2. Their closing unease concerns the setting rather than a personal mystery.
 
@@ -391,6 +404,8 @@ Stage 2 is a trailhead, not a hidden explanation.
 The local acknowledges the players' effort rather than the outcome of their intervention, uses generic language such as “strange incidents like these,” and explains that incidents have become more frequent ever since an observable event. They offer a limited suspicion and desperately ask the players to investigate while they remain behind.
 
 Every Stage 2 card must work after every Stage 1 card and either outcome. It may rely only on these shared facts: the players met the local, an incident occurred, the players attempted to help, and the local survived. Introduce the trailhead's geography, objects, and earlier events as new information. Use a transition such as “Later” when moving to a new scene, and never assume Stage 1's environment, events, imagery, or outcome.
+
+A landmark must be a specific investigable place, not a broad region or the creature being investigated. The opening must not imply that the local can see or hear a distant destination. Establish knowledge of a distant landmark through reports, travelers, maps, objects, or other plausible sources.
 
 Keep the observable event and the local's suspicion distinct. The request must provide a concrete destination or lead without treating that suspicion as established fact. Avoid fixed deadlines, additional supernatural effects, and metaphysical claims that would constrain the Stage 3 guidance or later mechanisms.
 

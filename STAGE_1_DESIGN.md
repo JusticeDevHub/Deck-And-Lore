@@ -27,7 +27,7 @@ Each card follows six beats.
 
 Begin with something affecting the environment or a community: a disaster, unusual weather, animal behavior, unnatural darkness, or another widespread condition.
 
-The occurrence is larger than the featured character. It did not happen solely to create their personal crisis. It contains one clear, impersonal wrongness in timing, scale, or behavior: fire turns against the wind, wolves hunt in silence, or tremors arrive at exactly equal intervals. A natural event can remain natural in type while behaving strangely. This wrongness is what gives Stage 2 its foundation.
+The occurrence is larger than the featured character. It did not happen solely to create their personal crisis. It contains one clear, impersonal wrongness in timing, scale, or behavior: fire turns against the wind, wolves hunt in silence, or tremors arrive at exactly equal intervals. A natural event can remain natural in type while behaving strangely. Present this wrongness in the opening occurrence rather than withholding its clearest detail for the closing unease. This wrongness is what gives Stage 2 its foundation.
 
 ### 2. The incident
 
@@ -45,15 +45,21 @@ The featured person must survive and remain able to deliver the Stage 2 Call.
 
 ### 4. The intervention
 
-The featured person asks for one specific action. Resolve that action with one roll. Do not negotiate or offer a reward during the emergency.
+The featured person asks for one specific action. Immediately after their request, invite the players into the scene with:
+
+> **Describe how you help, then make the challenge roll.**
+
+Resolve that action with one roll. Do not negotiate or offer a reward during the emergency.
 
 Do not print a `Requires` line. The players choose their approach and resolve it through the core challenge rules.
 
 ### 5. The consequence
 
-On success, resolve the immediate danger. The featured person rewards the players for their help, then state: **One player draws a Rare card.**
+On success, resolve the immediate danger. Express the featured person's gratitude through a brief in-world gesture, then state: **One player draws a Rare card.** Keep the gesture broad enough to accommodate any Rare card type: Ability, Item, or Weapon.
 
 On failure, apply a final consequence: an animal dies, a home burns, a boat is destroyed, a harvest is lost, or someone dies outright.
+
+Give each outcome one brief human reaction, such as relief, gratitude, grief, or a telling physical action. The featured person remains incidental to the occurrence, but their voice and response should still belong to a particular person. Do not reduce an outcome to an inventory of what was saved or lost.
 
 Failure must not create another problem that needs to be solved before Stage 2. Avoid trapped victims, missing people, untreated injuries, arrests, active rescues, or anything else that would make the players ask, “What do we do about this first?”
 
@@ -85,8 +91,10 @@ Generate a Character as the ordinary local person.
 
 Describe the environmental occurrence. Show the specific incident it caused and the person caught in it. End with their request for one specific action.
 
-On success: Resolve the incident. The featured person rewards the players for their help. One player draws a Rare card.
-On failure: Apply a final consequence that requires no additional scene.
+Describe how you help, then make the challenge roll.
+
+On success: Resolve the incident and include a brief human reaction. The featured person expresses gratitude through an in-world gesture. One player draws a Rare card.
+On failure: Apply a final consequence that requires no additional scene, and include a brief human reaction.
 
 Close with the person's brief expression of unease about the occurrence or its effect on the surrounding setting.
 ```
@@ -115,10 +123,11 @@ Before accepting a Stage 1 card, confirm:
 4. Could the same incident have happened to anyone in the same circumstances?
 5. Is the featured person free of personal targeting or special significance?
 6. Is there one request and one roll, with no `Requires` line?
-7. Does the featured person reward the players on success, allowing one player to draw a Rare card?
+7. Does the featured person express gratitude through an in-world gesture on success, allowing one player to draw a Rare card?
 8. Does failure end the immediate incident without creating another task?
 9. Does the featured person survive to deliver the Stage 2 Call?
 10. Does the closing unease concern the setting rather than explain a mystery?
+11. Does each outcome include one brief human reaction rather than only an inventory of what was saved or lost?
 
 The essential test is:
 

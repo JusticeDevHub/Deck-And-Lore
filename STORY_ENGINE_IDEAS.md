@@ -52,7 +52,7 @@ The explanation becomes coherent retrospectively.
 | Stage | Story purpose |
 |---:|---|
 | 1 | **Incident:** Environmental wrongness harms an incidental local victim. |
-| 2 | **Call:** The local offers a trailhead; each player supplies a personal reason to go. |
+| 2 | **Call:** The local offers a trailhead; the players generate a three-card destination, then each player supplies a personal reason to go. |
 | 3 | **Mentor and Road:** A challenge tests the party on the way to the Stage 2 destination; a temporary Mentor offers guidance and a Mythical gift before departing. |
 | 4 | **Threshold:** The party enters a different space where old assumptions no longer apply. |
 | 5 | **First Trial:** An NPC and challenge reveal the first substantial truth. |
@@ -96,14 +96,32 @@ Stage 2 supplies a direction and an emotional request. It does not supply the en
 
 Each Stage 2 card provides:
 
-1. **Acknowledgement:** The local recognizes the players' willingness and effort without assuming their Stage 1 intervention succeeded.
-2. **The pattern:** “Strange incidents like these have become more frequent ever since X.”
-3. **The suspicion:** The local offers a limited, uncertain explanation in their own voice.
-4. **The request:** They desperately ask the players to pursue a specific lead while they remain behind.
-5. **Destination generation:** Generate a Destination using the Stage 2 landmark and two Environment cards.
-6. **The players' response:** Each player reads their Motive's Call script aloud.
+1. **Opening scene:** Reestablish the local and introduce the trailhead without placing a distant destination within their sight or hearing.
+2. **Acknowledgement:** The local recognizes the players' willingness and effort without assuming their Stage 1 intervention succeeded.
+3. **The pattern:** “Strange incidents like these have become more frequent ever since X.”
+4. **The suspicion:** The local offers a limited, uncertain explanation in their own voice.
+5. **The local's reaction:** A gesture, movement, or physical response carries the scene's emotional weight.
+6. **The request:** They desperately ask the players to pursue a specific lead while they remain behind.
+7. **Destination generation:** Generate a Destination using the Stage 2 landmark and two Environment cards.
+8. **The players' response:** Each player reads their Motive's Call script aloud.
 
 A strict, repeatable formula is desirable. Blind combinations of incidents, trailheads, Identities, Motives, and later stages provide the variety.
+
+Use this production template:
+
+```text
+Later, describe the opening scene and introduce the trailhead.
+
+The local acknowledges the players' effort, explains the pattern, and offers a limited suspicion.
+
+Show the local's emotional or physical reaction.
+
+The local desperately asks the players to investigate while they remain behind.
+
+Generate a Destination using the card's landmark. Draw one Environment: Setting and one Environment: Feature. Keep the three destination cards together.
+
+Each player, in turn, reads their Motive's Call script aloud.
+```
 
 After the local's request, **Generate a Destination**. Use the landmark supplied by the Stage 2 card, draw one **Environment: Setting** and one **Environment: Feature**, and place both draws with the Stage 2 card. The Setting supplies the landmark's broader location, and the Feature supplies a local detail. The resulting three-card destination is:
 
@@ -116,6 +134,8 @@ Keep these cards together through Stage 3 and the investigation that follows. Th
 Every Stage 2 card must work after every Stage 1 card and either outcome. The only guaranteed shared history is that the players met the local, an incident occurred, the players attempted to help, and the local survived.
 
 Introduce the trailhead's geography, objects, and earlier events as new information. A word such as “again” must not accidentally make an unestablished event part of Stage 1. When the scene moves from the incident to the trailhead, use a simple transition such as “Later.”
+
+A landmark must be a specific investigable place, not a broad region or the creature being investigated. The opening must not imply that the local can see or hear a distant destination. Establish knowledge of a distant landmark through reports, travelers, maps, objects, or other plausible sources.
 
 ### Suspicion and investigation
 
@@ -199,7 +219,7 @@ The Mentor's later death is one possible outcome if the story returns to them, n
 
 ## Ten optional catalysts
 
-These are mechanisms players can discover and interpret, not canonical plots assigned at setup. Each can support different Motives and endings.
+These are mechanisms players can discover and interpret, not canonical plots assigned at setup. Each can support different Motives and endings. They are cross-compatible sources of inspiration, not ten secret answers mapped one-to-one to the ten Stage 2 Calls.
 
 ### 1. The Seven Crystal Hearts
 
