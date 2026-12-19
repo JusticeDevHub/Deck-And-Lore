@@ -20,6 +20,7 @@ import { createId } from "@/lib/csv";
 import type { Game } from "@/lib/games";
 import type { BoardPoint, BoardView } from "@/components/use-board-camera";
 import { INITIAL_BOARD_VIEW, useBoardCamera } from "@/components/use-board-camera";
+import { DiceRoller } from "@/components/dice-roller";
 
 const STORAGE_KEY = "deck-and-lore-playtest-v3";
 
@@ -604,6 +605,7 @@ function GameTable({
           <UserRoundPlus size={16} />
           <span>Add character</span>
         </button>
+        <DiceRoller />
         <button
           className="tool-button reset-tool"
           onClick={resetTable}

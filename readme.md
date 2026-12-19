@@ -2,6 +2,8 @@
 
 A full-screen tabletop card playtester with multiple game options. Use the **Game** selector to switch between **Deck & Lore** and **Tarot & Poker**. Each game has its own saved table and draw piles. Draw cards directly onto the board, then drag, flip, or remove them. Face-down cards show only the card back design. Drag empty board space with the mouse to pan and use the mouse wheel to zoom around the cursor; two-finger pan and pinch zoom remain available on touchscreens.
 
+The **Dice** control rolls 1–12 dice with d4, d6, d8, d10, d12, d20, or d100 sides. It defaults to 2d6 and shows an animated roll, individual results, and the total. Click **Shake again** repeatedly to reshuffle only the dice still moving; after a pause, the remaining dice settle from left to right.
+
 Deck & Lore decks are loaded from CSV files in `data/decks/` by the app; nothing is uploaded through the browser. Tarot & Poker loads `data/tarot-and-poker/tarot.csv` and `data/tarot-and-poker/poker.csv`: a standard 78-card Tarot deck (22 Major Arcana and 56 Minor Arcana) and a standard 52-card poker deck. Select either deck independently to draw or shuffle it.
 
 The starter library contains 14 decks and 170 cards: 10 cards in each of the eight current Stage decks; 10 **Road Challenge** cards; 10 **Environment: Setting** cards and 10 **Environment: Feature** cards; and 20 cards in each hand-card tier: **Common**, **Rare**, and **Mythical**.
