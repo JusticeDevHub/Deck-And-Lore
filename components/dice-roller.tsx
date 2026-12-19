@@ -120,6 +120,9 @@ export function DiceRoller() {
   const active = phase !== "idle";
   const hasResults = results.length === amount && lockedCount === amount && results.length > 0;
   const total = results.reduce((sum, value) => sum + value, 0);
+  const minimum = amount;
+  const maximum = amount * sides;
+  const rollPercentage = maximum === minimum ? 100 : Math.round(((total - minimum) / (maximum - minimum)) * 100);
 
   return (
     <div className="dice-roller" ref={rootRef}>
@@ -184,9 +187,20 @@ export function DiceRoller() {
               );
             })}
           </div>
-          <div className="dice-summary" role="status" aria-live="polite">
-            {phase === "shaking" ? "Shaking…" : phase === "settling" ? "Settling…" : hasResults ? <>Total <strong>{total}</strong></> : "Ready to roll"}
-            {hasResults && <span className="sr-only"> Results: {results.join(", ")}.</span>}
+          <div className="dice-summary">
+            <div className="dice-status" role="status" aria-live="polite">
+              {phase === "shaking" ? "Shaking…" : phase === "settling" ? "Settling…" : hasResults ? <>Total <strong>{total}</strong></> : "Ready to roll"}
+              {hasResults && (
+                <span className="sr-only">
+                  Results: {results.join(", ")}. This roll is {rollPercentage}% of the range from {minimum} to {maximum}.
+                </span>
+              )}
+            </div>
+            <div className="dice-roll-range" title="Roll position between the minimum and maximum">
+              <span>MIN <strong>{minimum}</strong></span>
+              <span>MAX <strong>{maximum}</strong></span>
+              <span>OF RANGE <strong>{hasResults ? `${rollPercentage}%` : "—"}</strong></span>
+            </div>
           </div>
 
           <button
