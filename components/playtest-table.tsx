@@ -17,6 +17,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, MouseEvent, PointerEvent } from "react";
 import type { Deck, TableCard } from "@/lib/csv";
 import { createId } from "@/lib/csv";
+import type { Game } from "@/lib/games";
 import type { BoardPoint, BoardView } from "@/components/use-board-camera";
 import { INITIAL_BOARD_VIEW, useBoardCamera } from "@/components/use-board-camera";
 
@@ -127,7 +128,28 @@ function randomVisiblePosition(
   };
 }
 
-export function PlaytestTable({ decks }: { decks: Deck[] }) {
+function gameStorageKey(gameId: string): string {
+  return gameId === "deck-and-lore" ? STORAGE_KEY : `${STORAGE_KEY}-${gameId}`;
+}
+
+export function PlaytestTable({ games }: { games: Game[] }) {
+  const [activeGameId, setActiveGameId] = useState(games[0]?.id ?? "");
+  const activeGame = games.find((game) => game.id === activeGameId) ?? games[0];
+
+  if (!activeGame) return null;
+  return <GameTable key={activeGame.id} game={activeGame} games={games} onGameChange={setActiveGameId} />;
+}
+
+function GameTable({
+  game,
+  games,
+  onGameChange,
+}: {
+  game: Game;
+  games: Game[];
+  onGameChange: (gameId: string) => void;
+}) {
+  const decks = game.decks;
   const [activeDeckId, setActiveDeckId] = useState(decks[0]?.id ?? "");
   const [drawPiles, setDrawPiles] = useState(() => shuffledDrawPiles(decks));
   const [tableCards, setTableCards] = useState<TableCard[]>([]);
@@ -163,7 +185,7 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = localStorage.getItem(gameStorageKey(game.id));
       if (saved) {
         const parsed: unknown = JSON.parse(saved);
         if (!isSavedGame(parsed)) throw new Error("Saved table data has an unexpected format.");
@@ -196,19 +218,19 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
     } finally {
       setLoaded(true);
     }
-  }, [decks, boardRef]);
+  }, [decks, boardRef, game.id]);
 
   useEffect(() => {
     if (!loaded) return;
     try {
       localStorage.setItem(
-        STORAGE_KEY,
+        gameStorageKey(game.id),
         JSON.stringify({ coordinateSpace: "world-pixels", activeDeckId, drawPiles, tableCards, characters } satisfies SavedGame),
       );
     } catch (reason) {
       setMessage(reason instanceof Error ? `Could not save the table: ${reason.message}` : "Could not save the table.");
     }
-  }, [loaded, activeDeckId, drawPiles, tableCards, characters]);
+  }, [loaded, activeDeckId, drawPiles, tableCards, characters, game.id]);
 
   function drawCard() {
     if (!activeDeck || drawPile.length === 0) return;
@@ -440,7 +462,7 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
         {tableCards.map((card) => (
           <article
             key={card.id}
-            className={`play-card${dragging === card.id ? " is-dragging" : ""}`}
+            className={`play-card${dragging === card.id ? " is-dragging" : ""}${card.accent === "red" ? " red-card" : ""}`}
             style={{ left: card.x, top: card.y }}
             onPointerDown={(event) => startDrag(event, card.id, "card")}
             onPointerMove={(event) => moveItem(event, card.id, "card")}
@@ -471,8 +493,8 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
               ) : (
                 <div className="card-front-content">
                   <div className="card-topline">
-                    <span className="card-type">STORY CARD</span>
-                    <span className="card-index">✳</span>
+                    <span className="card-type">{card.typeLabel ?? "STORY CARD"}</span>
+                    <span className="card-index">{card.symbol ?? "✳"}</span>
                   </div>
                   <div className="card-ornament"><span /><span /><span /></div>
                   <div
@@ -485,7 +507,7 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
                     <h2>{card.name}</h2>
                     <p>{formatCardFront(card.front)}</p>
                   </div>
-                  <div className="card-bottomline">DECK &amp; LORE</div>
+                  <div className="card-bottomline">{card.brandLabel ?? "DECK & LORE"}</div>
                 </div>
               )}
               <div className="card-actions">
@@ -521,11 +543,23 @@ export function PlaytestTable({ decks }: { decks: Deck[] }) {
       )}
 
       <header className="board-topbar">
-        <Link className="brand" href="/" aria-label="Deck and Lore">
-          <span className="brand-mark"><Layers2 size={18} strokeWidth={2} /></span>
-          <span className="brand-name">deck<span>&amp;</span>lore</span>
-          <span className="brand-tag">PLAYTEST</span>
-        </Link>
+        <div className="board-navigation">
+          <Link className="brand" href="/" aria-label="Deck and Lore">
+            <span className="brand-mark"><Layers2 size={18} strokeWidth={2} /></span>
+            <span className="brand-name">deck<span>&amp;</span>lore</span>
+            <span className="brand-tag">PLAYTEST</span>
+          </Link>
+          <label className="game-picker">
+            <span className="game-picker-label">GAME</span>
+            <select
+              aria-label="Select game"
+              value={game.id}
+              onChange={(event) => onGameChange(event.target.value)}
+            >
+              {games.map((option) => <option key={option.id} value={option.id}>{option.name}</option>)}
+            </select>
+          </label>
+        </div>
         <div className="board-status">
           <span className="save-status"><span className="status-dot" />{loaded ? "SAVED LOCALLY" : "RESTORING TABLE"}</span>
           <span className="status-divider" />

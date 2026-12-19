@@ -21,6 +21,18 @@ function displayName(fileName: string): string {
   return title;
 }
 
+export async function loadDeck(filePath: string, name?: string): Promise<Deck> {
+  const fileName = basename(filePath);
+  const id = fileName.replace(/\.csv$/i, "");
+  try {
+    const csv = await readFile(filePath, "utf8");
+    return { id, name: name ?? displayName(fileName), cards: cardsFromCsv(csv, id) };
+  } catch (reason) {
+    const detail = reason instanceof Error ? reason.message : String(reason);
+    throw new Error(`Could not load deck "${fileName}": ${detail}`);
+  }
+}
+
 export async function loadDecks(): Promise<Deck[]> {
   const fileNames = (await readdir(DECK_DIRECTORY, { withFileTypes: true }))
     .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith(".csv"))
@@ -31,16 +43,5 @@ export async function loadDecks(): Promise<Deck[]> {
     throw new Error(`No deck CSV files were found in ${DECK_DIRECTORY}.`);
   }
 
-  return Promise.all(
-    fileNames.map(async (fileName) => {
-      const id = basename(fileName).replace(/\.csv$/i, "");
-      try {
-        const csv = await readFile(join(DECK_DIRECTORY, fileName), "utf8");
-        return { id, name: displayName(fileName), cards: cardsFromCsv(csv, id) };
-      } catch (reason) {
-        const detail = reason instanceof Error ? reason.message : String(reason);
-        throw new Error(`Could not load deck "${fileName}": ${detail}`);
-      }
-    }),
-  );
+  return Promise.all(fileNames.map((fileName) => loadDeck(join(DECK_DIRECTORY, fileName))));
 }

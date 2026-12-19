@@ -1,6 +1,8 @@
 # Deck & Lore Playtest Table
 
-A full-screen tabletop card playtester. Decks are loaded from CSV files in `data/decks/` by the app; nothing is uploaded through the browser. Draw cards directly onto the fixed board, then drag, flip, or remove them. Face-down cards show only the card back design.
+A full-screen tabletop card playtester with multiple game options. Use the **Game** selector to switch between **Deck & Lore** and **Tarot & Poker**. Each game has its own saved table and draw piles. Draw cards directly onto the board, then drag, flip, or remove them. Face-down cards show only the card back design.
+
+Deck & Lore decks are loaded from CSV files in `data/decks/` by the app; nothing is uploaded through the browser. Tarot & Poker loads `data/tarot-and-poker/tarot.csv` and `data/tarot-and-poker/poker.csv`: a standard 78-card Tarot deck (22 Major Arcana and 56 Minor Arcana) and a standard 52-card poker deck. Select either deck independently to draw or shuffle it.
 
 The starter library contains 14 decks and 170 cards: 10 cards in each of the eight current Stage decks; 10 **Road Challenge** cards; 10 **Environment: Setting** cards and 10 **Environment: Feature** cards; and 20 cards in each hand-card tier: **Common**, **Rare**, and **Mythical**.
 
@@ -12,7 +14,7 @@ During Stage 3, travel toward that same destination. Read the Stage card from to
 
 Players start with two Common hand cards. A successful challenge allows a Rare draw; a failed challenge costs the committed card. Mythical cards are exceptional milestone rewards.
 
-Every deck is shuffled when a new game starts. **Reset** asks for confirmation, clears the board and character tokens, returns the selected deck to Stage 1, and shuffles every deck. Reloading the page restores the saved table and draw-pile order.
+Every deck is shuffled when a new game starts. **Reset** asks for confirmation, clears the current game's board and character tokens, selects its first deck, and shuffles all of its decks. Reloading the page restores each game's saved table and draw-pile order.
 
 ## Run locally
 
@@ -27,7 +29,7 @@ Open [http://localhost:3000](http://localhost:3000). The current table and draw-
 
 Add a UTF-8 CSV file to `data/decks/`. Its file name becomes the deck name; for example, `14-my-new-deck.csv` appears as **My New Deck**. Deck files are read by the app on the server when it starts/builds. The numbered starter file names keep the eight Stage decks first, followed by the Environment decks and the Common, Rare, and Mythical hand decks.
 
-Each deck CSV must have `name` and `front` columns:
+Each deck CSV must have `name` and `front` columns. Optional `typeLabel`, `symbol`, `brandLabel`, and `accent` columns control card presentation; `red` is the supported accent value.
 
 ```csv
 name,front

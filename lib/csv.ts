@@ -2,6 +2,10 @@ export type CardDefinition = {
   id: string;
   name: string;
   front: string;
+  typeLabel?: string;
+  symbol?: string;
+  brandLabel?: string;
+  accent?: "red";
 };
 
 export type Deck = {
@@ -64,21 +68,36 @@ export function cardsFromCsv(text: string, idPrefix = "card"): CardDefinition[] 
   const indexes = {
     name: headers.indexOf("name"),
     front: headers.indexOf("front"),
+    typeLabel: headers.indexOf("typelabel"),
+    symbol: headers.indexOf("symbol"),
+    brandLabel: headers.indexOf("brandlabel"),
+    accent: headers.indexOf("accent"),
   };
-  const missing = Object.entries(indexes)
-    .filter(([, index]) => index === -1)
-    .map(([header]) => header);
+  const requiredColumns = ["name", "front"] as const;
+  const missing = requiredColumns.filter((header) => indexes[header] === -1);
   if (missing.length) {
     throw new Error(`Missing required column${missing.length > 1 ? "s" : ""}: ${missing.join(", ")}.`);
   }
 
-  const cards = dataRows.map((values, index) => {
+  const cards = dataRows.map((values, index): CardDefinition => {
     const name = values[indexes.name]?.trim() ?? "";
     const front = values[indexes.front]?.trim() ?? "";
+    const accent = values[indexes.accent]?.trim() ?? "";
     if (!name || !front) {
       throw new Error(`Row ${index + 2} needs a name and front value.`);
     }
-    return { id: `${idPrefix}-${index + 1}`, name, front };
+    if (accent && accent !== "red") {
+      throw new Error(`Row ${index + 2} has an unsupported accent: ${accent}.`);
+    }
+    return {
+      id: `${idPrefix}-${index + 1}`,
+      name,
+      front,
+      typeLabel: values[indexes.typeLabel]?.trim() || undefined,
+      symbol: values[indexes.symbol]?.trim() || undefined,
+      brandLabel: values[indexes.brandLabel]?.trim() || undefined,
+      accent: accent === "red" ? "red" : undefined,
+    };
   });
 
   if (!cards.length) throw new Error("The CSV has headers but no cards.");

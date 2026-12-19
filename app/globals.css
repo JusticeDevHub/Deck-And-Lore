@@ -190,6 +190,8 @@ button:disabled { cursor: not-allowed; }
 }
 .card-type { color: #929a8b; font-size: 7px; }
 .card-index { color: #8b9b80; font-size: 11px; }
+.red-card .card-front-content { color: #934d48; }
+.red-card .card-index, .red-card .card-copy p { color: #ad625b; }
 
 .card-ornament {
   display: flex;
@@ -352,6 +354,38 @@ button:disabled { cursor: not-allowed; }
   display: flex;
   align-items: center;
   pointer-events: auto;
+}
+.board-navigation {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: auto;
+}
+.game-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 10px 6px;
+  border: 1px solid #ffffffad;
+  border-radius: 7px;
+  background: #fbfaf6d9;
+  box-shadow: 0 3px 12px #25342e08;
+}
+.game-picker-label {
+  color: #929a91;
+  font-family: var(--mono);
+  font-size: 6px;
+  letter-spacing: .11em;
+}
+.game-picker select {
+  max-width: 155px;
+  padding: 0 4px 0 0;
+  border: 0;
+  background: transparent;
+  color: #405248;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
 }
 .brand {
   gap: 9px;
@@ -537,10 +571,12 @@ button:disabled { cursor: not-allowed; }
 @media (max-width: 760px) {
   .empty-board { width: 270px; height: 270px; }
   .board-topbar { top: 13px; right: 13px; left: 13px; }
+  .board-navigation { gap: 8px; }
   .brand { gap: 7px; }
   .brand-mark { width: 31px; height: 31px; }
-  .brand-name { font-size: 17px; }
-  .brand-tag { margin-left: 1px; padding: 4px 5px; font-size: 7px; }
+  .board-navigation .brand-name, .board-navigation .brand-tag { display: none; }
+  .game-picker { padding: 4px 8px 5px; }
+  .game-picker select { max-width: 132px; font-size: 10px; }
   .board-status { gap: 8px; padding: 8px 9px; }
   .save-status { font-size: 0; }
   .save-status .status-dot { width: 7px; height: 7px; }
