@@ -59,7 +59,9 @@ button:disabled { cursor: not-allowed; }
   overflow: hidden;
   pointer-events: auto;
   touch-action: none;
+  cursor: grab;
 }
+.table-surface.is-panning { cursor: grabbing; }
 
 .table-content {
   position: absolute;

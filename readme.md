@@ -1,6 +1,6 @@
 # Deck & Lore Playtest Table
 
-A full-screen tabletop card playtester with multiple game options. Use the **Game** selector to switch between **Deck & Lore** and **Tarot & Poker**. Each game has its own saved table and draw piles. Draw cards directly onto the board, then drag, flip, or remove them. Face-down cards show only the card back design.
+A full-screen tabletop card playtester with multiple game options. Use the **Game** selector to switch between **Deck & Lore** and **Tarot & Poker**. Each game has its own saved table and draw piles. Draw cards directly onto the board, then drag, flip, or remove them. Face-down cards show only the card back design. Drag empty board space with the mouse to pan and use the mouse wheel to zoom around the cursor; two-finger pan and pinch zoom remain available on touchscreens.
 
 Deck & Lore decks are loaded from CSV files in `data/decks/` by the app; nothing is uploaded through the browser. Tarot & Poker loads `data/tarot-and-poker/tarot.csv` and `data/tarot-and-poker/poker.csv`: a standard 78-card Tarot deck (22 Major Arcana and 56 Minor Arcana) and a standard 52-card poker deck. Select either deck independently to draw or shuffle it.
 

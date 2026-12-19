@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { MouseEvent, PointerEvent } from "react";
 
 export type BoardPoint = {
@@ -19,18 +19,31 @@ type PinchGesture = {
   anchor: BoardPoint;
 };
 
+type MousePan = {
+  pointerId: number;
+  startX: number;
+  startY: number;
+  startView: BoardView;
+  moved: boolean;
+};
+
+const MIN_BOARD_SCALE = 0.4;
+const MAX_BOARD_SCALE = 2.5;
+
 export const INITIAL_BOARD_VIEW: BoardView = { scale: 1, x: 0, y: 0 };
 
 export function useBoardCamera(cancelItemInteraction: () => void, onMultiTouchEnd: () => void) {
   const boardRef = useRef<HTMLDivElement>(null);
   const [boardView, setBoardView] = useState(INITIAL_BOARD_VIEW);
+  const [isPanning, setIsPanning] = useState(false);
   const boardViewRef = useRef(INITIAL_BOARD_VIEW);
   const touchPointsRef = useRef(new Map<number, BoardPoint>());
   const pinchGestureRef = useRef<PinchGesture | null>(null);
+  const mousePanRef = useRef<MousePan | null>(null);
   const multiTouchRef = useRef(false);
   const suppressBoardClickRef = useRef(false);
 
-  function updateBoardView(view: BoardView) {
+  const updateBoardView = useCallback((view: BoardView) => {
     if (
       !Number.isFinite(view.scale) ||
       view.scale <= 0 ||
@@ -41,7 +54,36 @@ export function useBoardCamera(cancelItemInteraction: () => void, onMultiTouchEn
     }
     boardViewRef.current = view;
     setBoardView(view);
-  }
+  }, []);
+
+  useEffect(() => {
+    const board = boardRef.current;
+    if (!board) return;
+    const boardElement: HTMLDivElement = board;
+
+    function zoomWithWheel(event: WheelEvent) {
+      if ((event.target as Element).closest(".card-copy")) return;
+      const bounds = boardElement.getBoundingClientRect();
+      const view = boardViewRef.current;
+      const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? boardElement.clientHeight : 1);
+      if (delta === 0) return;
+
+      event.preventDefault();
+      const anchor = {
+        x: (event.clientX - bounds.left - view.x) / view.scale,
+        y: (event.clientY - bounds.top - view.y) / view.scale,
+      };
+      const scale = Math.min(MAX_BOARD_SCALE, Math.max(MIN_BOARD_SCALE, view.scale * Math.exp(-delta * 0.0015)));
+      updateBoardView({
+        scale,
+        x: event.clientX - bounds.left - anchor.x * scale,
+        y: event.clientY - bounds.top - anchor.y * scale,
+      });
+    }
+
+    boardElement.addEventListener("wheel", zoomWithWheel, { passive: false });
+    return () => boardElement.removeEventListener("wheel", zoomWithWheel);
+  }, [updateBoardView]);
 
   function screenToBoard(clientX: number, clientY: number): BoardPoint | null {
     const board = boardRef.current;
@@ -52,6 +94,53 @@ export function useBoardCamera(cancelItemInteraction: () => void, onMultiTouchEn
       x: (clientX - bounds.left - view.x) / view.scale,
       y: (clientY - bounds.top - view.y) / view.scale,
     };
+  }
+
+  function startMousePan(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType !== "mouse" || event.button !== 0 || multiTouchRef.current) return;
+    if ((event.target as Element).closest("button, a, select, input, .play-card, .character-token")) return;
+    const board = boardRef.current;
+    if (!board) return;
+
+    mousePanRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      startView: boardViewRef.current,
+      moved: false,
+    };
+    board.setPointerCapture(event.pointerId);
+    setIsPanning(true);
+    event.preventDefault();
+  }
+
+  function moveMousePan(event: PointerEvent<HTMLElement>) {
+    const pan = mousePanRef.current;
+    if (event.pointerType !== "mouse" || !pan || pan.pointerId !== event.pointerId) return;
+    const deltaX = event.clientX - pan.startX;
+    const deltaY = event.clientY - pan.startY;
+    if (!pan.moved && Math.hypot(deltaX, deltaY) < 3) return;
+
+    pan.moved = true;
+    suppressBoardClickRef.current = true;
+    updateBoardView({
+      scale: pan.startView.scale,
+      x: pan.startView.x + deltaX,
+      y: pan.startView.y + deltaY,
+    });
+    event.preventDefault();
+  }
+
+  function endMousePan(event: PointerEvent<HTMLElement>) {
+    const pan = mousePanRef.current;
+    if (event.pointerType !== "mouse" || !pan || pan.pointerId !== event.pointerId) return;
+    mousePanRef.current = null;
+    setIsPanning(false);
+    if (pan.moved) {
+      window.setTimeout(() => {
+        suppressBoardClickRef.current = false;
+      }, 0);
+    }
   }
 
   function trackTouchStart(event: PointerEvent<HTMLElement>) {
@@ -105,7 +194,10 @@ export function useBoardCamera(cancelItemInteraction: () => void, onMultiTouchEn
     if (!gesture || !first || !second || !board) return;
 
     const distance = Math.max(1, Math.hypot(second.x - first.x, second.y - first.y));
-    const scale = gesture.startScale * (distance / gesture.startDistance);
+    const scale = Math.min(
+      MAX_BOARD_SCALE,
+      Math.max(MIN_BOARD_SCALE, gesture.startScale * (distance / gesture.startDistance)),
+    );
     const bounds = board.getBoundingClientRect();
     updateBoardView({
       scale,
@@ -145,8 +237,12 @@ export function useBoardCamera(cancelItemInteraction: () => void, onMultiTouchEn
     boardRef,
     boardView,
     boardViewRef,
+    isPanning,
     updateBoardView,
     screenToBoard,
+    startMousePan,
+    moveMousePan,
+    endMousePan,
     trackTouchStart,
     trackTouchMove,
     trackTouchEnd,

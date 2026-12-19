@@ -164,8 +164,12 @@ function GameTable({
     boardRef,
     boardView,
     boardViewRef,
+    isPanning,
     updateBoardView,
     screenToBoard,
+    startMousePan,
+    moveMousePan,
+    endMousePan,
     trackTouchStart,
     trackTouchMove,
     trackTouchEnd,
@@ -424,9 +428,13 @@ function GameTable({
       onClickCapture={suppressGestureClick}
     >
       <div
-        className="table-surface"
+        className={`table-surface${isPanning ? " is-panning" : ""}`}
         ref={boardRef}
-        aria-label="Playtest board. Drag cards with one finger; use two fingers to pan and zoom."
+        onPointerDown={startMousePan}
+        onPointerMove={moveMousePan}
+        onPointerUp={endMousePan}
+        onPointerCancel={endMousePan}
+        aria-label="Playtest board. Drag empty space or use two fingers to pan; scroll or pinch to zoom."
       >
         <div
           className="table-content"
@@ -609,7 +617,7 @@ function GameTable({
 
       <div className="board-hint">
         <MousePointer2 size={14} />
-        <span>Drag to arrange <i>·</i> Tap to flip <i>·</i> Two fingers to pan and zoom</span>
+        <span>Drag map to pan <i>·</i> Scroll to zoom <i>·</i> Drag cards to arrange <i>·</i> Tap to flip</span>
       </div>
 
       {message && (
