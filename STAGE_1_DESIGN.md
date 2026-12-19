@@ -17,7 +17,7 @@ It should not explain the larger pattern, identify its source, or give the featu
 
 ## Environment cards
 
-Environment cards provide flavor only. They do not constrain Stage 1 geography. A Stage 1 card may introduce the local forest, river, bridge, fields, stable, or settlement its incident requires.
+Environment cards are drawn during Stage 2 to generate the destination; they are not drawn for Stage 1 and do not constrain its geography. A Stage 1 card may introduce the local forest, river, bridge, fields, stable, or settlement its incident requires.
 
 ## Narrative sequence
 
@@ -95,7 +95,7 @@ Close with the person's brief expression of unease about the occurrence or its e
 
 Stage 1 provides the incident and the person. Stage 2 provides the pattern.
 
-The same person returns in Stage 2 and reveals that incidents like this have become more frequent since a particular event or change. They acknowledge the players' earlier intervention, voice a personal guess about the connection, then desperately ask the players to investigate the suspected source without joining them because they believe the players may be willing and capable of helping. After the request, each player reads their Motive's Call script aloud.
+The same person returns in Stage 2 and reveals that incidents like this have become more frequent since a particular event or change. The local acknowledges the players' earlier intervention, voices a personal guess about the connection, then desperately asks the players to investigate without joining them because they believe the players may be willing and capable of helping. After the request, **Generate a Destination** using the Stage 2 landmark and one card from each Environment deck, then each player reads their Motive's Call script aloud. Keep the three destination cards together through the Mentor encounter.
 
 Stage 2 must not assume whether the Stage 1 intervention succeeded. The featured person can bring the Call after either relief or loss. Acknowledge the players' willingness and effort rather than implying that they resolved the incident successfully.
 

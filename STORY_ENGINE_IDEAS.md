@@ -53,7 +53,7 @@ The explanation becomes coherent retrospectively.
 |---:|---|
 | 1 | **Incident:** Environmental wrongness harms an incidental local victim. |
 | 2 | **Call:** The local offers a trailhead; each player supplies a personal reason to go. |
-| 3 | **Mentor and Road:** A challenge tests the party; a powerful Mentor reveals the true destination and offers a Mythical gift. |
+| 3 | **Mentor and Road:** A challenge tests the party on the way to the Stage 2 destination; a temporary Mentor offers guidance and a Mythical gift before departing. |
 | 4 | **Threshold:** The party enters a different space where old assumptions no longer apply. |
 | 5 | **First Trial:** An NPC and challenge reveal the first substantial truth. |
 | 6 | **Second Trial:** Another NPC and challenge complicate that truth or reveal its price. |
@@ -100,9 +100,16 @@ Each Stage 2 card provides:
 2. **The pattern:** “Strange incidents like these have become more frequent ever since X.”
 3. **The suspicion:** The local offers a limited, uncertain explanation in their own voice.
 4. **The request:** They desperately ask the players to pursue a specific lead while they remain behind.
-5. **The players' response:** Each player reads their Motive's Call script aloud.
+5. **Destination generation:** Generate a Destination using the Stage 2 landmark and two Environment cards.
+6. **The players' response:** Each player reads their Motive's Call script aloud.
 
 A strict, repeatable formula is desirable. Blind combinations of incidents, trailheads, Identities, Motives, and later stages provide the variety.
+
+After the local's request, **Generate a Destination**. Use the landmark supplied by the Stage 2 card, draw one **Environment: Setting** and one **Environment: Feature**, and place both draws with the Stage 2 card. The Setting supplies the landmark's broader location, and the Feature supplies a local detail. The resulting three-card destination is:
+
+> **Stage 2 landmark + Environment: Setting + Environment: Feature**
+
+Keep these cards together through Stage 3 and the investigation that follows. The Environment cards add context without replacing the landmark or establishing the actual mechanism. Ten unique cards in each deck provide 1,000 destination combinations.
 
 ### Blind-draw continuity
 
@@ -116,7 +123,7 @@ The destination and observable event are reliable. The local's explanation remai
 
 For example, “find out why the clocktower struck thirteen” preserves the local's countdown theory as a theory. “Find out what it is counting” assumes the theory is true.
 
-Avoid fixed deadlines, additional supernatural effects, and metaphysical claims that restrict the Stage 3 Road Challenge, the Mentor's redirection, or later mechanisms. Possibilities may be raised conditionally without becoming canonical.
+Avoid fixed deadlines, additional supernatural effects, and metaphysical claims that restrict the Stage 3 Road Challenge, the Mentor's guidance, or later mechanisms. Possibilities may be raised conditionally without becoming canonical.
 
 ## Designing backward
 
@@ -188,7 +195,7 @@ The plot's benefit should be real. If the plan only causes harm, surrendering it
 
 > **Redemption should cost the antagonist the thing their plot was meant to secure.**
 
-The Mentor's death is one possible Revelation outcome, not a fixed requirement.
+The Mentor's later death is one possible outcome if the story returns to them, not a fixed requirement.
 
 ## Ten optional catalysts
 

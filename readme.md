@@ -2,11 +2,13 @@
 
 A full-screen tabletop card playtester. Decks are loaded from CSV files in `data/decks/` by the app; nothing is uploaded through the browser. Draw cards directly onto the fixed board, then drag, flip, or remove them. Face-down cards show only the card back design.
 
-The starter library contains 14 decks and 190 cards: 10 cards for each Hero's Journey stage; 10 **Road Challenge** cards; 20 **Environment: Setting** cards and 20 **Environment: Feature** cards; and 20 cards in each hand-card tier: **Common**, **Rare**, and **Mythical**. Draw one from each Environment deck to create a shared setting. Select a deck from the floating control dock to draw from it. Use **Add character** to place a draggable circular token with a random unique letter or number on the board.
+The starter library contains 14 decks and 170 cards: 10 cards for each Hero's Journey stage; 10 **Road Challenge** cards; 10 **Environment: Setting** cards and 10 **Environment: Feature** cards; and 20 cards in each hand-card tier: **Common**, **Rare**, and **Mythical**.
 
-During Stage 3, read the Stage card from top to bottom: draw and resolve one **Road Challenge**, continue regardless of its outcome, then Generate the Mentor and follow the guidance and Mythical gift instructions. Road Challenge cards are independent and do not instruct future draws.
+During Stage 2, read the local's scene, acknowledgement, suspicion, and request first. Then **Generate a Destination**: use the landmark on the Stage 2 card, draw one card from each Environment deck, and keep the three destination cards together. The Setting supplies the broader location, and the Feature supplies a local detail. After generating the destination, each player reads their Motive's Call script aloud.
 
-**Generate a Character** references the Identity and Motive components currently being designed; those decks are not included in the 190-card library. The app's **Add character** control tracks a character's position on the board but does not generate an Identity or Motive.
+During Stage 3, travel toward that same destination. Read the Stage card from top to bottom: draw and resolve one **Road Challenge**, continue regardless of its outcome, then Generate the Mentor and follow the guidance and Mythical gift instructions. The Mentor offers guidance about the existing destination and departs after the gift. Move the Mentor's piece to **Home / Left Behind**, retaining its Identity and Motive for possible later use. Road Challenge cards are independent and do not instruct future draws.
+
+**Generate a Character** references the Identity and Motive components currently being designed; those decks are not included in the 170-card library. The app's **Add character** control tracks a character's position on the board but does not generate an Identity or Motive.
 
 Players start with two Common hand cards. A successful challenge allows a Rare draw; a failed challenge costs the committed card. Mythical cards are exceptional milestone rewards.
 

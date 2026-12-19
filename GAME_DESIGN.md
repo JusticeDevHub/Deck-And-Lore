@@ -32,7 +32,7 @@ The target structure is twelve stages. Each stage has a distinct narrative funct
 |---:|---|---|
 | 1 | **The Incident** | An unusual environmental occurrence harms an ordinary local. The players intervene, and the local rewards success with a Rare draw. |
 | 2 | **The Call** | The same local acknowledges the intervention, reveals a growing pattern, offers a trailhead, and asks for help while remaining behind. Each player reads a Motive Call script. |
-| 3 | **The Mentor and the Road** | Resolve a Road Challenge. A powerful Mentor recognizes the shared journey, reveals the true destination, grants a Mythical draw, and joins the party. |
+| 3 | **The Mentor and the Road** | Resolve a Road Challenge on the way to the Stage 2 destination. A powerful Mentor recognizes the shared journey, offers guidance about that destination, grants a Mythical draw, and departs. |
 | 4 | **The Threshold** | The party crosses into a different space: another country, an enchanted region, a hidden society, or territory where old assumptions no longer apply. |
 | 5 | **The First Trial** | An NPC and challenge provide the first substantial piece of the truth. |
 | 6 | **The Second Trial** | Another NPC and challenge complicate that truth, demand a price, or reveal the cost of the apparent solution. |
@@ -47,7 +47,7 @@ The target structure is twelve stages. Each stage has a distinct narrative funct
 
 Stages 1–3 have current drafts. The CSV files for Stages 4–8 contain material from the earlier eight-stage structure and require redesign. Stages 9–12 do not yet have decks.
 
-The current playtest library contains eight Stage decks of 10 cards each, a 10-card Road Challenge deck, two Environment decks of 20 cards each, and three hand-card decks of 20 cards each: **190 cards in 14 decks**.
+The current playtest library contains eight Stage decks of 10 cards each, a 10-card Road Challenge deck, two Environment decks of 10 cards each, and three hand-card decks of 20 cards each: **170 cards in 14 decks**.
 
 ## 4. Ordered encounter scripts
 
@@ -65,7 +65,7 @@ A Stage card presents, as applicable:
 
 A controlling Stage card may instruct the players to draw from a supporting deck. Supporting cards remain independent and contain no instructions for future draws.
 
-**Stage 3 example:** The Stage 3 Mentor card instructs the party to draw and resolve a Road Challenge. The Road Challenge card contains only its own situation and outcomes. After resolving it, the players continue reading the Stage 3 card to Generate the Mentor.
+**Stage 3 example:** The Stage 3 Mentor card instructs the party to travel toward the destination generated in Stage 2 and draw and resolve a Road Challenge. The Road Challenge card contains only its own situation and outcomes. After resolving it, the players continue reading the Stage 3 card to Generate the Mentor, receive guidance about the same destination, and resolve the Mentor's gift and departure.
 
 ## 5. Generated characters
 
@@ -270,7 +270,7 @@ The Motive makes the antagonist understandable. The double-down makes them antag
 
 > **Redemption should cost the antagonist the thing their plot was meant to secure.**
 
-The Mentor's death at the Revelation is one possible outcome, not a requirement. A Mentor may die, be taken, reveal a failure, refuse further help, or survive with a cost.
+The Mentor's later death is one possible outcome if the story returns to them, not a requirement. A Mentor may die, be taken, reveal a failure, refuse further help, or survive with a cost.
 
 ## 12. Confrontation, Restoration, and Return
 
@@ -310,9 +310,20 @@ Unresolved Motives are narrated rather than discarded. The board's final arrange
 
 ## 13. Environment cards
 
-The current prototype uses two 20-card decks: **Environment: Setting** and **Environment: Feature**. Draw one card from each to create atmosphere and inspire interpretation.
+The current prototype uses two 10-card decks: **Environment: Setting** and **Environment: Feature**.
 
-Environment cards are flavor only. They do not restrict Stage 1 geography or invalidate an incident's required local features. They add no difficulty modifiers or local rules.
+After the local's request in Stage 2, **Generate a Destination**:
+
+1. Use the landmark supplied by the current Stage 2 card.
+2. Draw one Environment: Setting and one Environment: Feature.
+3. Place both Environment cards with the Stage 2 card. The Setting supplies the landmark's broader location, and the Feature supplies a local detail.
+4. Keep the three destination cards together through the Mentor encounter and the investigation that follows.
+
+The resulting combination is:
+
+> **Destination = Stage 2 landmark + Environment: Setting + Environment: Feature**
+
+Environment cards provide narrative context only. They do not replace or invalidate the Stage 2 landmark, add difficulty modifiers, or establish the actual mechanism. With 10 Stage 2 cards, 10 Settings, and 10 Features, the system provides 1,000 destination combinations.
 
 ## 14. Creatures and summons
 
@@ -344,11 +355,11 @@ A summon with Escalations remains in the world and is eligible to become the ant
 |---|---:|---|
 | Stage decks | 80 cards in 8 decks | Stages 1–3 use the current model; Stages 4–8 are older drafts. |
 | Road Challenges | 10 cards in 1 deck | Independent challenges used by Stage 3 scripts. |
-| Environment decks | 40 cards in 2 decks | Flavor only. |
+| Environment decks | 20 cards in 2 decks | Ten Settings and ten Features; drawn with the Stage 2 landmark to generate the destination. |
 | Common hand cards | 20 | Current. |
 | Rare hand cards | 20 | Current. |
 | Mythical hand cards | 20 | Current. |
-| **Total** | **190 cards in 14 decks** | Current files. |
+| **Total** | **170 cards in 14 decks** | Current files. |
 
 ### Components still to design
 
@@ -381,11 +392,13 @@ The local acknowledges the players' effort rather than the outcome of their inte
 
 Every Stage 2 card must work after every Stage 1 card and either outcome. It may rely only on these shared facts: the players met the local, an incident occurred, the players attempted to help, and the local survived. Introduce the trailhead's geography, objects, and earlier events as new information. Use a transition such as “Later” when moving to a new scene, and never assume Stage 1's environment, events, imagery, or outcome.
 
-Keep the observable event and the local's suspicion distinct. The request must provide a concrete destination or lead without treating that suspicion as established fact. Avoid fixed deadlines, additional supernatural effects, and metaphysical claims that would constrain the Stage 3 redirection or later mechanisms.
+Keep the observable event and the local's suspicion distinct. The request must provide a concrete destination or lead without treating that suspicion as established fact. Avoid fixed deadlines, additional supernatural effects, and metaphysical claims that would constrain the Stage 3 guidance or later mechanisms.
 
 The local does not know the antagonist's identity, Motive, or actual mechanism. A crystal, ritual, or other mechanism is established through later play rather than being a secret answer printed in Stage 2.
 
-After the request, each player reads their Motive's Call script. Stage 2 has no challenge roll.
+Each Stage 2 card supplies the landmark used to **Generate a Destination** after the local's request. Draw one **Environment: Setting** and one **Environment: Feature**, place them with the Stage 2 card, and keep the three destination cards together. The landmark is mandatory; the Environment cards provide its context rather than replacing it.
+
+After generating the destination, each player reads their Motive's Call script. Stage 2 has no challenge roll.
 
 The ten current Calls are **The Relit Beacon**, **The Road Through the Hill**, **Where the River Turned**, **The Opened Ice House**, **The Empty Barrow**, **The Thirteenth Bell**, **The Surveyor's Map**, **The Sleeping Beast**, **The Glass Rain**, and **The Merchant's Black Seeds**.
 
@@ -398,7 +411,7 @@ Stage 3 uses two independent components:
 1. A Road Challenge deck with isolated situations and fail-forward outcomes.
 2. Mentor Role cards that control the complete encounter in reading order.
 
-Each Mentor appears after the Road Challenge regardless of outcome, demonstrates power, recognizes the shared journey, reveals the true destination, states a limitation, grants one Mythical draw, and joins the party.
+Each Mentor appears after the Road Challenge regardless of outcome, demonstrates power, recognizes the shared journey, and offers role-specific guidance about the destination generated in Stage 2. The Mentor does not introduce a replacement destination. They state a limitation and a concrete responsibility that requires them to leave, grant one Mythical draw, and depart. Move the Mentor's piece to **Home / Left Behind** with its Identity and Motive retained for possible later use.
 
 See `data/decks/03-the-mentor-and-the-threshold.csv`, `data/decks/14-road-challenges.csv`, and `STAGE_3_DESIGN.md`.
 
