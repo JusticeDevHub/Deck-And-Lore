@@ -4,9 +4,13 @@ A full-screen tabletop card playtester with multiple game options. Use the **Gam
 
 The **Dice** control rolls 1–12 dice with d4, d6, d8, d10, d12, d20, or d100 sides. It defaults to 2d6 and shows an animated roll, individual results, the total, the possible minimum and maximum, and the total's percentage of that range. Click **Shake again** repeatedly to reshuffle only the dice still moving; after a pause, the remaining dice settle from left to right.
 
+Deck & Lore includes a three-deck **Story Oracle** that decides what happens in the story rather than whether an action succeeds. Open **Oracle** and choose **Event + Focus** for an ordinary situation or **Event + Focus + Twist** for an important encounter. The cards are drawn together in reading order. Event describes what happens, Focus describes what is involved or affected, and Twist describes how or under what circumstances it happens. Draw before an action to create a situation or after an action to determine its consequence, interpreting the words as related ideas rather than necessarily as a literal sentence. The three independent 20-card decks appear as **Event**, **Focus**, and **Twist** in the **Story Oracle** deck group.
+
 Deck & Lore decks are loaded from CSV files in `data/decks/` by the app; nothing is uploaded through the browser. Tarot & Poker loads `data/tarot-and-poker/tarot.csv` and `data/tarot-and-poker/poker.csv`: a standard 78-card Tarot deck (22 Major Arcana and 56 Minor Arcana) and a standard 52-card poker deck. Select either deck independently to draw or shuffle it.
 
-The starter library contains 18 decks and 210 cards: 10 cards in each of the twelve Stage decks; 10 **Road Challenge** cards; 10 **Environment: Setting** cards and 10 **Environment: Feature** cards; and 20 cards in each hand-card tier: **Common**, **Rare**, and **Mythical**.
+The **Board settings** control opens a grid panel. Show or hide the grid, adjust its cell size from 20 to 200 pixels, and optionally snap dragged cards and character tokens to grid intersections. The grid pans and zooms with the board. Grid settings are saved locally per game and are retained when resetting the table.
+
+The starter library contains 22 decks and 290 cards: 10 cards in each of the twelve Stage decks; 10 **Road Challenge** cards; 10 **Environment: Setting** cards and 10 **Environment: Feature** cards; 20 **Character Motives**; 20 cards in each hand-card tier: **Common**, **Rare**, and **Mythical**; and 20 cards in each of the three Oracle decks.
 
 Every Stage card prints **Easy Challenge**, **Medium Challenge**, or **Hard Challenge**, followed by explicit success, reward, and failure instructions. The wave distribution is **Easy, Easy, Medium → Easy, Medium, Hard → Medium, Medium, Hard → Easy, Medium, Hard**. Any success earns one Rare card, subject to the limit of one Rare per stage.
 
@@ -31,7 +35,7 @@ Open [http://localhost:3000](http://localhost:3000). The current table and draw-
 
 ## Add a deck
 
-Add a UTF-8 CSV file to `data/decks/`. Its file name becomes the deck name; for example, `17-my-new-deck.csv` appears as **My New Deck**. Deck files are read by the app on the server when it starts/builds. The numbered starter file names keep the twelve Stage decks together before the supporting decks.
+Add a UTF-8 CSV file to `data/decks/`. Its file name becomes the deck name; for example, `17-my-new-deck.csv` appears as **My New Deck**. Deck files are read by the app on the server when it starts/builds. Built-in deck names, groups, and display order are defined in `lib/decks.ts`; additional decks appear alphabetically in **Other Decks** after the built-in groups.
 
 Each deck CSV must have `name` and `front` columns. Optional `typeLabel`, `symbol`, `brandLabel`, and `accent` columns control card presentation; `red` is the supported accent value.
 

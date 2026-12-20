@@ -1,0 +1,21 @@
+name,front,typeLabel,symbol,brandLabel
+Father,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,01,CHARACTER BONDS
+Mother,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,02,CHARACTER BONDS
+Son,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,03,CHARACTER BONDS
+Daughter,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,04,CHARACTER BONDS
+Brother,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,05,CHARACTER BONDS
+Sister,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,06,CHARACTER BONDS
+Grandparent,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,07,CHARACTER BONDS
+Cousin,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,08,CHARACTER BONDS
+Spouse,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,09,CHARACTER BONDS
+Former Partner,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,10,CHARACTER BONDS
+Guardian,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,11,CHARACTER BONDS
+Mentor,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,12,CHARACTER BONDS
+Student,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,13,CHARACTER BONDS
+Close Friend,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,14,CHARACTER BONDS
+Childhood Friend,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,15,CHARACTER BONDS
+Rival,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,16,CHARACTER BONDS
+Leader,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,17,CHARACTER BONDS
+Comrade,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,18,CHARACTER BONDS
+Neighbor,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,19,CHARACTER BONDS
+Stranger,"Draw one History card: [Relationship] is [History].",RELATIONSHIP,20,CHARACTER BONDS

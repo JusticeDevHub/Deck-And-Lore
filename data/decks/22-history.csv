@@ -1,0 +1,21 @@
+name,front,typeLabel,symbol,brandLabel
+Someone you betrayed,"Draw one Relationship card: [Relationship] is [History].",HISTORY,01,CHARACTER BONDS
+Someone who betrayed you,"Draw one Relationship card: [Relationship] is [History].",HISTORY,02,CHARACTER BONDS
+Someone you saved,"Draw one Relationship card: [Relationship] is [History].",HISTORY,03,CHARACTER BONDS
+Someone who saved you,"Draw one Relationship card: [Relationship] is [History].",HISTORY,04,CHARACTER BONDS
+Someone you love,"Draw one Relationship card: [Relationship] is [History].",HISTORY,05,CHARACTER BONDS
+Someone you secretly love,"Draw one Relationship card: [Relationship] is [History].",HISTORY,06,CHARACTER BONDS
+Someone you hate,"Draw one Relationship card: [Relationship] is [History].",HISTORY,07,CHARACTER BONDS
+Someone who hates you,"Draw one Relationship card: [Relationship] is [History].",HISTORY,08,CHARACTER BONDS
+Someone you owe,"Draw one Relationship card: [Relationship] is [History].",HISTORY,09,CHARACTER BONDS
+Someone who owes you,"Draw one Relationship card: [Relationship] is [History].",HISTORY,10,CHARACTER BONDS
+Someone you protect,"Draw one Relationship card: [Relationship] is [History].",HISTORY,11,CHARACTER BONDS
+Someone who protects you,"Draw one Relationship card: [Relationship] is [History].",HISTORY,12,CHARACTER BONDS
+Someone you trust,"Draw one Relationship card: [Relationship] is [History].",HISTORY,13,CHARACTER BONDS
+Someone who trusts you,"Draw one Relationship card: [Relationship] is [History].",HISTORY,14,CHARACTER BONDS
+Someone you lied to,"Draw one Relationship card: [Relationship] is [History].",HISTORY,15,CHARACTER BONDS
+Someone who lied to you,"Draw one Relationship card: [Relationship] is [History].",HISTORY,16,CHARACTER BONDS
+Someone you must forgive,"Draw one Relationship card: [Relationship] is [History].",HISTORY,17,CHARACTER BONDS
+Someone who cannot forgive you,"Draw one Relationship card: [Relationship] is [History].",HISTORY,18,CHARACTER BONDS
+Someone you are searching for,"Draw one Relationship card: [Relationship] is [History].",HISTORY,19,CHARACTER BONDS
+Someone who is searching for you,"Draw one Relationship card: [Relationship] is [History].",HISTORY,20,CHARACTER BONDS

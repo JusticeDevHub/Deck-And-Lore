@@ -11,6 +11,7 @@ export type CardDefinition = {
 export type Deck = {
   id: string;
   name: string;
+  group?: string;
   cards: CardDefinition[];
 };
 

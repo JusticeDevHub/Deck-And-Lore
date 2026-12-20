@@ -14,15 +14,20 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { ChangeEvent, MouseEvent, PointerEvent } from "react";
-import type { Deck, TableCard } from "@/lib/csv";
+import type { ChangeEvent, CSSProperties, MouseEvent, PointerEvent } from "react";
+import type { CardDefinition, Deck, TableCard } from "@/lib/csv";
 import { createId } from "@/lib/csv";
 import type { Game } from "@/lib/games";
 import type { BoardPoint, BoardView } from "@/components/use-board-camera";
 import { INITIAL_BOARD_VIEW, useBoardCamera } from "@/components/use-board-camera";
 import { DiceRoller } from "@/components/dice-roller";
+import { StoryOracleControls } from "@/components/story-oracle";
+import { BoardSettings } from "@/components/board-settings";
 
 const STORAGE_KEY = "deck-and-lore-playtest-v3";
+const DEFAULT_GRID_SIZE = 30;
+const MIN_GRID_SIZE = 20;
+const MAX_GRID_SIZE = 200;
 
 const CHARACTER_LABELS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -39,6 +44,9 @@ type SavedGame = {
   drawPiles: Record<string, string[]>;
   tableCards: TableCard[];
   characters: CharacterToken[];
+  gridSize?: number;
+  showGrid?: boolean;
+  snapToGrid?: boolean;
 };
 
 type DragState = {
@@ -61,6 +69,14 @@ function isSavedGame(value: unknown): value is SavedGame {
   const game = value as Partial<SavedGame>;
   return (
     (game.coordinateSpace === undefined || game.coordinateSpace === "world-pixels") &&
+    (game.gridSize === undefined || (
+      typeof game.gridSize === "number" &&
+      Number.isFinite(game.gridSize) &&
+      game.gridSize >= MIN_GRID_SIZE &&
+      game.gridSize <= MAX_GRID_SIZE
+    )) &&
+    (game.showGrid === undefined || typeof game.showGrid === "boolean") &&
+    (game.snapToGrid === undefined || typeof game.snapToGrid === "boolean") &&
     typeof game.activeDeckId === "string" &&
     Boolean(game.drawPiles) &&
     typeof game.drawPiles === "object" &&
@@ -112,6 +128,16 @@ function shuffledDrawPiles(decks: Deck[]): Record<string, string[]> {
   );
 }
 
+function groupDecks(decks: Deck[]): { name: string; decks: Deck[] }[] {
+  return decks.reduce<{ name: string; decks: Deck[] }[]>((groups, deck) => {
+    const name = deck.group ?? "";
+    const group = groups.find((item) => item.name === name);
+    if (group) group.decks.push(deck);
+    else groups.push({ name, decks: [deck] });
+    return groups;
+  }, []);
+}
+
 function randomVisiblePosition(
   width: number,
   height: number,
@@ -151,10 +177,15 @@ function GameTable({
   onGameChange: (gameId: string) => void;
 }) {
   const decks = game.decks;
+  const deckGroups = groupDecks(decks);
+  const hasDeckGroups = deckGroups.some((group) => group.name);
   const [activeDeckId, setActiveDeckId] = useState(decks[0]?.id ?? "");
   const [drawPiles, setDrawPiles] = useState(() => shuffledDrawPiles(decks));
   const [tableCards, setTableCards] = useState<TableCard[]>([]);
   const [characters, setCharacters] = useState<CharacterToken[]>([]);
+  const [gridSize, setGridSize] = useState(DEFAULT_GRID_SIZE);
+  const [showGrid, setShowGrid] = useState(true);
+  const [snapToGrid, setSnapToGrid] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [message, setMessage] = useState("");
   const [dragging, setDragging] = useState<string | null>(null);
@@ -187,6 +218,11 @@ function GameTable({
 
   const activeDeck = decks.find((deck) => deck.id === activeDeckId) ?? decks[0];
   const drawPile = activeDeck ? drawPiles[activeDeck.id] ?? [] : [];
+  const hasStoryOracle = ["18-oracle-event", "19-oracle-focus", "20-oracle-twist"].every((deckId) =>
+    decks.some((deck) => deck.id === deckId),
+  );
+  const canDrawSituation = Boolean(drawPiles["18-oracle-event"]?.length && drawPiles["19-oracle-focus"]?.length);
+  const canDrawEncounter = Boolean(canDrawSituation && drawPiles["20-oracle-twist"]?.length);
 
   useEffect(() => {
     try {
@@ -214,6 +250,9 @@ function GameTable({
         setDrawPiles(pileState);
         setTableCards(parsed.tableCards.map(restorePosition));
         setCharacters(parsed.characters.map(restorePosition));
+        setGridSize(parsed.gridSize ?? DEFAULT_GRID_SIZE);
+        setShowGrid(parsed.showGrid ?? true);
+        setSnapToGrid(parsed.snapToGrid ?? false);
       } else {
         setDrawPiles(shuffledDrawPiles(decks));
       }
@@ -230,12 +269,21 @@ function GameTable({
     try {
       localStorage.setItem(
         gameStorageKey(game.id),
-        JSON.stringify({ coordinateSpace: "world-pixels", activeDeckId, drawPiles, tableCards, characters } satisfies SavedGame),
+        JSON.stringify({
+          coordinateSpace: "world-pixels",
+          activeDeckId,
+          drawPiles,
+          tableCards,
+          characters,
+          gridSize,
+          showGrid,
+          snapToGrid,
+        } satisfies SavedGame),
       );
     } catch (reason) {
       setMessage(reason instanceof Error ? `Could not save the table: ${reason.message}` : "Could not save the table.");
     }
-  }, [loaded, activeDeckId, drawPiles, tableCards, characters, game.id]);
+  }, [loaded, activeDeckId, drawPiles, tableCards, characters, gridSize, showGrid, snapToGrid, game.id]);
 
   function drawCard() {
     if (!activeDeck || drawPile.length === 0) return;
@@ -269,6 +317,58 @@ function GameTable({
     ]);
     setDrawPiles((current) => ({ ...current, [activeDeck.id]: drawPile.slice(1) }));
     setMessage(`${definition.name} drawn onto the board.`);
+  }
+
+  function drawOracle(includeTwist: boolean) {
+    const deckIds = includeTwist
+      ? ["18-oracle-event", "19-oracle-focus", "20-oracle-twist"]
+      : ["18-oracle-event", "19-oracle-focus"];
+    const oracleDecks = deckIds.map((deckId) => decks.find((deck) => deck.id === deckId));
+    if (oracleDecks.some((deck) => !deck)) {
+      setMessage("The Story Oracle requires Event, Focus, and Twist decks.");
+      return;
+    }
+
+    const nextDrawPiles = { ...drawPiles };
+    const definitions: CardDefinition[] = [];
+    for (const deck of oracleDecks as Deck[]) {
+      const pile = nextDrawPiles[deck.id] ?? [];
+      const definition = deck.cards.find((card) => card.id === pile[0]);
+      if (!definition) {
+        setMessage("Reset the table to refill an empty oracle deck.");
+        return;
+      }
+      definitions.push(definition);
+      nextDrawPiles[deck.id] = pile.slice(1);
+    }
+
+    const mobile = window.matchMedia("(max-width: 800px)").matches;
+    const cardWidth = mobile
+      ? Math.min(140, Math.max(92, window.innerWidth * 0.28))
+      : Math.min(168, Math.max(104, window.innerWidth * 0.12));
+    const gap = mobile ? 10 : 16;
+    const groupWidth = definitions.length * cardWidth + (definitions.length - 1) * gap;
+    const board = boardRef.current;
+    const position = board
+      ? randomVisiblePosition(
+          board.clientWidth,
+          board.clientHeight,
+          groupWidth,
+          cardWidth / 0.69,
+          boardViewRef.current,
+        )
+      : { x: 0, y: 0 };
+    const drawnCards = definitions.map((definition, index) => ({
+      ...definition,
+      id: createId(),
+      x: position.x + index * (cardWidth + gap),
+      y: position.y,
+      flipped: false,
+    }));
+
+    setTableCards((current) => [...current, ...drawnCards]);
+    setDrawPiles(nextDrawPiles);
+    setMessage(`${definitions.map((definition) => definition.name).join(" + ")} drawn.`);
   }
 
   function shuffleDeck() {
@@ -386,7 +486,13 @@ function GameTable({
 
     const point = screenToBoard(event.clientX, event.clientY);
     if (!point) return;
-    const nextPosition = { x: point.x - drag.offsetX, y: point.y - drag.offsetY };
+    const rawPosition = { x: point.x - drag.offsetX, y: point.y - drag.offsetY };
+    const nextPosition = showGrid && snapToGrid
+      ? {
+          x: Math.round(rawPosition.x / gridSize) * gridSize,
+          y: Math.round(rawPosition.y / gridSize) * gridSize,
+        }
+      : rawPosition;
     if (itemType === "card") {
       setTableCards((current) =>
         current.map((card) => card.id === itemId ? { ...card, ...nextPosition } : card),
@@ -429,7 +535,12 @@ function GameTable({
       onClickCapture={suppressGestureClick}
     >
       <div
-        className={`table-surface${isPanning ? " is-panning" : ""}`}
+        className={`table-surface${isPanning ? " is-panning" : ""}${showGrid ? "" : " grid-hidden"}`}
+        style={{
+          "--grid-cell-size": `${gridSize * boardView.scale}px`,
+          "--grid-offset-x": `${boardView.x}px`,
+          "--grid-offset-y": `${boardView.y}px`,
+        } as CSSProperties}
         ref={boardRef}
         onPointerDown={startMousePan}
         onPointerMove={moveMousePan}
@@ -471,7 +582,7 @@ function GameTable({
         {tableCards.map((card) => (
           <article
             key={card.id}
-            className={`play-card${dragging === card.id ? " is-dragging" : ""}${card.accent === "red" ? " red-card" : ""}`}
+            className={`play-card${dragging === card.id ? " is-dragging" : ""}${card.accent === "red" ? " red-card" : ""}${card.brandLabel === "STORY ORACLE" ? " oracle-card" : ""}`}
             style={{ left: card.x, top: card.y }}
             onPointerDown={(event) => startDrag(event, card.id, "card")}
             onPointerMove={(event) => moveItem(event, card.id, "card")}
@@ -576,11 +687,17 @@ function GameTable({
         </div>
       </header>
 
-      <section className="tool-dock" aria-label="Deck controls">
+      <section className={`tool-dock${hasStoryOracle ? " has-story-oracle" : ""}`} aria-label="Deck controls">
         <div className="dock-deck-select">
           <span className="dock-label">CURRENT DECK</span>
           <select aria-label="Select deck" value={activeDeck.id} onChange={changeDeck}>
-            {decks.map((deck) => <option key={deck.id} value={deck.id}>{deck.name}</option>)}
+            {hasDeckGroups
+              ? deckGroups.map((group) => (
+                <optgroup key={group.name} label={group.name}>
+                  {group.decks.map((deck) => <option key={deck.id} value={deck.id}>{deck.name}</option>)}
+                </optgroup>
+              ))
+              : decks.map((deck) => <option key={deck.id} value={deck.id}>{deck.name}</option>)}
           </select>
         </div>
         <span className="dock-divider" />
@@ -605,7 +722,22 @@ function GameTable({
           <UserRoundPlus size={16} />
           <span>Add character</span>
         </button>
+        {hasStoryOracle && (
+          <StoryOracleControls
+            canDrawSituation={canDrawSituation}
+            canDrawEncounter={canDrawEncounter}
+            onDraw={drawOracle}
+          />
+        )}
         <DiceRoller />
+        <BoardSettings
+          gridSize={gridSize}
+          showGrid={showGrid}
+          snapToGrid={snapToGrid}
+          onGridSizeChange={setGridSize}
+          onShowGridChange={setShowGrid}
+          onSnapToGridChange={setSnapToGrid}
+        />
         <button
           className="tool-button reset-tool"
           onClick={resetTable}

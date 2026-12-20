@@ -1,0 +1,21 @@
+name,front,typeLabel,symbol,brandLabel
+Person,What is involved or affected?,FOCUS,01,STORY ORACLE
+Creature,What is involved or affected?,FOCUS,02,STORY ORACLE
+Ally,What is involved or affected?,FOCUS,03,STORY ORACLE
+Enemy,What is involved or affected?,FOCUS,04,STORY ORACLE
+Body,What is involved or affected?,FOCUS,05,STORY ORACLE
+Mind,What is involved or affected?,FOCUS,06,STORY ORACLE
+Health,What is involved or affected?,FOCUS,07,STORY ORACLE
+Morale,What is involved or affected?,FOCUS,08,STORY ORACLE
+Supplies,What is involved or affected?,FOCUS,09,STORY ORACLE
+Path,What is involved or affected?,FOCUS,10,STORY ORACLE
+Place,What is involved or affected?,FOCUS,11,STORY ORACLE
+Object,What is involved or affected?,FOCUS,12,STORY ORACLE
+Evidence,What is involved or affected?,FOCUS,13,STORY ORACLE
+Secret,What is involved or affected?,FOCUS,14,STORY ORACLE
+Relationship,What is involved or affected?,FOCUS,15,STORY ORACLE
+Goal,What is involved or affected?,FOCUS,16,STORY ORACLE
+Memory,What is involved or affected?,FOCUS,17,STORY ORACLE
+Time,What is involved or affected?,FOCUS,18,STORY ORACLE
+Power,What is involved or affected?,FOCUS,19,STORY ORACLE
+Truth,What is involved or affected?,FOCUS,20,STORY ORACLE

@@ -1,0 +1,21 @@
+name,front,typeLabel,symbol,brandLabel
+Find,What happens?,EVENT,01,STORY ORACLE
+Lose,What happens?,EVENT,02,STORY ORACLE
+Reveal,What happens?,EVENT,03,STORY ORACLE
+Hide,What happens?,EVENT,04,STORY ORACLE
+Block,What happens?,EVENT,05,STORY ORACLE
+Delay,What happens?,EVENT,06,STORY ORACLE
+Break,What happens?,EVENT,07,STORY ORACLE
+Harm,What happens?,EVENT,08,STORY ORACLE
+Help,What happens?,EVENT,09,STORY ORACLE
+Protect,What happens?,EVENT,10,STORY ORACLE
+Restore,What happens?,EVENT,11,STORY ORACLE
+Free,What happens?,EVENT,12,STORY ORACLE
+Change,What happens?,EVENT,13,STORY ORACLE
+Return,What happens?,EVENT,14,STORY ORACLE
+Escape,What happens?,EVENT,15,STORY ORACLE
+Attack,What happens?,EVENT,16,STORY ORACLE
+Take,What happens?,EVENT,17,STORY ORACLE
+Give,What happens?,EVENT,18,STORY ORACLE
+Betray,What happens?,EVENT,19,STORY ORACLE
+Become,What happens?,EVENT,20,STORY ORACLE

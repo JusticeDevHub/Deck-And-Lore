@@ -45,11 +45,7 @@ button:disabled { cursor: not-allowed; }
   isolation: isolate;
   touch-action: none;
   background-color: #e6e8dc;
-  background-image:
-    radial-gradient(ellipse at 48% 47%, #f1f1e8 0%, #e8eade 47%, #dfe3d6 100%),
-    linear-gradient(#8798820b 1px, transparent 1px),
-    linear-gradient(90deg, #8798820b 1px, transparent 1px);
-  background-size: 100% 100%, 30px 30px, 30px 30px;
+  background-image: radial-gradient(ellipse at 48% 47%, #f1f1e8 0%, #e8eade 47%, #dfe3d6 100%);
 }
 
 .table-surface {
@@ -60,7 +56,13 @@ button:disabled { cursor: not-allowed; }
   pointer-events: auto;
   touch-action: none;
   cursor: grab;
+  background-image:
+    linear-gradient(#87988214 1px, transparent 1px),
+    linear-gradient(90deg, #87988214 1px, transparent 1px);
+  background-position: var(--grid-offset-x) var(--grid-offset-y);
+  background-size: var(--grid-cell-size) var(--grid-cell-size);
 }
+.table-surface.grid-hidden { background-image: none; }
 .table-surface.is-panning { cursor: grabbing; }
 
 .table-content {
@@ -105,6 +107,10 @@ button:disabled { cursor: not-allowed; }
   filter: drop-shadow(0 5px 8px #283c2b21);
   transition: filter .12s;
 }
+
+.play-card.oracle-card { width: clamp(104px, 12vw, 168px); }
+.oracle-card .card-copy { justify-content: center; text-align: center; }
+.oracle-card .card-copy h2 { font-size: clamp(18px, 1.8vw, 26px); }
 
 .play-card:hover, .play-card:focus-within {
   z-index: 5;
@@ -647,6 +653,140 @@ button:disabled { cursor: not-allowed; }
 }
 .dice-roll-button:hover:not(:disabled) { background: #365c46; }
 .dice-roll-button:disabled { opacity: .65; }
+
+.story-oracle { position: relative; display: flex; }
+.oracle-tool { min-width: 90px; }
+.oracle-popover {
+  position: absolute;
+  right: 0;
+  bottom: 54px;
+  width: 340px;
+  padding: 16px;
+  border: 1px solid #ffffffc4;
+  border-radius: 10px;
+  background: #fbfaf6f5;
+  box-shadow: 0 12px 34px #263b3026, 0 2px 5px #263b3008;
+  backdrop-filter: blur(12px);
+}
+.oracle-header, .oracle-header > div, .oracle-option-heading, .oracle-option > strong {
+  display: flex;
+  align-items: center;
+}
+.oracle-header { justify-content: space-between; }
+.oracle-header > div { flex-direction: column; align-items: flex-start; gap: 4px; }
+.oracle-header strong { color: #405248; font-family: var(--serif); font-size: 21px; }
+.oracle-close {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #829087;
+}
+.oracle-close:hover { background: #edf0e9; }
+.oracle-intro, .oracle-guidance {
+  margin: 11px 0;
+  color: #748177;
+  font-size: 10px;
+  line-height: 1.55;
+}
+.oracle-options { display: grid; gap: 8px; }
+.oracle-option {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 11px 12px;
+  border: 1px solid #dfe3d8;
+  border-radius: 6px;
+  background: #fffefa;
+  color: #58715e;
+  text-align: left;
+  transition: .15s ease;
+}
+.oracle-option:hover:not(:disabled) { border-color: #9fb39f; background: #f1f4ec; }
+.oracle-option:disabled { opacity: .48; }
+.oracle-option-heading { width: 100%; justify-content: space-between; gap: 8px; }
+.oracle-option-label, .oracle-option-count {
+  color: #929a91;
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: .09em;
+}
+.oracle-option-count { color: #7c917c; white-space: nowrap; }
+.oracle-option > strong { gap: 5px; color: #405248; font-family: var(--serif); font-size: 17px; }
+.oracle-option > span:last-child { color: #829087; font-size: 10px; line-height: 1.4; }
+.oracle-guidance { margin: 12px 0 0; padding-top: 11px; border-top: 1px solid #e4e6dc; }
+
+.board-settings { position: relative; display: flex; }
+.settings-tool { width: 42px; padding: 0; color: #6f7d72; }
+.settings-popover {
+  position: absolute;
+  right: 0;
+  bottom: 54px;
+  width: 276px;
+  padding: 14px;
+  border: 1px solid #ffffffc4;
+  border-radius: 10px;
+  background: #fbfaf6f5;
+  box-shadow: 0 12px 34px #263b3026, 0 2px 5px #263b3008;
+  backdrop-filter: blur(12px);
+}
+.settings-header, .settings-header > div, .setting-toggle, .grid-size-heading, .grid-size-limits {
+  display: flex;
+  align-items: center;
+}
+.settings-header { justify-content: space-between; }
+.settings-header > div { flex-direction: column; align-items: flex-start; gap: 4px; }
+.settings-header strong { color: #405248; font-family: var(--serif); font-size: 21px; }
+.settings-close {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #829087;
+}
+.settings-close:hover { background: #edf0e9; }
+.setting-toggle {
+  min-height: 40px;
+  justify-content: space-between;
+  gap: 16px;
+  color: #53675a;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.setting-toggle:first-of-type { margin-top: 10px; border-bottom: 1px solid #e4e6dc; }
+.setting-toggle input { width: 15px; height: 15px; margin: 0; accent-color: #456b55; cursor: pointer; }
+.setting-toggle input:disabled { cursor: not-allowed; }
+.grid-size-setting { padding: 12px 0 9px; border-bottom: 1px solid #e4e6dc; }
+.grid-size-heading { justify-content: space-between; }
+.grid-size-heading label, .grid-size-limits {
+  color: #929a91;
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: .11em;
+}
+.grid-size-heading output { color: #49624e; font-size: 11px; font-weight: 700; }
+.grid-size-setting input[type="range"] {
+  width: 100%;
+  height: 18px;
+  margin: 10px 0 2px;
+  accent-color: #456b55;
+  cursor: pointer;
+}
+.grid-size-setting input[type="range"]:disabled { cursor: not-allowed; opacity: .45; }
+.grid-size-limits { justify-content: space-between; letter-spacing: 0; }
+.settings-note { margin: 10px 0 0; color: #829087; font-size: 9px; line-height: 1.5; }
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -717,6 +857,14 @@ button:disabled { cursor: not-allowed; }
 }
 .toast > button:hover { background: #edf0e9; }
 
+@media (min-width: 801px) and (max-width: 1100px) {
+  .tool-dock { gap: 9px; }
+  .character-tool { min-width: 42px; }
+  .character-tool > span, .oracle-tool > span { display: none; }
+  .oracle-tool { min-width: 42px; }
+  .board-hint { display: none; }
+}
+
 @media (max-width: 800px) {
   .empty-board { width: 270px; height: 270px; }
   .board-topbar { top: 13px; right: 13px; left: 13px; }
@@ -736,13 +884,28 @@ button:disabled { cursor: not-allowed; }
     left: 10px;
     display: grid;
     grid-template-areas:
-      "deck deck count shuffle reset"
-      "character character dice draw draw";
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto auto;
+      "deck deck count shuffle settings reset"
+      "character character dice draw draw draw";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto auto auto;
     gap: 7px;
     padding: 9px;
     border-radius: 9px;
     transform: none;
+  }
+  .tool-dock.has-story-oracle {
+    grid-template-areas:
+      "deck deck count shuffle settings reset"
+      "character character dice draw draw draw"
+      "oracle oracle oracle oracle oracle oracle";
+  }
+  .story-oracle { grid-area: oracle; width: 100%; }
+  .oracle-tool { width: 100%; }
+  .oracle-popover {
+    right: auto;
+    bottom: 48px;
+    left: 50%;
+    width: min(340px, calc(100vw - 20px));
+    transform: translateX(-50%);
   }
   .dock-deck-select { grid-area: deck; min-width: 0; max-width: none; }
   .dock-deck-select select { max-width: 100%; font-size: 11px; }
@@ -751,6 +914,9 @@ button:disabled { cursor: not-allowed; }
   .count-number { font-size: 18px; }
   .tool-button { height: 38px; padding: 0 9px; font-size: 10px; }
   .shuffle-tool { grid-area: shuffle; width: 38px; padding: 0; }
+  .board-settings { grid-area: settings; }
+  .settings-tool { width: 38px; }
+  .settings-popover { right: -45px; bottom: 48px; width: min(276px, calc(100vw - 20px)); }
   .draw-tool { grid-area: draw; min-width: 0; width: 100%; }
   .character-tool { grid-area: character; width: 100%; }
   .dice-roller { grid-area: dice; }
@@ -764,6 +930,8 @@ button:disabled { cursor: not-allowed; }
   .character-remove { width: 23px; height: 23px; opacity: .9; }
   .board-hint { display: none; }
   .play-card { width: clamp(136px, 42vw, 174px); }
+  .play-card.oracle-card { width: clamp(92px, 28vw, 140px); }
+  .oracle-card .card-copy h2 { font-size: 20px; }
   .card-front-content { padding: 9px; }
   .card-copy h2 { font-size: 15px; }
   .card-copy p { font-size: 11px; }
@@ -781,6 +949,8 @@ button:disabled { cursor: not-allowed; }
   .dock-label { font-size: 6px; }
   .dock-count { min-width: 26px; }
   .shuffle-tool { width: 34px; }
+  .settings-tool { width: 34px; }
+  .settings-popover { right: -40px; }
   .reset-tool { width: 34px; min-width: 34px; }
   .draw-tool { min-width: 0; gap: 6px; padding: 0 8px; }
   .character-tool { gap: 6px; }
