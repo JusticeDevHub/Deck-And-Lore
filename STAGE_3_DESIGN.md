@@ -95,15 +95,16 @@ A temporary Mentor has fewer opportunities to gain Escalations than an accompany
 
 A Road Challenge contains only:
 
-1. A travel situation.
-2. One immediate problem.
-3. One clear action and roll.
-4. A success outcome.
-5. A fail-forward failure outcome.
+1. The **Medium Challenge** label.
+2. A travel situation.
+3. One immediate problem.
+4. One clear action and roll.
+5. A success outcome.
+6. A fail-forward failure outcome.
 
 Road Challenges do not reveal plot information, introduce important NPCs, grant Mentors, or instruct future draws.
 
-Success and failure follow the standard challenge rules. Failure costs time, supplies, safety, or position without stopping the journey or creating a required side scene.
+Success and failure follow the standard challenge rules. The controlling Mentor card instructs one player to draw a Rare card on any success. Failure costs time, supplies, safety, or position without stopping the journey or creating a required side scene.
 
 A Road Challenge may create temporary route terrain such as a river, bridge, ridge, or pass. This terrain belongs to the journey and does not alter the destination's Setting or Feature.
 
@@ -125,8 +126,14 @@ A Road Challenge may create temporary route terrain such as a river, bridge, rid
 Use this production template:
 
 ```text
+Medium Challenge
+
 The Journey
-As the group travels toward the destination generated in Stage 2, draw one Road Challenge and resolve it. Continue regardless of the outcome.
+As the group travels toward the destination generated in Stage 2, draw one Road Challenge and resolve it.
+On success: Apply the Road Challenge's success outcome.
+Reward on success: One player draws a Rare card.
+On failure: Apply the Road Challenge's failure outcome and the standard failure consequences.
+Continue regardless of the outcome.
 
 The Mentor
 Generate a Character as the Mentor.
@@ -171,7 +178,7 @@ With 10 cards in each of those decks, the destination system provides 1,000 comb
 
 Before accepting a Stage 3 card, confirm:
 
-1. Does the card instruct the Road Challenge before generating the Mentor?
+1. Does the card print Medium Challenge and instruct the Road Challenge, its success reward, and its failure consequences before generating the Mentor?
 2. Can the encounter continue after either Road outcome?
 3. Is the Road Challenge independent of future draws?
 4. Does the power display work with any generated destination and avoid undoing the Road outcome?

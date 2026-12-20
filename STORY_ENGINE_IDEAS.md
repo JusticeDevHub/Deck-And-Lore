@@ -121,6 +121,12 @@ The local desperately asks the players to investigate while they remain behind.
 Generate a Destination using the card's landmark. Draw one Environment: Setting and one Environment: Feature. Keep the three destination cards together.
 
 Each player, in turn, reads their Motive's Call script aloud.
+
+Describe how the party answers the request and prepares for the journey, then make the Easy Challenge roll.
+
+On success: The party departs with a shared purpose and a workable plan.
+Reward on success: One player draws a Rare card.
+On failure: The party departs with doubts or inadequate preparations. Apply the standard failure consequences, then continue to Stage 3.
 ```
 
 After the local's request, **Generate a Destination**. Use the landmark supplied by the Stage 2 card, draw one **Environment: Setting** and one **Environment: Feature**, and place both draws with the Stage 2 card. The Setting supplies the landmark's broader location, and the Feature supplies a local detail. The resulting three-card destination is:

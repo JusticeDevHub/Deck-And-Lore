@@ -45,9 +45,9 @@ The target structure is twelve stages. Each stage has a distinct narrative funct
 
 ### Prototype status
 
-Stages 1–3 have current drafts. The CSV files for Stages 4–8 contain material from the earlier eight-stage structure and require redesign. Stages 9–12 do not yet have decks.
+All twelve Stage decks have playable drafts. Stages 4–12 remain early drafts and require playtesting and narrative refinement.
 
-The current playtest library contains eight Stage decks of 10 cards each, a 10-card Road Challenge deck, two Environment decks of 10 cards each, and three hand-card decks of 20 cards each: **170 cards in 14 decks**.
+The current playtest library contains twelve Stage decks of 10 cards each, a 10-card Road Challenge deck, two Environment decks of 10 cards each, and three hand-card decks of 20 cards each: **210 cards in 18 decks**.
 
 ## 4. Ordered encounter scripts
 
@@ -158,7 +158,22 @@ Challenges use the same mechanic:
 
 Any approach may be attempted bare. A `Requires` line, where used, grants a bonus rather than acting as a gate. Stage 1, Stage 2, Stage 3 Mentor cards, and Road Challenges do not use `Requires` lines.
 
-Base Difficulty is 8. As a working proposal, increase it by 1 after the Threshold and by another 1 at the Ordeal. Final difficulty tuning for twelve stages requires playtesting.
+Every Stage card prints one of three challenge levels. Road Challenges use the Medium level specified by their controlling Stage 3 card.
+
+| Printed challenge | Difficulty |
+|---|---:|
+| **Easy Challenge** | 7 |
+| **Medium Challenge** | 8 |
+| **Hard Challenge** | 9 |
+
+The twelve-stage distribution follows four waves:
+
+| Wave | First stage | Second stage | Third stage |
+|---|---|---|---|
+| 1 | Stage 1 — Easy | Stage 2 — Easy | Stage 3 — Medium |
+| 2 | Stage 4 — Easy | Stage 5 — Medium | Stage 6 — Hard |
+| 3 | Stage 7 — Medium | Stage 8 — Medium | Stage 9 — Hard |
+| 4 | Stage 10 — Easy | Stage 11 — Medium | Stage 12 — Hard |
 
 At Difficulty **D**:
 
@@ -168,6 +183,7 @@ At Difficulty **D**:
 
 | Difficulty | Failure | Success with cost | Full success |
 |---|---|---|---|
+| 7 | 5− | 6–8 | 9+ |
 | 8 | 6− | 7–9 | 10+ |
 | 9 | 7− | 8–10 | 11+ |
 | 10 | 8− | 9–11 | 12+ |
@@ -287,7 +303,7 @@ Use three beats:
 
 Resolve powers and Mythical cards are available. The antagonist's Escalations increase their power.
 
-Working finale Difficulty: **10 + the antagonist's Escalations**.
+Working finale Difficulty: **7 + the antagonist's Escalations**. This applies the Stage 10 card's printed Easy Challenge as the base, then increases it using the antagonist's Escalations.
 
 The confrontation may end in defeat, redemption, or another outcome that stops the antagonist.
 
@@ -305,7 +321,7 @@ Redemption cannot be cost-free. If the antagonist changes, the plot's benefit mu
 
 ### Stage 12: Return
 
-Each player answers:
+Draw one Stage 12 card and resolve its Hard Challenge. The card supplies a homecoming situation, explicit success and failure states, and a Rare reward on any success. After resolving the challenge, each player answers:
 
 > **Tell the table one thing your character carries home.**
 
@@ -364,20 +380,18 @@ A summon with Escalations remains in the world and is eligible to become the ant
 
 | Component | Count | Status |
 |---|---:|---|
-| Stage decks | 80 cards in 8 decks | Stages 1–3 use the current model; Stages 4–8 are older drafts. |
-| Road Challenges | 10 cards in 1 deck | Independent challenges used by Stage 3 scripts. |
-| Environment decks | 20 cards in 2 decks | Ten Settings and ten Features; drawn with the Stage 2 landmark to generate the destination. |
+| Stage decks | 120 cards in 12 decks | All stages have playable drafts; Stages 4–12 require playtesting and refinement. |
+| Road Challenges | 10 cards in 1 deck | Independent Medium Challenges used by Stage 3 scripts. |
+| Environment decks | 20 cards in 2 decks | Ten Settings and ten Features; drawn with the Stage 2 landmark to generate a Destination. |
 | Common hand cards | 20 | Current. |
 | Rare hand cards | 20 | Current. |
 | Mythical hand cards | 20 | Current. |
-| **Total** | **170 cards in 14 decks** | Current files. |
+| **Total** | **210 cards in 18 decks** | Current files. |
 
 ### Components still to design
 
 - Identity deck and generated character pieces.
 - Motive deck with Call scripts, fulfillment, corruption, redemption, and Resolve powers.
-- Redesigned Stage 4–8 decks.
-- New Stage 9–12 decks.
 - Event and Escalation decks.
 - Board areas for Party, Home / Left Behind, Encounter, Antagonist, and Fallen.
 
@@ -395,7 +409,7 @@ The local survives to deliver Stage 2. Their closing unease concerns the setting
 
 The ten current openings are **Forest Fire**, **Heavy Snow**, **The Rising River**, **The Red Fog**, **The Locust Sky**, **The Earth Tremor**, **The Long Night**, **The Howling Pack**, **The Sleeping Village**, and **The Whispering Rain**.
 
-See `data/decks/01-the-ordinary-world.csv` and `STAGE_1_DESIGN.md`.
+See `data/decks/01-the-incident.csv` and `STAGE_1_DESIGN.md`.
 
 ## 18. Stage 2 writing rules
 
@@ -413,11 +427,11 @@ The local does not know the antagonist's identity, Motive, or actual mechanism. 
 
 Each Stage 2 card supplies the landmark used to **Generate a Destination** after the local's request. Draw one **Environment: Setting** and one **Environment: Feature**, place them with the Stage 2 card, and keep the three destination cards together. The landmark is mandatory; the Environment cards provide its context rather than replacing it.
 
-After generating the destination, each player reads their Motive's Call script. Stage 2 has no challenge roll.
+After generating the destination, each player reads their Motive's Call script. The party then describes how it answers the request and prepares for the journey before making the printed Easy Challenge roll. On success, the party departs with a shared purpose and a workable plan, and one player draws a Rare card. On failure, the party departs with doubts or inadequate preparations, applies the standard failure consequences, and continues to Stage 3.
 
 The ten current Calls are **The Relit Beacon**, **The Road Through the Hill**, **Where the River Turned**, **The Opened Ice House**, **The Empty Barrow**, **The Thirteenth Bell**, **The Surveyor's Map**, **The Sleeping Beast**, **The Glass Rain**, and **The Merchant's Black Seeds**.
 
-See `data/decks/02-the-call-to-adventure.csv` and `STORY_ENGINE_IDEAS.md`.
+See `data/decks/02-the-call.csv` and `STORY_ENGINE_IDEAS.md`.
 
 ## 19. Stage 3 writing rules
 
@@ -428,7 +442,7 @@ Stage 3 uses two independent components:
 
 Each Mentor appears after the Road Challenge regardless of outcome, demonstrates power, recognizes the shared journey, and offers role-specific guidance about the destination generated in Stage 2. The Mentor does not introduce a replacement destination. They state a limitation and a concrete responsibility that requires them to leave, grant one Mythical draw, and depart. Move the Mentor's piece to **Home / Left Behind** with its Identity and Motive retained for possible later use.
 
-See `data/decks/03-the-mentor-and-the-threshold.csv`, `data/decks/14-road-challenges.csv`, and `STAGE_3_DESIGN.md`.
+See `data/decks/03-the-mentor-and-the-road.csv`, `data/decks/14-road-challenges.csv`, and `STAGE_3_DESIGN.md`.
 
 ## 20. Robustness checklist
 
@@ -464,9 +478,8 @@ Do not reintroduce:
 
 1. Prototype the Identity deck and Motive deck.
 2. Test whether six to twelve Motives support both player Calls and antagonist arcs.
-3. Redesign Stages 4–8 for the twelve-stage model.
-4. Design Stages 9–12, especially Transformation and Restoration.
-5. Write Event and Escalation decks and confirm their timing.
-6. Playtest twelve-stage session length, Doom pacing, Rare frequency, Mythical power, and finale difficulty.
-7. Test the working Revelation tie rule and redemption mechanics.
-8. Build an index-card playtest kit and run at least twenty blind-draw sessions.
+3. Refine Stages 4–12 through blind-draw playtesting, especially Transformation and Restoration.
+4. Write Event and Escalation decks and confirm their timing.
+5. Playtest twelve-stage session length, Doom pacing, Rare frequency, Mythical power, challenge labels, and finale difficulty.
+6. Test the working Revelation tie rule and redemption mechanics.
+7. Build an index-card playtest kit and run at least twenty blind-draw sessions.

@@ -6,13 +6,15 @@ The **Dice** control rolls 1–12 dice with d4, d6, d8, d10, d12, d20, or d100 s
 
 Deck & Lore decks are loaded from CSV files in `data/decks/` by the app; nothing is uploaded through the browser. Tarot & Poker loads `data/tarot-and-poker/tarot.csv` and `data/tarot-and-poker/poker.csv`: a standard 78-card Tarot deck (22 Major Arcana and 56 Minor Arcana) and a standard 52-card poker deck. Select either deck independently to draw or shuffle it.
 
-The starter library contains 14 decks and 170 cards: 10 cards in each of the eight current Stage decks; 10 **Road Challenge** cards; 10 **Environment: Setting** cards and 10 **Environment: Feature** cards; and 20 cards in each hand-card tier: **Common**, **Rare**, and **Mythical**.
+The starter library contains 18 decks and 210 cards: 10 cards in each of the twelve Stage decks; 10 **Road Challenge** cards; 10 **Environment: Setting** cards and 10 **Environment: Feature** cards; and 20 cards in each hand-card tier: **Common**, **Rare**, and **Mythical**.
 
-During Stage 2, read the local's scene, acknowledgement, suspicion, and request first. Then **Generate a Destination**: use the landmark on the Stage 2 card, draw one card from each Environment deck, and keep the three destination cards together. The Setting supplies the broader location, and the Feature supplies a local detail. After generating the destination, each player reads their Motive's Call script aloud.
+Every Stage card prints **Easy Challenge**, **Medium Challenge**, or **Hard Challenge**, followed by explicit success, reward, and failure instructions. The wave distribution is **Easy, Easy, Medium → Easy, Medium, Hard → Medium, Medium, Hard → Easy, Medium, Hard**. Any success earns one Rare card, subject to the limit of one Rare per stage.
 
-During Stage 3, travel toward that same destination. Read the Stage card from top to bottom: draw and resolve one **Road Challenge**, continue regardless of its outcome, then Generate the Mentor and follow the guidance and Mythical gift instructions. The Mentor offers guidance about the existing destination and departs after the gift. Move the Mentor's piece to **Home / Left Behind**, retaining its Identity and Motive for possible later use. Road Challenge cards are independent and do not instruct future draws.
+During Stage 2, read the local's scene, acknowledgement, suspicion, and request first. Then **Generate a Destination**: use the landmark on the Stage 2 card, draw one card from each Environment deck, and keep the three destination cards together. The Setting supplies the broader location, and the Feature supplies a local detail. After generating the destination, each player reads their Motive's Call script aloud, then the party resolves the printed Easy Challenge.
 
-**Generate a Character** references the Identity and Motive components currently being designed; those decks are not included in the 170-card library. The app's **Add character** control tracks a character's position on the board but does not generate an Identity or Motive.
+During Stage 3, travel toward that same destination. Read the Stage card from top to bottom: draw and resolve one **Road Challenge** as a Medium Challenge, continue regardless of its outcome, then Generate the Mentor and follow the guidance and Mythical gift instructions. The Mentor offers guidance about the existing destination and departs after the gift. Move the Mentor's piece to **Home / Left Behind**, retaining its Identity and Motive for possible later use. Road Challenge cards are independent and do not instruct future draws.
+
+**Generate a Character** references the Identity and Motive components currently being designed; those decks are not included in the 210-card library. The app's **Add character** control tracks a character's position on the board but does not generate an Identity or Motive.
 
 Players start with two Common hand cards. A successful challenge allows a Rare draw; a failed challenge costs the committed card. Mythical cards are exceptional milestone rewards.
 
@@ -29,7 +31,7 @@ Open [http://localhost:3000](http://localhost:3000). The current table and draw-
 
 ## Add a deck
 
-Add a UTF-8 CSV file to `data/decks/`. Its file name becomes the deck name; for example, `14-my-new-deck.csv` appears as **My New Deck**. Deck files are read by the app on the server when it starts/builds. The numbered starter file names keep the eight Stage decks first, followed by the Environment decks and the Common, Rare, and Mythical hand decks.
+Add a UTF-8 CSV file to `data/decks/`. Its file name becomes the deck name; for example, `17-my-new-deck.csv` appears as **My New Deck**. Deck files are read by the app on the server when it starts/builds. The numbered starter file names keep the twelve Stage decks together before the supporting decks.
 
 Each deck CSV must have `name` and `front` columns. Optional `typeLabel`, `symbol`, `brandLabel`, and `accent` columns control card presentation; `red` is the supported accent value.
 

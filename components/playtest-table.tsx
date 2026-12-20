@@ -92,7 +92,7 @@ function isSavedGame(value: unknown): value is SavedGame {
 
 function formatCardFront(front: string): string {
   return front.replace(
-    /\s+(?=(?:Stage 1 Character|Setting|Present|Call|Situation|On success|On failure|Requires|Echo):)/g,
+    /\s+(?=(?:Stage 1 Character|Setting|Present|Call|Situation|On success|Reward on success|On failure|Requires|Echo|Transformation):)/g,
     "\n",
   );
 }

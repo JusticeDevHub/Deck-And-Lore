@@ -87,13 +87,16 @@ Do not add a clue object, hidden passage, prophecy, or mysterious discovery. The
 ## Card format
 
 ```text
+Easy Challenge
+
 Generate a Character as the ordinary local person.
 
 Describe the environmental occurrence. Show the specific incident it caused and the person caught in it. End with their request for one specific action.
 
 Describe how you help, then make the challenge roll.
 
-On success: Resolve the incident and include a brief human reaction. The featured person expresses gratitude through an in-world gesture. One player draws a Rare card.
+On success: Resolve the incident and include a brief human reaction. The featured person expresses gratitude through an in-world gesture.
+Reward on success: One player draws a Rare card.
 On failure: Apply a final consequence that requires no additional scene, and include a brief human reaction.
 
 Close with the person's brief expression of unease about the occurrence or its effect on the surrounding setting.
