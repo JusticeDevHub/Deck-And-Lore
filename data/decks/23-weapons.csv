@@ -1,0 +1,21 @@
+name,front,typeLabel,symbol,brandLabel
+Sword,"A quick, controlled blade for cutting and thrusting. Its wielder can turn a successful block or parry into a counterattack or an opening for an ally.",ONE-HANDED,01,WEAPONS
+Greatsword,"A heavy blade for overhead chops, committed thrusts, and broad cuts. Sweeping attacks can force nearby enemies to duck, scatter, or give ground.",TWO-HANDED,02,WEAPONS
+Dagger,"A short, easily concealed blade for quick strikes at close range. It can slip past a guard or into a gap in armor when an enemy is distracted, restrained, or exposed.",ONE- OR OFF-HAND,03,WEAPONS
+Axe,"A forceful chopping weapon that bites into flesh, wood, and shields. Its head can also hook a weapon, shield, or limb and pull it aside.",ONE-HANDED,04,WEAPONS
+Greataxe,"A massive axe made for devastating chops and broad swings. It can smash through doors, wooden cover, shields, and other obstacles that would stop a lighter weapon.",TWO-HANDED,05,WEAPONS
+Spear,"A long thrusting weapon that controls an enemy’s approach. Its wielder can brace against a charge or hold opponents beyond their immediate reach.",ONE- OR TWO-HANDED,06,WEAPONS
+Mace,"A heavy crushing weapon that remains dangerous against armor and raised guards. Its blows can stagger enemies, break their stance, interrupt their actions, or knock them back.",ONE-HANDED,07,WEAPONS
+Warhammer,"A crushing hammer with a blunt head for breaking defenses and a spike for piercing them. It can batter through armor, shields, stone, and other hardened obstacles.",TWO-HANDED,08,WEAPONS
+Flail,"A chained striking head that attacks from unexpected angles. It can curl around shields and weapons to bypass a guard, or entangle a limb to drag an enemy off balance.",ONE-HANDED,09,WEAPONS
+Whip,"A long lash for fast strikes from a short distance. It can catch weapons, limbs, and objects, allowing its wielder to disarm, trip, drag, retrieve, or swing.",ONE-HANDED,10,WEAPONS
+Scythe,"A long curved blade for sweeping cuts. Its hooked shape can catch behind an enemy’s guard, leg, or weapon and pull them out of position.",TWO-HANDED,11,WEAPONS
+Poleaxe,"A versatile polearm that can thrust, chop, or hammer with different parts of its head. Its hook can drag shields aside, pull enemies down, or bring someone from a higher position.",TWO-HANDED,12,WEAPONS
+Bow,"A ranged weapon for shooting arrows at distant or exposed targets. Its wielder can take time to aim carefully or hold an arrow ready for the instant an enemy moves or reveals themselves.",TWO-HANDED,13,WEAPONS
+Crossbow,"A powerful ranged weapon whose bolts can punch through tough hides, armor, and light cover. It can remain loaded and trained on a target, but requires preparation to reload.",TWO-HANDED,14,WEAPONS
+Sling,"A simple weapon that hurls stones and other small objects with surprising force. It can use found ammunition, strike distant objects, create distractions, or attack from concealment.",ONE-HANDED,15,WEAPONS
+Shield,"A protective barrier that can intercept attacks aimed at its wielder or a nearby ally. It can also shelter an advance or bash an adjacent enemy to interrupt them and create space.",OFF-HAND,16,WEAPONS
+Staff,"A long staff for striking, jabbing, and sweeping with either end. It can also keep enemies back, vault obstacles, test unstable ground, or steady its wielder on difficult terrain.",TWO-HANDED,17,WEAPONS
+Wand,"A focus for small, precise bursts of magical force, flame, frost, or other energy. It can direct magic toward delicate targets, distant objects, magical signs, or ongoing effects.",ONE- OR OFF-HAND,18,WEAPONS
+Spellbook,"A book of written spells that can produce blasts, bindings, curses, wards, and other effects when read aloud. Its pages also provide magical knowledge and let its wielder prepare the right spell.",OFF-HAND,19,WEAPONS
+"Magic Orb","A magical focus that gathers energy and releases it as pulses, bolts, or spreading waves. It can also sense magical traces and hold a spell until its wielder chooses to release it.",OFF-HAND,20,WEAPONS

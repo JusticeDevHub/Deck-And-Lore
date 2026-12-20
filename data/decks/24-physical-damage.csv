@@ -1,0 +1,21 @@
+name,front,typeLabel,symbol,brandLabel
+"Bruise · Upper Arm","A painful impact has discolored the skin and made the upper arm tender. Moving the arm or taking another hit there hurts, but the injury rarely prevents action.",INJURY,01,PHYSICAL DAMAGE
+"Limping · Lower Leg","A lower-leg injury makes every step painful. The victim moves more slowly and struggles to run, jump, climb, or keep their balance.",INJURY,02,PHYSICAL DAMAGE
+"Winded · Chest","A blow to the chest knocks the breath from the victim. They gasp for air and struggle to speak, sprint, or exert themselves until they recover.",INJURY,03,PHYSICAL DAMAGE
+"Concussion · Head","A head injury leaves the victim confused, nauseated, and unsteady. They struggle to concentrate, react quickly, or remember what just happened.",INJURY,04,PHYSICAL DAMAGE
+"Open Wound · Forearm","An open wound on the forearm continues to bleed. The victim must manage pain and blood loss, and the wound may worsen with strenuous activity.",INJURY,05,PHYSICAL DAMAGE
+"Sprain · Wrist","The wrist has been twisted or struck, making gripping and lifting painful. Weapon attacks, climbing, and fine handwork become difficult.",INJURY,06,PHYSICAL DAMAGE
+"Dislocation · Shoulder","The arm has been forced out of its socket at the shoulder. It hangs painfully and has little strength until the joint is put back into place.",INJURY,07,PHYSICAL DAMAGE
+"Fracture · Upper Arm","A fracture makes the upper arm extremely painful and difficult to use. The victim cannot reliably lift, block, climb, or wield a weapon with it.",INJURY,08,PHYSICAL DAMAGE
+"Cracked Ribs · Chest","Broken or fractured ribs make breathing, twisting, and bending painful. Another impact to the torso is especially debilitating.",INJURY,09,PHYSICAL DAMAGE
+"Broken Nose · Face","A facial blow causes bleeding, swelling, and watering eyes. Breathing through the nose becomes difficult, and pain disrupts concentration.",INJURY,10,PHYSICAL DAMAGE
+"Swelling · Eye","Swelling around the eye narrows or completely blocks vision on one side. Judging distance and noticing movement becomes harder.",INJURY,11,PHYSICAL DAMAGE
+"Split Lip · Mouth","A blow has torn the lip, causing pain and bleeding. Eating and drinking hurt, while speaking clearly may become difficult as swelling increases.",INJURY,12,PHYSICAL DAMAGE
+"Ear Trauma · Ear","A heavy blow near the ear leaves the victim with muffled hearing and a piercing ringing sound. They may miss spoken warnings or approaching enemies.",INJURY,13,PHYSICAL DAMAGE
+"Muscle Tear · Back","A torn back muscle causes sharp pain whenever the victim pushes, pulls, or twists. Strength and mobility are reduced until the injury heals.",INJURY,14,PHYSICAL DAMAGE
+"Back Strain · Lower Back","A severe impact or twist makes standing, bending, and lifting painful. Sudden movement can cause spasms that leave the victim temporarily helpless.",INJURY,15,PHYSICAL DAMAGE
+"Nerve Damage · Hand","Damage to nerves or tissue leaves the hand weak, tingling, or unresponsive. The victim struggles to control it precisely or maintain a secure grip.",INJURY,16,PHYSICAL DAMAGE
+"Crush Injury · Hand","Fingers or bones in the hand have been badly damaged. Holding equipment, making a fist, or performing delicate actions becomes difficult or impossible.",INJURY,17,PHYSICAL DAMAGE
+"Fracture · Lower Leg","A broken lower leg cannot reliably support the victim’s weight. Standing and walking require assistance, a splint, or an improvised crutch.",INJURY,18,PHYSICAL DAMAGE
+"Puncture Wound · Abdomen","A narrow but deep wound has pierced the abdominal muscle or struck near an organ. It may cause serious internal damage even when the visible opening is small.",INJURY,19,PHYSICAL DAMAGE
+"Internal Injury · Torso","A powerful impact has damaged something beneath the skin. The victim may suffer worsening pain, weakness, dizziness, or dangerous internal bleeding.",INJURY,20,PHYSICAL DAMAGE

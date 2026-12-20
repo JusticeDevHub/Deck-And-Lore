@@ -35,6 +35,8 @@ const DECK_METADATA: Record<string, DeckMetadata> = {
   "18-oracle-event": { name: "Event", group: "Story Oracle", order: 22 },
   "19-oracle-focus": { name: "Focus", group: "Story Oracle", order: 23 },
   "20-oracle-twist": { name: "Twist", group: "Story Oracle", order: 24 },
+  "23-weapons": { name: "Weapons", group: "Challenges & Rewards", order: 25 },
+  "24-physical-damage": { name: "Physical Damage", group: "Challenges & Rewards", order: 26 },
 };
 
 function displayName(fileName: string): string {
