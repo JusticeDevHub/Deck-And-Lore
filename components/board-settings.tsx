@@ -2,9 +2,7 @@
 
 import { Settings2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-
-const MIN_GRID_SIZE = 20;
-const MAX_GRID_SIZE = 200;
+import { MAX_GRID_SIZE, MIN_GRID_SIZE } from "@/lib/board-layout";
 
 export function BoardSettings({
   gridSize,
@@ -80,11 +78,10 @@ export function BoardSettings({
             </div>
           </div>
           <label className="setting-toggle">
-            <span>Snap dragged items</span>
+            <span>Snap cards & characters</span>
             <input
               type="checkbox"
               checked={snapToGrid}
-              disabled={!showGrid}
               onChange={(event) => onSnapToGridChange(event.target.checked)}
             />
           </label>

@@ -2,15 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { MouseEvent, PointerEvent } from "react";
+import type { BoardPoint, BoardView } from "@/lib/board-layout";
 
-export type BoardPoint = {
-  x: number;
-  y: number;
-};
-
-export type BoardView = BoardPoint & {
-  scale: number;
-};
+export type { BoardPoint, BoardView } from "@/lib/board-layout";
 
 type PinchGesture = {
   pointerIds: [number, number];

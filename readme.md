@@ -1,6 +1,6 @@
 # Deck & Lore Playtest Table
 
-A full-screen tabletop card playtester with multiple game options. Use the **Game** selector to switch between **Deck & Lore** and **Tarot & Poker**. Each game has its own saved table and draw piles. Draw cards directly onto the board, then drag, flip, or remove them. Face-down cards show only the card back design. Drag empty board space with the mouse to pan and use the mouse wheel to zoom around the cursor; two-finger pan and pinch zoom remain available on touchscreens.
+A full-screen tabletop card playtester with multiple game options. Use the **Game** selector to switch between **Deck & Lore** and **Tarot & Poker**. Each game has its own saved table and draw piles. Draw cards face down onto the board, then drag, flip, or remove them. Face-down cards show only the card back design. Drag empty board space with the mouse to pan and use the mouse wheel to zoom around the cursor; two-finger pan and pinch zoom remain available on touchscreens.
 
 The **Dice** control rolls 1–12 dice with d4, d6, d8, d10, d12, d20, or d100 sides. It defaults to 2d6 and shows an animated roll, individual results, the total, the possible minimum and maximum, and the total's percentage of that range. Click **Shake again** repeatedly to reshuffle only the dice still moving; after a pause, the remaining dice settle from left to right.
 
@@ -8,7 +8,7 @@ Deck & Lore includes a three-deck **Story Oracle** that decides what happens in 
 
 Deck & Lore decks are loaded from CSV files in `data/decks/` by the app; nothing is uploaded through the browser. Tarot & Poker loads `data/tarot-and-poker/tarot.csv` and `data/tarot-and-poker/poker.csv`: a standard 78-card Tarot deck (22 Major Arcana and 56 Minor Arcana) and a standard 52-card poker deck. Select either deck independently to draw or shuffle it.
 
-The **Board settings** control opens a grid panel. Show or hide the grid, adjust its cell size from 20 to 200 pixels, and optionally snap dragged cards and character tokens to grid intersections. The grid pans and zooms with the board. Grid settings are saved locally per game and are retained when resetting the table.
+The **Board settings** control opens a grid panel. Show or hide the grid, adjust its cell size from 20 to 200 pixels, and optionally snap cards and character tokens to grid intersections. Snapping is enabled by default and applies when items are drawn, added, or dragged, including while the grid is hidden. The grid pans and zooms with the board. Grid settings are saved locally per game and are retained when resetting the table.
 
 The starter library contains 22 decks and 290 cards: 10 cards in each of the twelve Stage decks; 10 **Road Challenge** cards; 10 **Environment: Setting** cards and 10 **Environment: Feature** cards; 20 **Character Motives**; 20 cards in each hand-card tier: **Common**, **Rare**, and **Mythical**; and 20 cards in each of the three Oracle decks.
 

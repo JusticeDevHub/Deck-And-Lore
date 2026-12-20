@@ -18,17 +18,22 @@ import type { ChangeEvent, CSSProperties, MouseEvent, PointerEvent } from "react
 import type { CardDefinition, Deck, TableCard } from "@/lib/csv";
 import { createId } from "@/lib/csv";
 import type { Game } from "@/lib/games";
-import type { BoardPoint, BoardView } from "@/components/use-board-camera";
+import type { BoardPoint } from "@/lib/board-layout";
+import {
+  DEFAULT_GRID_SIZE,
+  DEFAULT_SNAP_TO_GRID,
+  MAX_GRID_SIZE,
+  MIN_GRID_SIZE,
+  getCardSize,
+  randomVisiblePosition,
+  snapPointToGrid,
+} from "@/lib/board-layout";
 import { INITIAL_BOARD_VIEW, useBoardCamera } from "@/components/use-board-camera";
 import { DiceRoller } from "@/components/dice-roller";
 import { StoryOracleControls } from "@/components/story-oracle";
 import { BoardSettings } from "@/components/board-settings";
 
 const STORAGE_KEY = "deck-and-lore-playtest-v3";
-const DEFAULT_GRID_SIZE = 30;
-const MIN_GRID_SIZE = 20;
-const MAX_GRID_SIZE = 200;
-
 const CHARACTER_LABELS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 type CharacterToken = {
@@ -138,23 +143,6 @@ function groupDecks(decks: Deck[]): { name: string; decks: Deck[] }[] {
   }, []);
 }
 
-function randomVisiblePosition(
-  width: number,
-  height: number,
-  itemWidth: number,
-  itemHeight: number,
-  view: BoardView,
-): BoardPoint {
-  const visibleLeft = -view.x / view.scale;
-  const visibleTop = -view.y / view.scale;
-  const availableWidth = Math.max(0, width / view.scale - itemWidth);
-  const availableHeight = Math.max(0, height / view.scale - itemHeight);
-  return {
-    x: visibleLeft + Math.random() * availableWidth,
-    y: visibleTop + Math.random() * availableHeight,
-  };
-}
-
 function gameStorageKey(gameId: string): string {
   return gameId === "deck-and-lore" ? STORAGE_KEY : `${STORAGE_KEY}-${gameId}`;
 }
@@ -185,7 +173,7 @@ function GameTable({
   const [characters, setCharacters] = useState<CharacterToken[]>([]);
   const [gridSize, setGridSize] = useState(DEFAULT_GRID_SIZE);
   const [showGrid, setShowGrid] = useState(true);
-  const [snapToGrid, setSnapToGrid] = useState(false);
+  const [snapToGrid, setSnapToGrid] = useState(DEFAULT_SNAP_TO_GRID);
   const [loaded, setLoaded] = useState(false);
   const [message, setMessage] = useState("");
   const [dragging, setDragging] = useState<string | null>(null);
@@ -252,7 +240,7 @@ function GameTable({
         setCharacters(parsed.characters.map(restorePosition));
         setGridSize(parsed.gridSize ?? DEFAULT_GRID_SIZE);
         setShowGrid(parsed.showGrid ?? true);
-        setSnapToGrid(parsed.snapToGrid ?? false);
+        setSnapToGrid(parsed.snapToGrid ?? DEFAULT_SNAP_TO_GRID);
       } else {
         setDrawPiles(shuffledDrawPiles(decks));
       }
@@ -285,6 +273,10 @@ function GameTable({
     }
   }, [loaded, activeDeckId, drawPiles, tableCards, characters, gridSize, showGrid, snapToGrid, game.id]);
 
+  function alignPosition(position: BoardPoint): BoardPoint {
+    return snapToGrid ? snapPointToGrid(position, gridSize) : position;
+  }
+
   function drawCard() {
     if (!activeDeck || drawPile.length === 0) return;
     const cardId = drawPile[0];
@@ -295,15 +287,12 @@ function GameTable({
     }
 
     const board = boardRef.current;
-    const mobile = window.matchMedia("(max-width: 680px)").matches;
-    const cardWidth = mobile
-      ? Math.min(174, Math.max(136, window.innerWidth * 0.42))
-      : Math.min(196, Math.max(148, window.innerWidth * 0.15));
+    const cardSize = getCardSize(window.innerWidth);
     const width = board?.clientWidth ?? 0;
     const height = board?.clientHeight ?? 0;
-    const position = board
-      ? randomVisiblePosition(width, height, cardWidth, cardWidth / 0.69, boardViewRef.current)
-      : { x: 0, y: 0 };
+    const position = alignPosition(board
+      ? randomVisiblePosition(width, height, cardSize.width, cardSize.height, boardViewRef.current)
+      : { x: 0, y: 0 });
 
     setTableCards((current) => [
       ...current,
@@ -312,11 +301,11 @@ function GameTable({
         id: createId(),
         x: position.x,
         y: position.y,
-        flipped: false,
+        flipped: true,
       },
     ]);
     setDrawPiles((current) => ({ ...current, [activeDeck.id]: drawPile.slice(1) }));
-    setMessage(`${definition.name} drawn onto the board.`);
+    setMessage("Card drawn face down onto the board.");
   }
 
   function drawOracle(includeTwist: boolean) {
@@ -343,32 +332,36 @@ function GameTable({
     }
 
     const mobile = window.matchMedia("(max-width: 800px)").matches;
-    const cardWidth = mobile
-      ? Math.min(140, Math.max(92, window.innerWidth * 0.28))
-      : Math.min(168, Math.max(104, window.innerWidth * 0.12));
+    const cardSize = getCardSize(window.innerWidth);
     const gap = mobile ? 10 : 16;
-    const groupWidth = definitions.length * cardWidth + (definitions.length - 1) * gap;
+    const groupWidth = definitions.length * cardSize.width + (definitions.length - 1) * gap;
     const board = boardRef.current;
     const position = board
       ? randomVisiblePosition(
           board.clientWidth,
           board.clientHeight,
           groupWidth,
-          cardWidth / 0.69,
+          cardSize.height,
           boardViewRef.current,
         )
       : { x: 0, y: 0 };
-    const drawnCards = definitions.map((definition, index) => ({
-      ...definition,
-      id: createId(),
-      x: position.x + index * (cardWidth + gap),
-      y: position.y,
-      flipped: false,
-    }));
+    const drawnCards = definitions.map((definition, index) => {
+      const cardPosition = alignPosition({
+        x: position.x + index * (cardSize.width + gap),
+        y: position.y,
+      });
+      return {
+        ...definition,
+        id: createId(),
+        x: cardPosition.x,
+        y: cardPosition.y,
+        flipped: true,
+      };
+    });
 
     setTableCards((current) => [...current, ...drawnCards]);
     setDrawPiles(nextDrawPiles);
-    setMessage(`${definitions.map((definition) => definition.name).join(" + ")} drawn.`);
+    setMessage(`${definitions.length} Oracle cards drawn face down.`);
   }
 
   function shuffleDeck() {
@@ -400,9 +393,9 @@ function GameTable({
     const tokenSize = 58;
     const width = board?.clientWidth ?? 0;
     const height = board?.clientHeight ?? 0;
-    const position = board
+    const position = alignPosition(board
       ? randomVisiblePosition(width, height, tokenSize, tokenSize, boardViewRef.current)
-      : { x: 0, y: 0 };
+      : { x: 0, y: 0 });
     const label = availableLabels[Math.floor(Math.random() * availableLabels.length)];
     setCharacters((current) => [
       ...current,
@@ -487,12 +480,7 @@ function GameTable({
     const point = screenToBoard(event.clientX, event.clientY);
     if (!point) return;
     const rawPosition = { x: point.x - drag.offsetX, y: point.y - drag.offsetY };
-    const nextPosition = showGrid && snapToGrid
-      ? {
-          x: Math.round(rawPosition.x / gridSize) * gridSize,
-          y: Math.round(rawPosition.y / gridSize) * gridSize,
-        }
-      : rawPosition;
+    const nextPosition = alignPosition(rawPosition);
     if (itemType === "card") {
       setTableCards((current) =>
         current.map((card) => card.id === itemId ? { ...card, ...nextPosition } : card),
