@@ -1,0 +1,21 @@
+name,front,typeLabel,symbol,brandLabel
+"The Surrender","What must be given up so the resolution does not pass the harm to someone else?",FINAL QUESTION,01,SHARED QUEST
+"The Consent","Who must freely agree before the party's solution can become just?",FINAL QUESTION,02,SHARED QUEST
+"The Preserved Good","What genuine good can survive without the plot that originally provided it?",FINAL QUESTION,03,SHARED QUEST
+"The Acceptance","What cannot be restored, and how will those affected learn to live with that change?",FINAL QUESTION,04,SHARED QUEST
+"The Stewardship","Who should decide what becomes of the power that remains?",FINAL QUESTION,05,SHARED QUEST
+"The Trust","Can the antagonist be trusted to help repair the harm, and what would justify that trust?",FINAL QUESTION,06,SHARED QUEST
+"The Justice","What does justice require beyond simply stopping the immediate harm?",FINAL QUESTION,07,SHARED QUEST
+"The Burden","Who will carry the necessary burden after the party leaves, and why should they accept it?",FINAL QUESTION,08,SHARED QUEST
+"The Promise","Which promise must be broken, changed, or fulfilled differently to honor its deepest purpose?",FINAL QUESTION,09,SHARED QUEST
+"The Public Truth","What truth must be made public so the same harm cannot continue in secrecy?",FINAL QUESTION,10,SHARED QUEST
+"The Protected Secret","What knowledge should remain protected, and who has the right to keep it?",FINAL QUESTION,11,SHARED QUEST
+"The Power's Future","Will the party destroy the remaining power, share its stewardship, or leave it with someone new?",FINAL QUESTION,12,SHARED QUEST
+"The Homecoming","Who gets to decide what home should become after everything that has changed?",FINAL QUESTION,13,SHARED QUEST
+"The Unfinished Work","What can the party responsibly leave unfinished, and who will continue that work?",FINAL QUESTION,14,SHARED QUEST
+"The Changed Life","Can a changed person, creature, or place be accepted as it is now rather than forced back into its former state?",FINAL QUESTION,15,SHARED QUEST
+"The Redemption Price","What must the antagonist surrender for redemption to be real rather than an escape from consequences?",FINAL QUESTION,16,SHARED QUEST
+"The Party's Restraint","How will the party avoid becoming another power that decides everyone else's future without consent?",FINAL QUESTION,17,SHARED QUEST
+"The Line","Which benefit is worth preserving, and which harm can never be justified by it?",FINAL QUESTION,18,SHARED QUEST
+"What Comes Next","What will the party help build in place of what must end?",FINAL QUESTION,19,SHARED QUEST
+"The Voices","When everyone cannot have the ending they want, whose voices will shape the decision?",FINAL QUESTION,20,SHARED QUEST

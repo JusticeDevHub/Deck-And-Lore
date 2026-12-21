@@ -653,28 +653,32 @@ button:disabled { cursor: not-allowed; }
 .dice-roll-button:hover:not(:disabled) { background: #365c46; }
 .dice-roll-button:disabled { opacity: .65; }
 
-.story-oracle { position: relative; display: flex; }
-.oracle-tool { min-width: 90px; }
-.oracle-popover {
+.draw-sets { position: relative; display: flex; }
+.draw-set-tool { min-width: 100px; }
+.draw-set-popover {
   position: absolute;
   right: 0;
   bottom: 54px;
-  width: 340px;
+  width: 420px;
+  max-height: calc(100dvh - 115px);
   padding: 16px;
+  overflow-y: auto;
   border: 1px solid #ffffffc4;
   border-radius: 10px;
   background: #fbfaf6f5;
   box-shadow: 0 12px 34px #263b3026, 0 2px 5px #263b3008;
+  scrollbar-color: #9cab93 #e8e8dc;
+  scrollbar-width: thin;
   backdrop-filter: blur(12px);
 }
-.oracle-header, .oracle-header > div, .oracle-option-heading, .oracle-option > strong {
+.draw-set-header, .draw-set-header > div, .draw-set-option-heading, .custom-draw-set-heading, .custom-draw-set-heading > div {
   display: flex;
   align-items: center;
 }
-.oracle-header { justify-content: space-between; }
-.oracle-header > div { flex-direction: column; align-items: flex-start; gap: 4px; }
-.oracle-header strong { color: #405248; font-family: var(--serif); font-size: 21px; }
-.oracle-close {
+.draw-set-header { justify-content: space-between; }
+.draw-set-header > div { flex-direction: column; align-items: flex-start; gap: 4px; }
+.draw-set-header strong { color: #405248; font-family: var(--serif); font-size: 21px; }
+.draw-set-close {
   display: grid;
   width: 27px;
   height: 27px;
@@ -685,15 +689,33 @@ button:disabled { cursor: not-allowed; }
   background: transparent;
   color: #829087;
 }
-.oracle-close:hover { background: #edf0e9; }
-.oracle-intro, .oracle-guidance {
+.draw-set-close:hover { background: #edf0e9; }
+.draw-set-intro {
   margin: 11px 0;
   color: #748177;
   font-size: 10px;
   line-height: 1.55;
 }
-.oracle-options { display: grid; gap: 8px; }
-.oracle-option {
+.draw-set-amount {
+  display: grid;
+  grid-template-columns: 1fr 108px;
+  align-items: center;
+  gap: 16px;
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 1px solid #dfe3d8;
+  border-radius: 6px;
+  background: #f5f5ee;
+}
+.draw-set-amount > span, .draw-set-option-label, .draw-set-option-count, .draw-set-deck-remaining {
+  color: #929a91;
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: .09em;
+}
+.draw-set-amount .dice-stepper { width: 108px; background: #fffefa; }
+.draw-set-options { display: grid; gap: 8px; }
+.draw-set-option {
   display: flex;
   width: 100%;
   flex-direction: column;
@@ -707,19 +729,85 @@ button:disabled { cursor: not-allowed; }
   text-align: left;
   transition: .15s ease;
 }
-.oracle-option:hover:not(:disabled) { border-color: #9fb39f; background: #f1f4ec; }
-.oracle-option:disabled { opacity: .48; }
-.oracle-option-heading { width: 100%; justify-content: space-between; gap: 8px; }
-.oracle-option-label, .oracle-option-count {
-  color: #929a91;
-  font-family: var(--mono);
-  font-size: 7px;
-  letter-spacing: .09em;
+.draw-set-option:hover:not(:disabled) { border-color: #9fb39f; background: #f1f4ec; }
+.draw-set-option:disabled { opacity: .48; }
+.draw-set-option-heading { width: 100%; justify-content: space-between; gap: 8px; }
+.draw-set-option-count { color: #7c917c; white-space: nowrap; }
+.draw-set-option > strong { color: #405248; font-family: var(--serif); font-size: 16px; line-height: 1.25; }
+.draw-set-option > span:last-child { color: #829087; font-size: 10px; line-height: 1.4; }
+.custom-draw-set { margin-top: 14px; padding-top: 13px; border-top: 1px solid #e4e6dc; }
+.custom-draw-set-heading { justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.custom-draw-set-heading > div { flex-direction: column; align-items: flex-start; gap: 4px; }
+.custom-draw-set-heading strong { color: #405248; font-size: 11px; }
+.custom-draw-set-heading > button {
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #748177;
+  font-size: 9px;
 }
-.oracle-option-count { color: #7c917c; white-space: nowrap; }
-.oracle-option > strong { gap: 5px; color: #405248; font-family: var(--serif); font-size: 17px; }
-.oracle-option > span:last-child { color: #829087; font-size: 10px; line-height: 1.4; }
-.oracle-guidance { margin: 12px 0 0; padding-top: 11px; border-top: 1px solid #e4e6dc; }
+.custom-draw-set-heading > button:hover { background: #edf0e9; }
+.draw-set-deck-list {
+  display: grid;
+  max-height: 188px;
+  gap: 4px;
+  overflow-y: auto;
+  padding-right: 3px;
+  scrollbar-color: #9cab93 #e8e8dc;
+  scrollbar-width: thin;
+}
+.draw-set-deck {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 39px;
+  padding: 5px 8px;
+  border: 1px solid #e2e4da;
+  border-radius: 5px;
+  background: #fffefa;
+  color: #58715e;
+  text-align: left;
+}
+.draw-set-deck:hover:not(:disabled) { border-color: #9fb39f; background: #f1f4ec; }
+.draw-set-deck.is-selected { border-color: #91a990; background: #edf2e8; }
+.draw-set-deck:disabled { opacity: .42; }
+.draw-set-deck-order {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid #d8ded3;
+  border-radius: 4px;
+  color: #789078;
+  font-family: var(--mono);
+  font-size: 9px;
+}
+.draw-set-deck.is-selected .draw-set-deck-order { border-color: #6f8c72; background: #52745c; color: #fffdf6; }
+.draw-set-deck-name { min-width: 0; }
+.draw-set-deck-name strong, .draw-set-deck-name > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.draw-set-deck-name strong { color: #49624e; font-size: 10px; }
+.draw-set-deck-name > span { margin-top: 2px; color: #929a91; font-size: 8px; }
+.draw-set-deck-remaining { white-space: nowrap; }
+.custom-draw-button {
+  display: flex;
+  width: 100%;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  border: 1px solid #456b55;
+  border-radius: 6px;
+  background: #456b55;
+  color: #fffdf6;
+  font-size: 11px;
+  font-weight: 600;
+}
+.custom-draw-button:hover:not(:disabled) { background: #365c46; }
+.custom-draw-button:disabled { border-color: #aab4aa; background: #aab4aa; }
 
 .board-settings { position: relative; display: flex; }
 .settings-tool { width: 42px; padding: 0; color: #6f7d72; }
@@ -859,8 +947,8 @@ button:disabled { cursor: not-allowed; }
 @media (min-width: 801px) and (max-width: 1100px) {
   .tool-dock { gap: 9px; }
   .character-tool { min-width: 42px; }
-  .character-tool > span, .oracle-tool > span { display: none; }
-  .oracle-tool { min-width: 42px; }
+  .character-tool > span, .draw-set-tool > span { display: none; }
+  .draw-set-tool { min-width: 42px; }
   .board-hint { display: none; }
 }
 
@@ -891,19 +979,20 @@ button:disabled { cursor: not-allowed; }
     border-radius: 9px;
     transform: none;
   }
-  .tool-dock.has-story-oracle {
+  .tool-dock.has-draw-sets {
     grid-template-areas:
       "deck deck count shuffle settings reset"
       "character character dice draw draw draw"
-      "oracle oracle oracle oracle oracle oracle";
+      "drawsets drawsets drawsets drawsets drawsets drawsets";
   }
-  .story-oracle { grid-area: oracle; width: 100%; }
-  .oracle-tool { width: 100%; }
-  .oracle-popover {
+  .draw-sets { grid-area: drawsets; width: 100%; }
+  .draw-set-tool { width: 100%; }
+  .draw-set-popover {
     right: auto;
     bottom: 48px;
     left: 50%;
-    width: min(340px, calc(100vw - 20px));
+    width: min(420px, calc(100vw - 20px));
+    max-height: min(680px, calc(100dvh - 210px));
     transform: translateX(-50%);
   }
   .dock-deck-select { grid-area: deck; min-width: 0; max-width: none; }

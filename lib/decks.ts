@@ -37,6 +37,10 @@ const DECK_METADATA: Record<string, DeckMetadata> = {
   "20-oracle-twist": { name: "Twist", group: "Story Oracle", order: 24 },
   "23-weapons": { name: "Weapons", group: "Challenges & Rewards", order: 25 },
   "24-physical-damage": { name: "Physical Damage", group: "Challenges & Rewards", order: 26 },
+  "25-shared-quest-goal": { name: "Goal", group: "Shared Quest", order: 27 },
+  "26-shared-quest-how": { name: "How", group: "Shared Quest", order: 28 },
+  "27-shared-quest-complication": { name: "Complication", group: "Shared Quest", order: 29 },
+  "28-shared-quest-final-question": { name: "Final Question", group: "Shared Quest", order: 30 },
 };
 
 function displayName(fileName: string): string {

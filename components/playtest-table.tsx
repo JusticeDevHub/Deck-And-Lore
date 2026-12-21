@@ -30,7 +30,7 @@ import {
 } from "@/lib/board-layout";
 import { INITIAL_BOARD_VIEW, useBoardCamera } from "@/components/use-board-camera";
 import { DiceRoller } from "@/components/dice-roller";
-import { StoryOracleControls } from "@/components/story-oracle";
+import { DrawSetControls } from "@/components/draw-set-controls";
 import { BoardSettings } from "@/components/board-settings";
 
 const STORAGE_KEY = "deck-and-lore-playtest-v3";
@@ -206,11 +206,7 @@ function GameTable({
 
   const activeDeck = decks.find((deck) => deck.id === activeDeckId) ?? decks[0];
   const drawPile = activeDeck ? drawPiles[activeDeck.id] ?? [] : [];
-  const hasStoryOracle = ["18-oracle-event", "19-oracle-focus", "20-oracle-twist"].every((deckId) =>
-    decks.some((deck) => deck.id === deckId),
-  );
-  const canDrawSituation = Boolean(drawPiles["18-oracle-event"]?.length && drawPiles["19-oracle-focus"]?.length);
-  const canDrawEncounter = Boolean(canDrawSituation && drawPiles["20-oracle-twist"]?.length);
+  const hasDrawSets = decks.length >= 2;
 
   useEffect(() => {
     try {
@@ -308,47 +304,57 @@ function GameTable({
     setMessage("Card drawn face down onto the board.");
   }
 
-  function drawOracle(includeTwist: boolean) {
-    const deckIds = includeTwist
-      ? ["18-oracle-event", "19-oracle-focus", "20-oracle-twist"]
-      : ["18-oracle-event", "19-oracle-focus"];
-    const oracleDecks = deckIds.map((deckId) => decks.find((deck) => deck.id === deckId));
-    if (oracleDecks.some((deck) => !deck)) {
-      setMessage("The Story Oracle requires Event, Focus, and Twist decks.");
+  function drawDeckSet(deckIds: string[], amount: number) {
+    const selectedDecks = deckIds.map((deckId) => decks.find((deck) => deck.id === deckId));
+    if (selectedDecks.some((deck) => !deck)) {
+      setMessage("One of the decks in this set could not be found.");
       return;
     }
 
     const nextDrawPiles = { ...drawPiles };
     const definitions: CardDefinition[] = [];
-    for (const deck of oracleDecks as Deck[]) {
-      const pile = nextDrawPiles[deck.id] ?? [];
-      const definition = deck.cards.find((card) => card.id === pile[0]);
-      if (!definition) {
-        setMessage("Reset the table to refill an empty oracle deck.");
-        return;
+    for (let setIndex = 0; setIndex < amount; setIndex += 1) {
+      for (const deck of selectedDecks as Deck[]) {
+        const pile = drawPiles[deck.id] ?? [];
+        const definition = deck.cards.find((card) => card.id === pile[setIndex]);
+        if (!definition) {
+          setMessage(`Reset the table to refill ${deck.name} before drawing this set.`);
+          return;
+        }
+        definitions.push(definition);
       }
-      definitions.push(definition);
-      nextDrawPiles[deck.id] = pile.slice(1);
+    }
+    for (const deck of selectedDecks as Deck[]) {
+      nextDrawPiles[deck.id] = (drawPiles[deck.id] ?? []).slice(amount);
     }
 
     const mobile = window.matchMedia("(max-width: 800px)").matches;
     const cardSize = getCardSize(window.innerWidth);
     const gap = mobile ? 10 : 16;
-    const groupWidth = definitions.length * cardSize.width + (definitions.length - 1) * gap;
     const board = boardRef.current;
+    const viewportWidth = board?.clientWidth ?? window.innerWidth;
+    const visibleWidth = viewportWidth / boardViewRef.current.scale;
+    const availableColumns = Math.max(1, Math.floor((visibleWidth + gap) / (cardSize.width + gap)));
+    const columns = Math.min(deckIds.length, availableColumns);
+    const rowsPerSet = Math.ceil(deckIds.length / columns);
+    const rows = amount * rowsPerSet;
+    const groupWidth = columns * cardSize.width + (columns - 1) * gap;
+    const groupHeight = rows * cardSize.height + (rows - 1) * gap + (amount - 1) * gap;
     const position = board
       ? randomVisiblePosition(
           board.clientWidth,
           board.clientHeight,
           groupWidth,
-          cardSize.height,
+          groupHeight,
           boardViewRef.current,
         )
       : { x: 0, y: 0 };
     const drawnCards = definitions.map((definition, index) => {
+      const setIndex = Math.floor(index / deckIds.length);
+      const cardIndex = index % deckIds.length;
       const cardPosition = alignPosition({
-        x: position.x + index * (cardSize.width + gap),
-        y: position.y,
+        x: position.x + (cardIndex % columns) * (cardSize.width + gap),
+        y: position.y + (setIndex * rowsPerSet + Math.floor(cardIndex / columns)) * (cardSize.height + gap) + setIndex * gap,
       });
       return {
         ...definition,
@@ -361,7 +367,7 @@ function GameTable({
 
     setTableCards((current) => [...current, ...drawnCards]);
     setDrawPiles(nextDrawPiles);
-    setMessage(`${definitions.length} Oracle cards drawn face down.`);
+    setMessage(`${definitions.length} cards drawn face down in ${amount} ${amount === 1 ? "set" : "sets"}.`);
   }
 
   function shuffleDeck() {
@@ -675,7 +681,7 @@ function GameTable({
         </div>
       </header>
 
-      <section className={`tool-dock${hasStoryOracle ? " has-story-oracle" : ""}`} aria-label="Deck controls">
+      <section className={`tool-dock${hasDrawSets ? " has-draw-sets" : ""}`} aria-label="Deck controls">
         <div className="dock-deck-select">
           <span className="dock-label">CURRENT DECK</span>
           <select aria-label="Select deck" value={activeDeck.id} onChange={changeDeck}>
@@ -710,11 +716,11 @@ function GameTable({
           <UserRoundPlus size={16} />
           <span>Add character</span>
         </button>
-        {hasStoryOracle && (
-          <StoryOracleControls
-            canDrawSituation={canDrawSituation}
-            canDrawEncounter={canDrawEncounter}
-            onDraw={drawOracle}
+        {hasDrawSets && (
+          <DrawSetControls
+            decks={decks}
+            drawPiles={drawPiles}
+            onDraw={drawDeckSet}
           />
         )}
         <DiceRoller />

@@ -1,0 +1,21 @@
+name,front,typeLabel,symbol,brandLabel
+"A Genuine Benefit","The antagonist's plot provides something truly valuable that ending it will also remove.",COMPLICATION,01,SHARED QUEST
+"An Unwilling Price","The apparent resolution depends on someone paying a cost they never agreed to bear.",COMPLICATION,02,SHARED QUEST
+"The World Has Changed","Some of the disturbance's changes cannot be undone, even after its immediate harm ends.",COMPLICATION,03,SHARED QUEST
+"Divided Needs","The people the party wants to help need outcomes that cannot all exist together.",COMPLICATION,04,SHARED QUEST
+"The Villain's Virtue","A genuinely good thing the antagonist did still matters to people the party wants to protect.",COMPLICATION,05,SHARED QUEST
+"Innocent Dependence","Innocent people now rely on the same power that is causing the harm.",COMPLICATION,06,SHARED QUEST
+"The Broken Promise","Keeping an earlier promise now conflicts with ending the harm or honoring its original purpose.",COMPLICATION,07,SHARED QUEST
+"The Missing Choice","The person or community most affected has been denied the right to decide their own future.",COMPLICATION,08,SHARED QUEST
+"A False Either/Or","Both apparent solutions pass the harm to someone else; the party must challenge that assumption or accept a real cost.",COMPLICATION,09,SHARED QUEST
+"The Helpful Enemy","The antagonist's knowledge or cooperation may be necessary to repair what they set in motion.",COMPLICATION,10,SHARED QUEST
+"The Cost of Proof","Revealing the whole truth would endanger innocents or destroy something needed for restoration.",COMPLICATION,11,SHARED QUEST
+"The Fragile Refuge","A place or community that offers safety cannot survive unchanged if the quest succeeds.",COMPLICATION,12,SHARED QUEST
+"The Living Mechanism","The power at the center of the disturbance is alive or aware and cannot justly be treated as a mere object.",COMPLICATION,13,SHARED QUEST
+"Shared Responsibility","Other people knowingly benefited from, enabled, or concealed the harm and must answer for their part.",COMPLICATION,14,SHARED QUEST
+"The Older Danger","Ending the present disturbance risks releasing an older threat that its power was containing.",COMPLICATION,15,SHARED QUEST
+"The Fading Opportunity","Delay will cause a permanent loss, but acting before understanding the cost may cause a different one.",COMPLICATION,16,SHARED QUEST
+"The Unwanted Miracle","The people receiving the plot's benefit disagree about whether they want it to end.",COMPLICATION,17,SHARED QUEST
+"A Personal Price","The resolution asks a member of the party or an ally to surrender something deeply connected to their own Motive.",COMPLICATION,18,SHARED QUEST
+"The Power Remains","Stopping the antagonist does not remove the power, mechanism, or damage they leave behind.",COMPLICATION,19,SHARED QUEST
+"The Spreading Victory","Resolving the danger in its present location will send it elsewhere unless the solution changes its course.",COMPLICATION,20,SHARED QUEST
