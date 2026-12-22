@@ -17,12 +17,12 @@ Rune Staff,"A tall staff etched with ordered runes that brighten as power passes
 Arcane Orb,"A polished sphere in which lights, symbols, and half-formed visions slowly turn.",INTELLIGENCE WEAPON,16,ATTRIBUTE WEAPONS
 Alchemy Flask,"A stoppered vessel of reactive ingredients that shifts color when agitated.",INTELLIGENCE WEAPON,17,ATTRIBUTE WEAPONS
 Clockwork Crossbow,"An intricate weapon of gears, springs, and etched mechanisms built by an exacting maker.",INTELLIGENCE WEAPON,18,ATTRIBUTE WEAPONS
-Quarterstaff,"A plain, balanced staff that rewards patience, awareness, and well-timed movement.",WISDOM WEAPON,19,ATTRIBUTE WEAPONS
-Sling,"A simple length of hide and cord that sends a stone humming toward its mark.",WISDOM WEAPON,20,ATTRIBUTE WEAPONS
-Hunting Bow,"A weathered bow shaped for quiet draws and careful shots in the wild.",WISDOM WEAPON,21,ATTRIBUTE WEAPONS
-Sickle,"A curved harvesting blade with a worn grip and a keen inner edge.",WISDOM WEAPON,22,ATTRIBUTE WEAPONS
-Censer,"A perforated metal vessel that spills fragrant smoke as it swings from its chain.",WISDOM WEAPON,23,ATTRIBUTE WEAPONS
-Spirit Blade,"A pale weapon whose edge flickers like a memory and hums near restless spirits.",WISDOM WEAPON,24,ATTRIBUTE WEAPONS
+Quarterstaff,"A plain, balanced staff that rewards patience, awareness, and well-timed movement.",PERCEPTION WEAPON,19,ATTRIBUTE WEAPONS
+Sling,"A simple length of hide and cord that sends a stone humming toward its mark.",PERCEPTION WEAPON,20,ATTRIBUTE WEAPONS
+Hunting Bow,"A weathered bow shaped for quiet draws and careful shots in the wild.",PERCEPTION WEAPON,21,ATTRIBUTE WEAPONS
+Sickle,"A curved harvesting blade with a worn grip and a keen inner edge.",PERCEPTION WEAPON,22,ATTRIBUTE WEAPONS
+Censer,"A perforated metal vessel that spills fragrant smoke as it swings from its chain.",PERCEPTION WEAPON,23,ATTRIBUTE WEAPONS
+Spirit Blade,"A pale weapon whose edge flickers like a memory and hums near restless spirits.",PERCEPTION WEAPON,24,ATTRIBUTE WEAPONS
 Scepter,"A ceremonial rod whose polished head and measured weight lend authority to every gesture.",CHARISMA WEAPON,25,ATTRIBUTE WEAPONS
 Dueling Saber,"A graceful curved blade carried as much for its presence as for its cutting edge.",CHARISMA WEAPON,26,ATTRIBUTE WEAPONS
 War Fan,"A ribbed fan with reinforced slats that opens with a sharp, commanding snap.",CHARISMA WEAPON,27,ATTRIBUTE WEAPONS

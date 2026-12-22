@@ -71,13 +71,13 @@ Weapons:
 5. Alchemy Flask
 6. Clockwork Crossbow
 Add 2 to your Intelligence roll.",INTELLIGENCE,+2,ATTRIBUTE TALENT
-"Wisdom −2","Severely lacking. You often miss obvious details and misread people or situations.
+"Perception −2","Severely lacking. You often miss obvious details and misread people or situations.
 Use for: Notice • Sense • Judge • Understand People
-Subtract 2 from your Wisdom roll.",WISDOM,−2,ATTRIBUTE TALENT
-"Wisdom −1","Below average. You sometimes miss important details or misjudge situations.
+Subtract 2 from your Perception roll.",PERCEPTION,−2,ATTRIBUTE TALENT
+"Perception −1","Below average. You sometimes miss important details or misjudge situations.
 Use for: Notice • Sense • Judge • Understand People
-Subtract 1 from your Wisdom roll.",WISDOM,−1,ATTRIBUTE TALENT
-"Wisdom +1","Wisdom is your awareness, intuition, and judgment. It helps you notice hidden details, read people, sense danger, and understand natural or magical signs. You are highly skilled in using it.
+Subtract 1 from your Perception roll.",PERCEPTION,−1,ATTRIBUTE TALENT
+"Perception +1","Perception is your awareness, intuition, and judgment. It helps you notice hidden details, read people, sense danger, and understand natural or magical signs. You are highly skilled in using it.
 Abilities:
 1. Read Intent
 2. Find the Sign
@@ -85,8 +85,8 @@ Abilities:
 4. Calm Presence
 5. Foresee Danger
 6. Spirit Ward
-Add 1 to your Wisdom roll.",WISDOM,+1,ATTRIBUTE TALENT
-"Wisdom +2","Wisdom is your awareness, intuition, and judgment. It helps you notice hidden details, read people, sense danger, and understand natural or magical signs. You have mastered its use.
+Add 1 to your Perception roll.",PERCEPTION,+1,ATTRIBUTE TALENT
+"Perception +2","Perception is your awareness, intuition, and judgment. It helps you notice hidden details, read people, sense danger, and understand natural or magical signs. You have mastered its use.
 Weapons:
 1. Quarterstaff
 2. Sling
@@ -94,7 +94,7 @@ Weapons:
 4. Sickle
 5. Censer
 6. Spirit Blade
-Add 2 to your Wisdom roll.",WISDOM,+2,ATTRIBUTE TALENT
+Add 2 to your Perception roll.",PERCEPTION,+2,ATTRIBUTE TALENT
 "Charisma −2","Severely lacking. Your limited presence and social instincts make persuasion and leadership very difficult.
 Use for: Persuade • Charm • Deceive • Lead
 Subtract 2 from your Charisma roll.",CHARISMA,−2,ATTRIBUTE TALENT

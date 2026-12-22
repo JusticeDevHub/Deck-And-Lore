@@ -17,12 +17,12 @@ Devise Plan,"You arrange scattered facts into a practical course of action.",INT
 Disable Mechanism,"You read the mechanism's design and carefully interrupt its moving parts.",INTELLIGENCE ABILITY,16,ABILITIES
 Arcane Bolt,"You shape a thread of magical force and release it as a sharp, luminous bolt.",INTELLIGENCE ABILITY,17,ABILITIES
 Counterspell,"You recognize the forming spell and speak the precise phrase that pulls it apart.",INTELLIGENCE ABILITY,18,ABILITIES
-Read Intent,"You watch expression, posture, and movement to sense what someone is about to do.",WISDOM ABILITY,19,ABILITIES
-Find the Sign,"You notice the bent grass, disturbed dust, or small detail everyone else passed over.",WISDOM ABILITY,20,ABILITIES
-Sense Magic,"You grow still and feel the presence, texture, and direction of nearby magic.",WISDOM ABILITY,21,ABILITIES
-Calm Presence,"Your steady voice and unhurried manner give a frightened creature room to settle.",WISDOM ABILITY,22,ABILITIES
-Foresee Danger,"A subtle sound, scent, or instinct warns you just before trouble arrives.",WISDOM ABILITY,23,ABILITIES
-Spirit Ward,"You trace a quiet boundary and name what may not cross it.",WISDOM ABILITY,24,ABILITIES
+Read Intent,"You watch expression, posture, and movement to sense what someone is about to do.",PERCEPTION ABILITY,19,ABILITIES
+Find the Sign,"You notice the bent grass, disturbed dust, or small detail everyone else passed over.",PERCEPTION ABILITY,20,ABILITIES
+Sense Magic,"You grow still and feel the presence, texture, and direction of nearby magic.",PERCEPTION ABILITY,21,ABILITIES
+Calm Presence,"Your steady voice and unhurried manner give a frightened creature room to settle.",PERCEPTION ABILITY,22,ABILITIES
+Foresee Danger,"A subtle sound, scent, or instinct warns you just before trouble arrives.",PERCEPTION ABILITY,23,ABILITIES
+Spirit Ward,"You trace a quiet boundary and name what may not cross it.",PERCEPTION ABILITY,24,ABILITIES
 Inspire,"Your words give someone a reason to stand taller and try again.",CHARISMA ABILITY,25,ABILITIES
 Command,"You give a clear order with the confidence of someone who expects to be obeyed.",CHARISMA ABILITY,26,ABILITIES
 Taunt,"You choose the perfect provocation and draw an opponent's attention toward you.",CHARISMA ABILITY,27,ABILITIES
