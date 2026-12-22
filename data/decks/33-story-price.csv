@@ -1,21 +1,21 @@
 name,front,typeLabel,symbol,brandLabel
-"A Buried Truth","but someone must confess a buried truth.",PRICE,01,STORY SENTENCE
-"An Enemy's Help","but the group must ask an enemy for help.",PRICE,02,STORY SENTENCE
-"The Greatest Sacrifice","but one member of the group must surrender what they value most.",PRICE,03,STORY SENTENCE
+"The Last Goodbye","but someone must let go of someone they are not ready to lose.",PRICE,01,STORY SENTENCE
+"An Enemy's Help","but someone must ask an enemy for help.",PRICE,02,STORY SENTENCE
+"The Greatest Sacrifice","but someone must surrender what they value most.",PRICE,03,STORY SENTENCE
 "Someone Remains","but someone must remain behind when the work is done.",PRICE,04,STORY SENTENCE
-"A Broken Promise","but a promise must be broken.",PRICE,05,STORY SENTENCE
-"No Safe Way Home","but the group must give up the only safe way home.",PRICE,06,STORY SENTENCE
-"An Admission","but someone must admit that they were wrong.",PRICE,07,STORY SENTENCE
-"Mercy for an Enemy","but the group must allow an enemy to go free.",PRICE,08,STORY SENTENCE
+"A Broken Promise","but someone must break a promise.",PRICE,05,STORY SENTENCE
+"No Safe Way Home","but someone must give up their only safe way home.",PRICE,06,STORY SENTENCE
+"A Belief Surrendered","but someone must surrender a belief that once gave them strength.",PRICE,07,STORY SENTENCE
+"An Enemy Trusted","but someone must trust an enemy.",PRICE,08,STORY SENTENCE
 "Forgiveness","but someone must forgive what cannot be undone.",PRICE,09,STORY SENTENCE
-"Unrepaid Help","but the group must accept help without offering anything in return.",PRICE,10,STORY SENTENCE
-"The Open Secret","but someone must reveal a secret that can never be hidden again.",PRICE,11,STORY SENTENCE
-"Another's Choice","but the group must leave the final choice to someone else.",PRICE,12,STORY SENTENCE
-"A Life Surrendered","but one member of the group must give up the life they had planned.",PRICE,13,STORY SENTENCE
-"Being Forgotten","but someone must willingly accept being forgotten.",PRICE,14,STORY SENTENCE
-"Undeserved Mercy","but the group must spare someone who does not deserve mercy.",PRICE,15,STORY SENTENCE
-"A Good Oath Broken","but someone must break an oath made in good faith.",PRICE,16,STORY SENTENCE
-"A Claim Returned","but the group must return something it has already claimed.",PRICE,17,STORY SENTENCE
+"Another's Burden","but someone must take on a burden that was never theirs.",PRICE,10,STORY SENTENCE
+"A Comfort Surrendered","but someone must give up the comfort that has kept them from changing.",PRICE,11,STORY SENTENCE
+"Remembered as a Villain","but someone must accept that history will remember them as a villain they never were.",PRICE,12,STORY SENTENCE
+"A Life Surrendered","but someone must give up the life they had planned.",PRICE,13,STORY SENTENCE
+"Being Forgotten","but someone must accept being forgotten.",PRICE,14,STORY SENTENCE
+"A Memory Surrendered","but someone must surrender a memory they cherish.",PRICE,15,STORY SENTENCE
+"A Loyalty Surrendered","but someone must surrender a loyalty they cherish.",PRICE,16,STORY SENTENCE
+"A Power Surrendered","but someone must give up a power they worked hard to gain.",PRICE,17,STORY SENTENCE
 "Trust After Betrayal","but someone must trust a person who has already betrayed them.",PRICE,18,STORY SENTENCE
-"No Perfect Rescue","but the group must accept that not everyone can be saved.",PRICE,19,STORY SENTENCE
-"An Uncertain Future","but someone must choose an uncertain future over a promised peace.",PRICE,20,STORY SENTENCE
+"The Desire Surrendered","but someone must surrender the desire that brought them here.",PRICE,19,STORY SENTENCE
+"A Hope Surrendered","but someone must surrender a hope they cherish.",PRICE,20,STORY SENTENCE
