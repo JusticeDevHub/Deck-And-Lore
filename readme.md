@@ -4,15 +4,39 @@ A full-screen tabletop card playtester with multiple game options. Use the **Gam
 
 The **Dice** control rolls 1–12 dice with d4, d6, d8, d10, d12, d20, or d100 sides. It defaults to 2d6 and shows an animated roll, individual results, the total, the possible minimum and maximum, and the total's percentage of that range. Click **Shake again** repeatedly to reshuffle only the dice still moving; after a pause, the remaining dice settle from left to right.
 
-The **Draw set** control draws linked decks together and places their cards on the board in reading order. Ready-made sets include **Shared Quest** (Goal + How + Complication + Final Question), **Character Bond** (Relationship + History), and the three-deck **Story Oracle** as either **Event + Focus** for an ordinary situation or **Event + Focus + Twist** for an important encounter. The custom set builder can draw from any two or more decks in a chosen order. Use **Sets per draw** to draw up to four complete sets at once, including multiple pairs; every selected deck must have enough cards remaining.
+The **Draw set** control draws linked decks together and places their cards on the board in reading order. Ready-made sets include **Complete Story Sentence** (Task + Mythic + Source + Purpose + Price), **Apparent Quest** (Task + Mythic + Source + Purpose), **Story Opening** (Task + Mythic + Source), **Character Bond** (Relationship + History), and the three-deck **Story Oracle** as either **Event + Focus** for an ordinary situation or **Event + Focus + Twist** for an important encounter. Story presets always draw one set. The custom set builder can draw from any two or more decks in a chosen order. **Sets per draw** applies to Character Bonds, Oracle draws, and custom sets, allowing up to four complete sets at once; every selected deck must have enough cards remaining.
 
-The four independent 20-card Shared Quest decks establish what the group must accomplish, how it can pursue that goal, what complicates the resolution, and which final question must be answered. They provide a shared direction without identifying the antagonist or prescribing a fixed mechanism. The Story Oracle decides what happens in the story rather than whether an action succeeds: Event describes what happens, Focus describes what is involved or affected, and Twist describes how or under what circumstances it happens. Interpret the cards as related ideas rather than necessarily as a literal sentence.
+The **Find card** control searches every remaining card in the active game by name or description and offers live suggestions. Selecting a suggestion starts the board-placement interaction; placing the card puts it face up on the field and removes it from its draw pile. Cancelling placement leaves the card in its deck.
+
+The **Story Sentence** system uses five 20-card decks of literal sentence fragments. Read them from left to right:
+
+> **Task + Mythic + Source + Purpose + Price**
+
+A Task begins “The group must destroy the,” “The group must recover the,” or another action. Mythic supplies the target, such as “Rune,” “Song,” or “Talisman.” Source continues “of the Dying God,” “of the Grand Wizard,” or another legendary figure. Purpose supplies an apparent outcome beginning “to” and ending with a comma. Price supplies an independent cost beginning “but” and ending the sentence.
+
+For example:
+
+> **The group must destroy the** + **Rune** + **of the Dying God** + **to restore the balance,** + **but someone must confess a buried truth.**
+
+Read together:
+
+> The group must destroy the Rune of the Dying God to restore the balance, but someone must confess a buried truth.
+
+Source can identify the Mythic's creator, guardian, master, subject, or origin rather than its literal owner. Purpose states what the group currently believes the Task will accomplish; it is not guaranteed truth. Price cards work independently of every other deck and avoid required roles such as “the rightful heir” or “its bearer.” Play establishes whose truth, which enemy, what sacrifice, or why the Price matters.
+
+**Complete Story Sentence** draws all five fragments at once. **Apparent Quest** omits Price so it can be discovered later. **Story Opening** draws only Task + Mythic + Source, leaving Purpose and Price to emerge during play. The group can also generate any missing fragment upfront.
+
+The generated sentence is the apparent quest, not the ending. Players still discover the Mythic's nature, the Source's relationship to it, whether the Purpose is possible or desirable, how the Price applies, and whether to complete or change the Task. The optional **Location** deck supplies a place connected to the quest. **Opposition** introduces current resistance during Stages 3–5, and **Complication** changes the meaning of established facts at Stage 7 without prescribing the ending.
+
+The five-card **Story Attributes** deck draws Strength, Dexterity, Intelligence, Wisdom, or Charisma as a narrative lens for the current scene, quest, or character dilemma. Each card supplies story concerns and a question without prescribing a solution or adding a roll modifier.
+
+The Story Oracle decides what happens in the story rather than whether an action succeeds: Event describes what happens, Focus describes what is involved or affected, and Twist describes how or under what circumstances it happens. Interpret the cards as related ideas rather than necessarily as a literal sentence.
 
 Deck & Lore decks are loaded from CSV files in `data/decks/` by the app; nothing is uploaded through the browser. Tarot & Poker loads `data/tarot-and-poker/tarot.csv` and `data/tarot-and-poker/poker.csv`: a standard 78-card Tarot deck (22 Major Arcana and 56 Minor Arcana) and a standard 52-card poker deck. Select either deck independently to draw or shuffle it.
 
 The **Board settings** control opens a grid panel. Show or hide the grid, adjust its cell size from 20 to 200 pixels, and optionally snap cards and character tokens to grid intersections. Snapping is enabled by default and applies when items are drawn, added, or dragged, including while the grid is hidden. The grid pans and zooms with the board. Grid settings are saved locally per game and are retained when resetting the table.
 
-The starter library contains 30 decks and 450 cards: 10 cards in each of the twelve Stage decks; 10 **Road Challenge** cards; 10 **Environment: Setting** cards and 10 **Environment: Feature** cards; 20 **Character Motives**; 20 cards in each hand-card tier: **Common**, **Rare**, and **Mythical**; 20 cards in each of the three Oracle decks; 20 cards in each of the four Shared Quest decks; and 20 cards in each Character Bond, Weapons, and Physical Damage deck.
+The starter library contains 38 decks and 615 cards: 10 cards in each of the twelve Stage decks; 10 **Road Challenge** cards; 10 **Environment: Setting** cards and 10 **Environment: Feature** cards; 20 **Character Motives**; 20 cards in each hand-card tier: **Common**, **Rare**, and **Mythical**; 20 cards in each of the three Oracle decks; 20 cards in each of the eight Story Sentence and Story Support decks; 20 cards in each Character Bond, Weapons, and Physical Damage deck; 20 **Attribute Talents** cards; 30 cards each in the **Attribute Weapons** and **Abilities** decks; and 5 **Story Attributes** cards. Each attribute—Strength, Dexterity, Intelligence, Wisdom, and Charisma—has one −2, −1, +1, and +2 card with a plain description, ordinary usage examples, and a roll modifier. Every +1 card presents an ordered list of six abilities, while every +2 card presents an ordered list of six weapons. The dedicated Attribute Weapons and Abilities decks provide flavour descriptions without stats.
 
 Every Stage card prints **Easy Challenge**, **Medium Challenge**, or **Hard Challenge**, followed by explicit success, reward, and failure instructions. The wave distribution is **Easy, Easy, Medium → Easy, Medium, Hard → Medium, Medium, Hard → Easy, Medium, Hard**. Any success earns one Rare card, subject to the limit of one Rare per stage.
 

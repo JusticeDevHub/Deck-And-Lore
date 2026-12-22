@@ -1,0 +1,21 @@
+name,front,typeLabel,symbol,brandLabel
+"Destroy","The group must destroy the",TASK,01,STORY SENTENCE
+"Recover","The group must recover the",TASK,02,STORY SENTENCE
+"Restore","The group must restore the",TASK,03,STORY SENTENCE
+"Return","The group must return the",TASK,04,STORY SENTENCE
+"Free","The group must free the",TASK,05,STORY SENTENCE
+"Awaken","The group must awaken the",TASK,06,STORY SENTENCE
+"Break","The group must break the",TASK,07,STORY SENTENCE
+"Claim","The group must claim the",TASK,08,STORY SENTENCE
+"Seal","The group must seal the",TASK,09,STORY SENTENCE
+"Open","The group must open the",TASK,10,STORY SENTENCE
+"Find","The group must find the",TASK,11,STORY SENTENCE
+"Take","The group must take the",TASK,12,STORY SENTENCE
+"Carry","The group must carry the",TASK,13,STORY SENTENCE
+"Hide","The group must hide the",TASK,14,STORY SENTENCE
+"Rebuild","The group must rebuild the",TASK,15,STORY SENTENCE
+"Capture","The group must capture the",TASK,16,STORY SENTENCE
+"Bind","The group must bind the",TASK,17,STORY SENTENCE
+"Release","The group must release the",TASK,18,STORY SENTENCE
+"Steal","The group must steal the",TASK,19,STORY SENTENCE
+"Revive","The group must revive the",TASK,20,STORY SENTENCE

@@ -1,0 +1,21 @@
+name,front,typeLabel,symbol,brandLabel
+"The Rival Seeker","A rival is pursuing the Mythic for a purpose of their own and keeps reaching its leads before the party.",OPPOSITION,01,STORY SEED
+"The Reluctant Guardian","A guardian believes the party's apparent Task is dangerous and tries to delay it without causing unnecessary harm.",OPPOSITION,02,STORY SEED
+"The Local Authority","Those responsible for the Location forbid interference while they pursue their own investigation.",OPPOSITION,03,STORY SEED
+"The Desperate Beneficiary","Someone whose survival or livelihood depends on the Mythic resists any attempt to change it.",OPPOSITION,04,STORY SEED
+"The Expedition","An organized expedition is exploiting the Story Seed's leads and treats the party as unwanted competition.",OPPOSITION,05,STORY SEED
+"The Oathbound Keeper","A keeper is bound to prevent the apparent Task until a particular condition can be satisfied.",OPPOSITION,06,STORY SEED
+"The Claimant","Someone asserts an old right of ownership over the Mythic or the Location and challenges the party's presence.",OPPOSITION,07,STORY SEED
+"The Pursuer","A persistent pursuer follows the party for something it carries, knows, or is believed to possess.",OPPOSITION,08,STORY SEED
+"The Saboteur","Someone quietly spoils supplies, evidence, and safe routes without revealing why the party's progress matters to them.",OPPOSITION,09,STORY SEED
+"The Protective Community","People living near the Location block access because they fear what the party's Task might bring upon them.",OPPOSITION,10,STORY SEED
+"The Former Ally","Someone who once helped the party now opposes its interpretation of the Task.",OPPOSITION,11,STORY SEED
+"The Hired Obstructors","A hired group has been paid to delay the party, but its employer and their purpose remain open.",OPPOSITION,12,STORY SEED
+"The Rival Scholar","A scholar disputes the party's reading of the legend and races to prove a different account.",OPPOSITION,13,STORY SEED
+"The Creature Warden","A warden protects a creature or territory affected by the Story Seed and sees the party as the immediate threat.",OPPOSITION,14,STORY SEED
+"The Opportunist","An opportunist alternately helps and obstructs the party according to what each new discovery is worth.",OPPOSITION,15,STORY SEED
+"The Mourner","Someone who has lost a loved one believes the apparent Task will erase the last remaining trace of them.",OPPOSITION,16,STORY SEED
+"The True Believer","A devoted believer regards the Mythic as sacred and the party's apparent Task as a violation.",OPPOSITION,17,STORY SEED
+"The Besieged Guardian","A guardian uses the Mythic's power to protect vulnerable people and cannot safely surrender it.",OPPOSITION,18,STORY SEED
+"The Unwilling Opponent","An opponent acts under an oath, debt, or threat and may welcome a way to stop if the party can provide one.",OPPOSITION,19,STORY SEED
+"The Competing Mission","Another group wants a different outcome for the Story Seed and insists that its purpose is more urgent.",OPPOSITION,20,STORY SEED

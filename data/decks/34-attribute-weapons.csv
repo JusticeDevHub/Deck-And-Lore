@@ -1,0 +1,31 @@
+name,front,typeLabel,symbol,brandLabel
+Greatsword,"A long, heavy blade made for broad swings and decisive two-handed blows.",STRENGTH WEAPON,01,ATTRIBUTE WEAPONS
+Greataxe,"A massive axe that turns strength into sweeping chops and crushing impacts.",STRENGTH WEAPON,02,ATTRIBUTE WEAPONS
+Warhammer,"A brutal hammer with a weighty head built to batter armor, shields, and obstacles.",STRENGTH WEAPON,03,ATTRIBUTE WEAPONS
+Maul,"A long-handled hammer whose slow, committed swings can splinter wood and stone.",STRENGTH WEAPON,04,ATTRIBUTE WEAPONS
+Poleaxe,"A reinforced polearm combining an axe blade, a spike, and a heavy striking head.",STRENGTH WEAPON,05,ATTRIBUTE WEAPONS
+Flail,"A chained striking head that whips around shields and follows unpredictable paths.",STRENGTH WEAPON,06,ATTRIBUTE WEAPONS
+Rapier,"A narrow, elegant blade suited to precise thrusts and quick changes of line.",DEXTERITY WEAPON,07,ATTRIBUTE WEAPONS
+Twin Daggers,"A matched pair of light blades for close, rapid attacks and fluid parries.",DEXTERITY WEAPON,08,ATTRIBUTE WEAPONS
+Shortbow,"A compact bow that can be drawn quickly while moving through confined terrain.",DEXTERITY WEAPON,09,ATTRIBUTE WEAPONS
+Throwing Knives,"A set of balanced blades made for swift throws and sudden distractions.",DEXTERITY WEAPON,10,ATTRIBUTE WEAPONS
+Whip,"A flexible lash that cracks through the air and coils around limbs, weapons, or handholds.",DEXTERITY WEAPON,11,ATTRIBUTE WEAPONS
+Hand Crossbow,"A small, one-handed crossbow that delivers a compact bolt with minimal movement.",DEXTERITY WEAPON,12,ATTRIBUTE WEAPONS
+Spellbook,"A carefully indexed volume of sigils, formulae, and handwritten marginalia.",INTELLIGENCE WEAPON,13,ATTRIBUTE WEAPONS
+Wand,"A slender focus carved with a precise channel for directing magical energy.",INTELLIGENCE WEAPON,14,ATTRIBUTE WEAPONS
+Rune Staff,"A tall staff etched with ordered runes that brighten as power passes through them.",INTELLIGENCE WEAPON,15,ATTRIBUTE WEAPONS
+Arcane Orb,"A polished sphere in which lights, symbols, and half-formed visions slowly turn.",INTELLIGENCE WEAPON,16,ATTRIBUTE WEAPONS
+Alchemy Flask,"A stoppered vessel of reactive ingredients that shifts color when agitated.",INTELLIGENCE WEAPON,17,ATTRIBUTE WEAPONS
+Clockwork Crossbow,"An intricate weapon of gears, springs, and etched mechanisms built by an exacting maker.",INTELLIGENCE WEAPON,18,ATTRIBUTE WEAPONS
+Quarterstaff,"A plain, balanced staff that rewards patience, awareness, and well-timed movement.",WISDOM WEAPON,19,ATTRIBUTE WEAPONS
+Sling,"A simple length of hide and cord that sends a stone humming toward its mark.",WISDOM WEAPON,20,ATTRIBUTE WEAPONS
+Hunting Bow,"A weathered bow shaped for quiet draws and careful shots in the wild.",WISDOM WEAPON,21,ATTRIBUTE WEAPONS
+Sickle,"A curved harvesting blade with a worn grip and a keen inner edge.",WISDOM WEAPON,22,ATTRIBUTE WEAPONS
+Censer,"A perforated metal vessel that spills fragrant smoke as it swings from its chain.",WISDOM WEAPON,23,ATTRIBUTE WEAPONS
+Spirit Blade,"A pale weapon whose edge flickers like a memory and hums near restless spirits.",WISDOM WEAPON,24,ATTRIBUTE WEAPONS
+Scepter,"A ceremonial rod whose polished head and measured weight lend authority to every gesture.",CHARISMA WEAPON,25,ATTRIBUTE WEAPONS
+Dueling Saber,"A graceful curved blade carried as much for its presence as for its cutting edge.",CHARISMA WEAPON,26,ATTRIBUTE WEAPONS
+War Fan,"A ribbed fan with reinforced slats that opens with a sharp, commanding snap.",CHARISMA WEAPON,27,ATTRIBUTE WEAPONS
+Hidden Blade,"A discreet weapon concealed in a sleeve, glove, or ornament until its wearer reveals it.",CHARISMA WEAPON,28,ATTRIBUTE WEAPONS
+Ceremonial Mace,"An ornate symbol of office with a decorated head and a surprising heft.",CHARISMA WEAPON,29,ATTRIBUTE WEAPONS
+Command Baton,"A short, banded rod used to punctuate orders, signal allies, and direct a formation.",CHARISMA WEAPON,30,ATTRIBUTE WEAPONS

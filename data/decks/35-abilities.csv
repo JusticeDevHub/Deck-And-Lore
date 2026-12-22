@@ -1,0 +1,31 @@
+name,front,typeLabel,symbol,brandLabel
+Cleave,"You carry a mighty swing through one foe and into the next.",STRENGTH ABILITY,01,ABILITIES
+Shove,"You drive your weight forward and force someone out of your path.",STRENGTH ABILITY,02,ABILITIES
+Grapple,"You seize an opponent with both hands and use your weight to control them.",STRENGTH ABILITY,03,ABILITIES
+Brace,"You plant your feet, set your body, and meet the coming force head-on.",STRENGTH ABILITY,04,ABILITIES
+Sunder,"You bring your strength down on the object until it cracks, bends, or breaks.",STRENGTH ABILITY,05,ABILITIES
+Power Strike,"You commit everything to one tremendous blow.",STRENGTH ABILITY,06,ABILITIES
+Quickstep,"You slip sideways with a few precise steps and leave danger behind.",DEXTERITY ABILITY,07,ABILITIES
+Feint,"Your eyes and shoulders promise one attack while your weapon prepares another.",DEXTERITY ABILITY,08,ABILITIES
+Disarm,"You catch an opponent's wrist or weapon at just the right moment and twist it free.",DEXTERITY ABILITY,09,ABILITIES
+Evasive Roll,"You drop, roll, and rise smoothly beyond the reach of the danger.",DEXTERITY ABILITY,10,ABILITIES
+Called Shot,"You take a careful beat to place your attack exactly where you want it.",DEXTERITY ABILITY,11,ABILITIES
+Sneak Attack,"You emerge from concealment or distraction and strike before your target can react.",DEXTERITY ABILITY,12,ABILITIES
+Analyze,"You study the details until a pattern, weakness, or hidden relationship becomes clear.",INTELLIGENCE ABILITY,13,ABILITIES
+Recall Lore,"A half-remembered passage or old lesson returns with just the knowledge you need.",INTELLIGENCE ABILITY,14,ABILITIES
+Devise Plan,"You arrange scattered facts into a practical course of action.",INTELLIGENCE ABILITY,15,ABILITIES
+Disable Mechanism,"You read the mechanism's design and carefully interrupt its moving parts.",INTELLIGENCE ABILITY,16,ABILITIES
+Arcane Bolt,"You shape a thread of magical force and release it as a sharp, luminous bolt.",INTELLIGENCE ABILITY,17,ABILITIES
+Counterspell,"You recognize the forming spell and speak the precise phrase that pulls it apart.",INTELLIGENCE ABILITY,18,ABILITIES
+Read Intent,"You watch expression, posture, and movement to sense what someone is about to do.",WISDOM ABILITY,19,ABILITIES
+Find the Sign,"You notice the bent grass, disturbed dust, or small detail everyone else passed over.",WISDOM ABILITY,20,ABILITIES
+Sense Magic,"You grow still and feel the presence, texture, and direction of nearby magic.",WISDOM ABILITY,21,ABILITIES
+Calm Presence,"Your steady voice and unhurried manner give a frightened creature room to settle.",WISDOM ABILITY,22,ABILITIES
+Foresee Danger,"A subtle sound, scent, or instinct warns you just before trouble arrives.",WISDOM ABILITY,23,ABILITIES
+Spirit Ward,"You trace a quiet boundary and name what may not cross it.",WISDOM ABILITY,24,ABILITIES
+Inspire,"Your words give someone a reason to stand taller and try again.",CHARISMA ABILITY,25,ABILITIES
+Command,"You give a clear order with the confidence of someone who expects to be obeyed.",CHARISMA ABILITY,26,ABILITIES
+Taunt,"You choose the perfect provocation and draw an opponent's attention toward you.",CHARISMA ABILITY,27,ABILITIES
+Deceive,"You spin a falsehood with enough detail and conviction to make it feel true.",CHARISMA ABILITY,28,ABILITIES
+Persuade,"You listen, adapt your appeal, and make agreement seem possible.",CHARISMA ABILITY,29,ABILITIES
+Rally,"Your voice cuts through fear and confusion, gathering everyone into a shared purpose.",CHARISMA ABILITY,30,ABILITIES

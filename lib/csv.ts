@@ -16,6 +16,8 @@ export type Deck = {
 };
 
 export type TableCard = CardDefinition & {
+  sourceDeckId?: string;
+  sourceCardId?: string;
   x: number;
   y: number;
   flipped: boolean;

@@ -1,0 +1,121 @@
+name,front,typeLabel,symbol,brandLabel
+"Strength −2","Severely lacking. Your physical power is well below average, making lifting, breaking, and forceful attacks difficult.
+Use for: Lift • Push • Break • Grapple
+Subtract 2 from your Strength roll.",STRENGTH,−2,ATTRIBUTE TALENT
+"Strength −1","Below average. Your physical power is limited, and demanding feats of strength are difficult.
+Use for: Lift • Push • Break • Grapple
+Subtract 1 from your Strength roll.",STRENGTH,−1,ATTRIBUTE TALENT
+"Strength +1","Strength is your physical power. It helps you lift heavy objects, break obstacles, grapple enemies, and make forceful attacks. You are highly skilled in using it.
+Abilities:
+1. Cleave
+2. Shove
+3. Grapple
+4. Brace
+5. Sunder
+6. Power Strike
+Add 1 to your Strength roll.",STRENGTH,+1,ATTRIBUTE TALENT
+"Strength +2","Strength is your physical power. It helps you lift heavy objects, break obstacles, grapple enemies, and make forceful attacks. You have mastered its use.
+Weapons:
+1. Greatsword
+2. Greataxe
+3. Warhammer
+4. Maul
+5. Poleaxe
+6. Flail
+Add 2 to your Strength roll.",STRENGTH,+2,ATTRIBUTE TALENT
+"Dexterity −2","Severely lacking. Your agility, balance, and coordination are severely limited.
+Use for: Dodge • Sneak • Aim • Climb
+Subtract 2 from your Dexterity roll.",DEXTERITY,−2,ATTRIBUTE TALENT
+"Dexterity −1","Below average. Your movements lack speed and precision, especially under pressure.
+Use for: Dodge • Sneak • Aim • Climb
+Subtract 1 from your Dexterity roll.",DEXTERITY,−1,ATTRIBUTE TALENT
+"Dexterity +1","Dexterity is your speed, balance, and coordination. It helps you dodge attacks, move quietly, aim carefully, and climb difficult surfaces. You are highly skilled in using it.
+Abilities:
+1. Quickstep
+2. Feint
+3. Disarm
+4. Evasive Roll
+5. Called Shot
+6. Sneak Attack
+Add 1 to your Dexterity roll.",DEXTERITY,+1,ATTRIBUTE TALENT
+"Dexterity +2","Dexterity is your speed, balance, and coordination. It helps you dodge attacks, move quietly, aim carefully, and climb difficult surfaces. You have mastered its use.
+Weapons:
+1. Rapier
+2. Twin Daggers
+3. Shortbow
+4. Throwing Knives
+5. Whip
+6. Hand Crossbow
+Add 2 to your Dexterity roll.",DEXTERITY,+2,ATTRIBUTE TALENT
+"Intelligence −2","Severely lacking. You struggle with reasoning, memory, and complex subjects.
+Use for: Learn • Remember • Reason • Solve
+Subtract 2 from your Intelligence roll.",INTELLIGENCE,−2,ATTRIBUTE TALENT
+"Intelligence −1","Below average. You have limited knowledge and find complicated problems difficult to solve.
+Use for: Learn • Remember • Reason • Solve
+Subtract 1 from your Intelligence roll.",INTELLIGENCE,−1,ATTRIBUTE TALENT
+"Intelligence +1","Intelligence is your ability to learn, remember, and reason. It helps you understand magic, recall useful knowledge, solve puzzles, and operate complicated devices. You are highly skilled in using it.
+Abilities:
+1. Analyze
+2. Recall Lore
+3. Devise Plan
+4. Disable Mechanism
+5. Arcane Bolt
+6. Counterspell
+Add 1 to your Intelligence roll.",INTELLIGENCE,+1,ATTRIBUTE TALENT
+"Intelligence +2","Intelligence is your ability to learn, remember, and reason. It helps you understand magic, recall useful knowledge, solve puzzles, and operate complicated devices. You have mastered its use.
+Weapons:
+1. Spellbook
+2. Wand
+3. Rune Staff
+4. Arcane Orb
+5. Alchemy Flask
+6. Clockwork Crossbow
+Add 2 to your Intelligence roll.",INTELLIGENCE,+2,ATTRIBUTE TALENT
+"Wisdom −2","Severely lacking. You often miss obvious details and misread people or situations.
+Use for: Notice • Sense • Judge • Understand People
+Subtract 2 from your Wisdom roll.",WISDOM,−2,ATTRIBUTE TALENT
+"Wisdom −1","Below average. You sometimes miss important details or misjudge situations.
+Use for: Notice • Sense • Judge • Understand People
+Subtract 1 from your Wisdom roll.",WISDOM,−1,ATTRIBUTE TALENT
+"Wisdom +1","Wisdom is your awareness, intuition, and judgment. It helps you notice hidden details, read people, sense danger, and understand natural or magical signs. You are highly skilled in using it.
+Abilities:
+1. Read Intent
+2. Find the Sign
+3. Sense Magic
+4. Calm Presence
+5. Foresee Danger
+6. Spirit Ward
+Add 1 to your Wisdom roll.",WISDOM,+1,ATTRIBUTE TALENT
+"Wisdom +2","Wisdom is your awareness, intuition, and judgment. It helps you notice hidden details, read people, sense danger, and understand natural or magical signs. You have mastered its use.
+Weapons:
+1. Quarterstaff
+2. Sling
+3. Hunting Bow
+4. Sickle
+5. Censer
+6. Spirit Blade
+Add 2 to your Wisdom roll.",WISDOM,+2,ATTRIBUTE TALENT
+"Charisma −2","Severely lacking. Your limited presence and social instincts make persuasion and leadership very difficult.
+Use for: Persuade • Charm • Deceive • Lead
+Subtract 2 from your Charisma roll.",CHARISMA,−2,ATTRIBUTE TALENT
+"Charisma −1","Below average. You struggle to persuade, deceive, or inspire others.
+Use for: Persuade • Charm • Deceive • Lead
+Subtract 1 from your Charisma roll.",CHARISMA,−1,ATTRIBUTE TALENT
+"Charisma +1","Charisma is your personality and presence. It helps you persuade strangers, inspire allies, deceive enemies, and lead a group. You are highly skilled in using it.
+Abilities:
+1. Inspire
+2. Command
+3. Taunt
+4. Deceive
+5. Persuade
+6. Rally
+Add 1 to your Charisma roll.",CHARISMA,+1,ATTRIBUTE TALENT
+"Charisma +2","Charisma is your personality and presence. It helps you persuade strangers, inspire allies, deceive enemies, and lead a group. You have mastered its use.
+Weapons:
+1. Scepter
+2. Dueling Saber
+3. War Fan
+4. Hidden Blade
+5. Ceremonial Mace
+6. Command Baton
+Add 2 to your Charisma roll.",CHARISMA,+2,ATTRIBUTE TALENT

@@ -8,16 +8,43 @@ const MAX_SETS = 4;
 
 const DRAW_SET_PRESETS = [
   {
-    id: "shared-quest",
-    label: "SHARED QUEST",
-    title: "Goal + How + Complication + Final Question",
-    description: "What must be done, how to pursue it, what complicates it, and what must finally be decided.",
+    id: "complete-story-sentence",
+    label: "COMPLETE STORY SENTENCE",
+    title: "Task + Mythic + Source + Purpose + Price",
+    description: "Read five fragments together to generate an action, target, source, purpose, and independent cost.",
     deckIds: [
-      "25-shared-quest-goal",
-      "26-shared-quest-how",
-      "27-shared-quest-complication",
-      "28-shared-quest-final-question",
+      "25-story-seed-task",
+      "26-story-seed-mythic",
+      "31-story-source",
+      "32-story-purpose",
+      "33-story-price",
     ],
+    singleSet: true,
+  },
+  {
+    id: "apparent-quest",
+    label: "APPARENT QUEST",
+    title: "Task + Mythic + Source + Purpose",
+    description: "Generate the opening sentence without its Price. Discover the Price later during play.",
+    deckIds: [
+      "25-story-seed-task",
+      "26-story-seed-mythic",
+      "31-story-source",
+      "32-story-purpose",
+    ],
+    singleSet: true,
+  },
+  {
+    id: "story-opening",
+    label: "STORY OPENING",
+    title: "Task + Mythic + Source",
+    description: "Generate only the action, target, and source. Discover Purpose and Price during play.",
+    deckIds: [
+      "25-story-seed-task",
+      "26-story-seed-mythic",
+      "31-story-source",
+    ],
+    singleSet: true,
   },
   {
     id: "character-bond",
@@ -46,10 +73,12 @@ export function DrawSetControls({
   decks,
   drawPiles,
   onDraw,
+  disabled = false,
 }: {
   decks: Deck[];
   drawPiles: Record<string, string[]>;
   onDraw: (deckIds: string[], amount: number) => void;
+  disabled?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [amount, setAmount] = useState(1);
@@ -77,14 +106,15 @@ export function DrawSetControls({
     };
   }, [open]);
 
-  function canDraw(deckIds: string[]) {
-    return deckIds.every((deckId) => (drawPiles[deckId]?.length ?? 0) >= amount);
+  function canDraw(deckIds: string[], setAmount = amount) {
+    return deckIds.every((deckId) => (drawPiles[deckId]?.length ?? 0) >= setAmount);
   }
 
-  function draw(deckIds: string[]) {
-    if (!canDraw(deckIds)) return;
+  function draw(deckIds: string[], singleSet = false) {
+    const setAmount = singleSet ? 1 : amount;
+    if (!canDraw(deckIds, setAmount)) return;
     setOpen(false);
-    onDraw(deckIds, amount);
+    onDraw(deckIds, setAmount);
   }
 
   function toggleDeck(deckId: string) {
@@ -111,7 +141,7 @@ export function DrawSetControls({
               <X size={15} />
             </button>
           </div>
-          <p className="draw-set-intro">Draw one card from each deck and place the set on the board in reading order.</p>
+          <p className="draw-set-intro">Draw cards in reading order. Story presets draw one set; other presets and custom draws use the selected set count.</p>
 
           <div className="draw-set-amount">
             <span>SETS PER DRAW</span>
@@ -133,12 +163,12 @@ export function DrawSetControls({
                   className="draw-set-option"
                   type="button"
                   key={preset.id}
-                  disabled={!canDraw(preset.deckIds)}
-                  onClick={() => draw(preset.deckIds)}
+                  disabled={!canDraw(preset.deckIds, preset.singleSet ? 1 : amount)}
+                  onClick={() => draw(preset.deckIds, preset.singleSet)}
                 >
                   <span className="draw-set-option-heading">
                     <span className="draw-set-option-label">{preset.label}</span>
-                    <span className="draw-set-option-count">{preset.deckIds.length * amount} CARDS</span>
+                    <span className="draw-set-option-count">{preset.deckIds.length * (preset.singleSet ? 1 : amount)} CARDS</span>
                   </span>
                   <strong>{preset.title}</strong>
                   <span>{preset.description}</span>
@@ -205,6 +235,7 @@ export function DrawSetControls({
         aria-label="Open multi-deck draw"
         aria-expanded={open}
         aria-controls="draw-set-panel"
+        disabled={disabled}
         onClick={() => setOpen((current) => !current)}
       >
         <Layers2 size={17} />

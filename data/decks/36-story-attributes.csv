@@ -1,0 +1,11 @@
+name,front,typeLabel,symbol,brandLabel
+"Strength","This part of the story concerns force, endurance, protection, or standing firm.
+Question: What must be resisted, carried, or protected?",ATTRIBUTE,01,STORY ATTRIBUTES
+"Dexterity","This part of the story concerns speed, precision, timing, or adaptability.
+Question: What must be done carefully or before it is too late?",ATTRIBUTE,02,STORY ATTRIBUTES
+"Intelligence","This part of the story concerns knowledge, memory, deduction, or understanding.
+Question: What must be learned before action becomes possible?",ATTRIBUTE,03,STORY ATTRIBUTES
+"Wisdom","This part of the story concerns judgment, patience, awareness, or consequences.
+Question: What is the right choice when knowledge alone is insufficient?",ATTRIBUTE,04,STORY ATTRIBUTES
+"Charisma","This part of the story concerns trust, influence, persuasion, leadership, or deception.
+Question: Who must be convinced, inspired, or won over?",ATTRIBUTE,05,STORY ATTRIBUTES

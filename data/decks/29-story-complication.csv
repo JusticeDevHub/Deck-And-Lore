@@ -1,0 +1,21 @@
+name,front,typeLabel,symbol,brandLabel
+"The Incomplete Rumor","The folklore is partly true, but it omits who bears the cost of the Mythic's power.",COMPLICATION,01,STORY SEED
+"The Living Anchor","The Mythic, or something physically connected to it, is aware of what the party intends.",COMPLICATION,02,STORY SEED
+"Another Beneficiary","Completing the party's current interpretation of the Task would give someone else exactly what they want.",COMPLICATION,03,STORY SEED
+"The Apparent Target","What the party believed to be the target is only a container, key, remnant, or representation of it.",COMPLICATION,04,STORY SEED
+"The Necessary Good","The apparent Task would end a harm but also destroy a genuine good that cannot easily be replaced.",COMPLICATION,05,STORY SEED
+"The Original Purpose","Evidence shows that the Mythic was created or discovered for a purpose very different from its present use.",COMPLICATION,06,STORY SEED
+"The Bargain Behind the Legend","The legend began with an agreement whose obligations still affect someone in the present story.",COMPLICATION,07,STORY SEED
+"The Missing Consent","The people most affected by the Task were never given an opportunity to accept or refuse it.",COMPLICATION,08,STORY SEED
+"Shared Responsibility","Several choices by different people created the present situation, and no single explanation accounts for all of them.",COMPLICATION,09,STORY SEED
+"The Protector's Dilemma","An opponent's interference has also been preventing a different and potentially greater harm.",COMPLICATION,10,STORY SEED
+"The Changed Nature","The Mythic no longer possesses the nature described by its oldest folklore.",COMPLICATION,11,STORY SEED
+"The Waiting Inheritance","Completing the apparent Task would transfer authority, ownership, or power to someone waiting to receive it.",COMPLICATION,12,STORY SEED
+"The Older Containment","The Mythic or Location is also containing an older danger that the party's actions may release.",COMPLICATION,13,STORY SEED
+"The Dependent Community","A community has built its safety, identity, or livelihood around the way the Mythic currently functions.",COMPLICATION,14,STORY SEED
+"The Personal Connection","The Mythic has a concrete connection to a character's history or Motive that nobody initially recognized.",COMPLICATION,15,STORY SEED
+"The Transferred Cost","The party's current method would move the harm to another person, community, or place rather than end it.",COMPLICATION,16,STORY SEED
+"The Rival Interpretation","New evidence supports a different but equally plausible relationship between the Task, Mythic, and Location.",COMPLICATION,17,STORY SEED
+"The Opposition Was Right","One part of an opponent's account is demonstrably true, even if it does not justify everything they have done.",COMPLICATION,18,STORY SEED
+"The Impossible Reversal","Some change already caused by the Story Seed cannot be undone, so any resolution must account for what remains.",COMPLICATION,19,STORY SEED
+"More Than One Way Forward","At least two resolutions are genuinely possible, and each preserves a different good while accepting a different loss.",COMPLICATION,20,STORY SEED

@@ -37,10 +37,18 @@ const DECK_METADATA: Record<string, DeckMetadata> = {
   "20-oracle-twist": { name: "Twist", group: "Story Oracle", order: 24 },
   "23-weapons": { name: "Weapons", group: "Challenges & Rewards", order: 25 },
   "24-physical-damage": { name: "Physical Damage", group: "Challenges & Rewards", order: 26 },
-  "25-shared-quest-goal": { name: "Goal", group: "Shared Quest", order: 27 },
-  "26-shared-quest-how": { name: "How", group: "Shared Quest", order: 28 },
-  "27-shared-quest-complication": { name: "Complication", group: "Shared Quest", order: 29 },
-  "28-shared-quest-final-question": { name: "Final Question", group: "Shared Quest", order: 30 },
+  "25-story-seed-task": { name: "Task", group: "Story Sentence", order: 27 },
+  "26-story-seed-mythic": { name: "Mythic", group: "Story Sentence", order: 28 },
+  "31-story-source": { name: "Source", group: "Story Sentence", order: 29 },
+  "32-story-purpose": { name: "Purpose", group: "Story Sentence", order: 30 },
+  "33-story-price": { name: "Price", group: "Story Sentence", order: 31 },
+  "27-story-seed-location": { name: "Location", group: "Story Support", order: 32 },
+  "28-story-opposition": { name: "Opposition", group: "Story Support", order: 33 },
+  "29-story-complication": { name: "Complication", group: "Story Support", order: 34 },
+  "30-attribute-talents": { name: "Attribute Talents", group: "World & Characters", order: 35 },
+  "34-attribute-weapons": { name: "Attribute Weapons", group: "World & Characters", order: 36 },
+  "35-abilities": { name: "Abilities", group: "World & Characters", order: 37 },
+  "36-story-attributes": { name: "Story Attributes", group: "Story Support", order: 38 },
 };
 
 function displayName(fileName: string): string {
