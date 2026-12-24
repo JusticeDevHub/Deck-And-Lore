@@ -1,55 +1,18 @@
 import { readdir, readFile } from "node:fs/promises";
 import { basename, join } from "node:path";
+import deckConfig from "@/data/decks.json";
 import { cardsFromCsv, type Deck } from "@/lib/csv";
 
 const DECK_DIRECTORY = join(process.cwd(), "data", "decks");
 
 type DeckMetadata = {
+  enabled: boolean;
   name?: string;
   group: string;
   order: number;
 };
 
-const DECK_METADATA: Record<string, DeckMetadata> = {
-  "01-the-incident": { group: "Story Stages", order: 1 },
-  "02-the-call": { group: "Story Stages", order: 2 },
-  "03-the-mentor-and-the-road": { group: "Story Stages", order: 3 },
-  "04-the-threshold": { group: "Story Stages", order: 4 },
-  "05-the-first-trial": { group: "Story Stages", order: 5 },
-  "06-the-second-trial": { group: "Story Stages", order: 6 },
-  "07-the-revelation": { group: "Story Stages", order: 7 },
-  "08-the-ordeal": { group: "Story Stages", order: 8 },
-  "09-the-transformation": { group: "Story Stages", order: 9 },
-  "10-the-confrontation": { group: "Story Stages", order: 10 },
-  "11-the-restoration": { group: "Story Stages", order: 11 },
-  "12-the-return": { group: "Story Stages", order: 12 },
-  "14-road-challenges": { group: "Challenges & Rewards", order: 13 },
-  "11-common": { name: "Common", group: "Challenges & Rewards", order: 14 },
-  "12-rare": { name: "Rare", group: "Challenges & Rewards", order: 15 },
-  "13-mythical": { name: "Mythical", group: "Challenges & Rewards", order: 16 },
-  "15-environment-setting": { name: "Environment: Setting", group: "World & Characters", order: 17 },
-  "16-environment-feature": { name: "Environment: Feature", group: "World & Characters", order: 18 },
-  "17-character-motives": { group: "World & Characters", order: 19 },
-  "21-relationship": { name: "Character Bonds: Relationship", group: "World & Characters", order: 20 },
-  "22-history": { name: "Character Bonds: History", group: "World & Characters", order: 21 },
-  "18-oracle-event": { name: "Event", group: "Story Oracle", order: 22 },
-  "19-oracle-focus": { name: "Focus", group: "Story Oracle", order: 23 },
-  "20-oracle-twist": { name: "Twist", group: "Story Oracle", order: 24 },
-  "23-weapons": { name: "Weapons", group: "Challenges & Rewards", order: 25 },
-  "24-physical-damage": { name: "Physical Damage", group: "Challenges & Rewards", order: 26 },
-  "25-story-seed-task": { name: "Task", group: "Story Sentence", order: 27 },
-  "26-story-seed-mythic": { name: "Mythic", group: "Story Sentence", order: 28 },
-  "31-story-source": { name: "Source", group: "Story Sentence", order: 29 },
-  "32-story-purpose": { name: "Purpose", group: "Story Sentence", order: 30 },
-  "33-story-price": { name: "Price", group: "Story Sentence", order: 31 },
-  "27-story-seed-location": { name: "Location", group: "Story Support", order: 32 },
-  "28-story-opposition": { name: "Opposition", group: "Story Support", order: 33 },
-  "29-story-complication": { name: "Complication", group: "Story Support", order: 34 },
-  "30-attribute-talents": { name: "Attribute Talents", group: "World & Characters", order: 35 },
-  "34-attribute-weapons": { name: "Attribute Weapons", group: "World & Characters", order: 36 },
-  "35-abilities": { name: "Abilities", group: "World & Characters", order: 37 },
-  "36-story-attributes": { name: "Story Attributes", group: "Story Support", order: 38 },
-};
+const DECK_METADATA: Record<string, DeckMetadata> = deckConfig.decks;
 
 function displayName(fileName: string): string {
   const slug = basename(fileName).replace(/\.csv$/i, "");
@@ -87,9 +50,22 @@ export async function loadDeck(filePath: string, name?: string): Promise<Deck> {
 }
 
 export async function loadDecks(): Promise<Deck[]> {
-  const fileNames = (await readdir(DECK_DIRECTORY, { withFileTypes: true }))
+  const availableFileNames = (await readdir(DECK_DIRECTORY, { withFileTypes: true }))
     .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith(".csv"))
-    .map((entry) => entry.name)
+    .map((entry) => entry.name);
+
+  if (availableFileNames.length === 0) {
+    throw new Error(`No deck CSV files were found in ${DECK_DIRECTORY}.`);
+  }
+
+  const availableIds = new Set(availableFileNames.map((fileName) => fileName.replace(/\.csv$/i, "")));
+  const missingIds = Object.keys(DECK_METADATA).filter((id) => !availableIds.has(id));
+  if (missingIds.length > 0) {
+    throw new Error(`Deck configuration references missing CSV files: ${missingIds.map((id) => `${id}.csv`).join(", ")}`);
+  }
+
+  const fileNames = availableFileNames
+    .filter((fileName) => DECK_METADATA[fileName.replace(/\.csv$/i, "")]?.enabled ?? true)
     .sort((left, right) => {
       const leftId = left.replace(/\.csv$/i, "");
       const rightId = right.replace(/\.csv$/i, "");
@@ -99,7 +75,7 @@ export async function loadDecks(): Promise<Deck[]> {
     });
 
   if (fileNames.length === 0) {
-    throw new Error(`No deck CSV files were found in ${DECK_DIRECTORY}.`);
+    throw new Error("No decks are enabled. Enable at least one deck in data/decks.json.");
   }
 
   const decks = await Promise.all(fileNames.map((fileName) => loadDeck(join(DECK_DIRECTORY, fileName))));

@@ -1,0 +1,81 @@
+name,front,typeLabel,symbol,brandLabel
+"The Closing Gate","Medium Challenge — Strength
+
+An old stone gate is grinding shut across the pass, its counterweight tearing free from the wall. Brace the gate long enough for everyone and their equipment to pass.
+
+Choose a lead character. Describe your approach, then make the challenge roll and apply their Strength modifier (+0 without a Strength Talent card). Other players may commit cards normally.
+
+On success: The party holds the gate long enough to cross with its equipment, then releases it safely behind them.
+On failure: Everyone clears the gate, but a pack is crushed and the fallen stones block the road behind. The party can continue toward its destination.",STRENGTH ROAD CHALLENGE,01,ATTRIBUTE ROAD CHALLENGES
+"The Mired Supplies","Medium Challenge — Strength
+
+A stretch of road collapses into deep mud, dragging the party's packs and equipment away from firm ground. Haul everything back before the mire swallows it.
+
+Choose a lead character. Describe your approach, then make the challenge roll and apply their Strength modifier (+0 without a Strength Talent card). Other players may commit cards normally.
+
+On success: The party drags its equipment onto solid ground and continues with nothing lost.
+On failure: Everyone reaches firm ground, but a pack sinks beyond recovery before the party can continue.",STRENGTH ROAD CHALLENGE,02,ATTRIBUTE ROAD CHALLENGES
+"The Splintering Causeway","Medium Challenge — Dexterity
+
+An elevated timber road sags over a ravine, and its planks are snapping beneath the party. Cross the failing causeway before the next section gives way.
+
+Choose a lead character. Describe your approach, then make the challenge roll and apply their Dexterity modifier (+0 without a Dexterity Talent card). Other players may commit cards normally.
+
+On success: The party reaches the far side with its equipment before the damaged planks fall.
+On failure: Everyone reaches the far side, but a pack falls through the broken planks into the ravine and cannot be recovered.",DEXTERITY ROAD CHALLENGE,03,ATTRIBUTE ROAD CHALLENGES
+"The Snare Road","Medium Challenge — Dexterity
+
+Old hunting snares and hidden pits cover the road, and some have been freshly reset. Pick a safe path through them before dusk catches the party on the exposed hillside.
+
+Choose a lead character. Describe your approach, then make the challenge roll and apply their Dexterity modifier (+0 without a Dexterity Talent card). Other players may commit cards normally.
+
+On success: The party slips through the hazards and reaches shelter before dark.
+On failure: The party escapes the traps after dark, but the slow crossing costs a bundle of provisions and a safe night's rest.",DEXTERITY ROAD CHALLENGE,04,ATTRIBUTE ROAD CHALLENGES
+"The Millrace Mechanism","Medium Challenge — Intelligence
+
+A jammed millrace is flooding the road, and its unfamiliar sluice controls are still connected to a turning waterwheel. Work out the controls and divert the water before the road washes away.
+
+Choose a lead character. Describe your approach, then make the challenge roll and apply their Intelligence modifier (+0 without an Intelligence Talent card). Other players may commit cards normally.
+
+On success: The party diverts the flow and crosses on firm ground.
+On failure: The flow stops only after the road is washed into a shallow channel. The party wades across, but the water ruins a bundle of provisions.",INTELLIGENCE ROAD CHALLENGE,05,ATTRIBUTE ROAD CHALLENGES
+"The Broken Quarry Crane","Medium Challenge — Intelligence
+
+A quarry crane has jammed above the road with a stone block suspended from its fraying cable. Use its gears and counterweights to lower the block before the cable snaps.
+
+Choose a lead character. Describe your approach, then make the challenge roll and apply their Intelligence modifier (+0 without an Intelligence Talent card). Other players may commit cards normally.
+
+On success: The block lands safely, and the party passes beneath the motionless crane.
+On failure: The block crashes down and shatters. Everyone gets clear, but the party loses daylight picking a path through the rubble.",INTELLIGENCE ROAD CHALLENGE,06,ATTRIBUTE ROAD CHALLENGES
+"The Vanished Trail","Medium Challenge — Perception
+
+Heavy rain has washed the trail from a hillside covered in similar gullies and fresh runoff. Read the remaining signs and find the route before nightfall.
+
+Choose a lead character. Describe your approach, then make the challenge roll and apply their Perception modifier (+0 without a Perception Talent card). Other players may commit cards normally.
+
+On success: The party finds the road and reaches the next waypoint before dark.
+On failure: The party finds the road by morning after a cold night, but its rain-soaked provisions must be abandoned.",PERCEPTION ROAD CHALLENGE,07,ATTRIBUTE ROAD CHALLENGES
+"The Quiet Bridge","Medium Challenge — Perception
+
+An old stone bridge stands silent over a deep gorge; birds avoid it, and small stones fall whenever the wind rises. Read the warning signs and guide everyone safely across before the weakened arch fails.
+
+Choose a lead character. Describe your approach, then make the challenge roll and apply their Perception modifier (+0 without a Perception Talent card). Other players may commit cards normally.
+
+On success: The party crosses between the tremors and reaches firm ground with its equipment.
+On failure: The central span falls just after the last character reaches safety. The party can continue, but the crossing costs a pack and the remaining daylight.",PERCEPTION ROAD CHALLENGE,08,ATTRIBUTE ROAD CHALLENGES
+"The Caravan at the Pass","Medium Challenge — Charisma
+
+A frightened caravan has locked its wheels across a narrow pass, and its drivers are shouting over one another while the animals pull in different directions. Calm them and coordinate a way through before the delay becomes a night on the exposed road.
+
+Choose a lead character. Describe your approach, then make the challenge roll and apply their Charisma modifier (+0 without a Charisma Talent card). Other players may commit cards normally.
+
+On success: The drivers steady their animals and open the road, and the party passes with daylight to spare.
+On failure: The caravan clears the road at dusk, but the party loses the day's travel and uses extra provisions during the cold delay.",CHARISMA ROAD CHALLENGE,09,ATTRIBUTE ROAD CHALLENGES
+"The Ferrymen's Refusal","Medium Challenge — Charisma
+
+A ferry crew has hauled its boat ashore after a near-disaster in the strong current, and they refuse to carry anyone else. Persuade or inspire them to make one more crossing before nightfall.
+
+Choose a lead character. Describe your approach, then make the challenge roll and apply their Charisma modifier (+0 without a Charisma Talent card). Other players may commit cards normally.
+
+On success: The crew launches at once and carries the party and its equipment safely across.
+On failure: The crew agrees only after the party offers most of its provisions. Everyone reaches the far bank at dusk, with supplies greatly reduced.",CHARISMA ROAD CHALLENGE,10,ATTRIBUTE ROAD CHALLENGES
