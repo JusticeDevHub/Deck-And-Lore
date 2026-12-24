@@ -214,10 +214,10 @@
       "group": "Story Support",
       "order": 38
     },
-    "37-attribute-road-challenges": {
+    "37-road-scenes": {
       "enabled": true,
-      "name": "Attribute Road Challenges",
-      "group": "Challenges & Rewards",
+      "name": "Road Scenes",
+      "group": "Story Support",
       "order": 39
     }
   }
