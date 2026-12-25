@@ -72,7 +72,7 @@ Notes on shared CSVs and names:
 Drawing is a two-step interaction so cards land where you want them:
 
 1. Click **Draw card** (or choose a Draw set / Find card result). The card or cards are staged for placement—nothing has been removed from a draw pile yet.
-2. **Click or tap the board** to place the staged card(s) at that position, respecting grid snap. Escape, right-click, or tapping outside cancels placement, leaving every card in its draw pile.
+2. **Click or tap the board** to place the staged card(s) at that position, respecting grid snap. Pressing Escape or right-clicking cancels card placement, leaving every card in its draw pile.
 
 ### Draw sets
 
