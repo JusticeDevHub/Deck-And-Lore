@@ -28,7 +28,6 @@ import {
   MAX_GRID_SIZE,
   MIN_GRID_SIZE,
   getCardSize,
-  randomVisiblePosition,
   snapPointToGrid,
 } from "@/lib/board-layout";
 import { INITIAL_BOARD_VIEW, useBoardCamera } from "@/components/use-board-camera";
@@ -219,8 +218,10 @@ function GameTable({
   const [message, setMessage] = useState("");
   const [dragging, setDragging] = useState<string | null>(null);
   const [pendingDraw, setPendingDraw] = useState<PendingDraw | null>(null);
+  const [pendingCharacter, setPendingCharacter] = useState<{ label: string; position: BoardPoint | null } | null>(null);
   const [dockMinimized, setDockMinimized] = useState(false);
   const placingCards = pendingDraw !== null;
+  const placingCharacter = pendingCharacter !== null;
   const dragRef = useRef<DragState | null>(null);
   const dragMovedRef = useRef(false);
   const cardTextScrollRef = useRef<CardTextScroll | null>(null);
@@ -231,9 +232,9 @@ function GameTable({
     isPanning,
     updateBoardView,
     screenToBoard,
-    startMousePan,
-    moveMousePan,
-    endMousePan,
+    startPan,
+    movePan,
+    endPan,
     trackTouchStart,
     trackTouchMove,
     trackTouchEnd,
@@ -320,17 +321,19 @@ function GameTable({
   }, [loaded, activeDeckId, drawPiles, tableCards, characters, gridSize, showGrid, snapToGrid, game.id]);
 
   useEffect(() => {
-    if (!placingCards) return;
+    if (!placingCards && !placingCharacter) return;
 
     function cancelOnEscape(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
+      const wasCharacter = placingCharacter;
       setPendingDraw(null);
-      setMessage("Placement cancelled. The cards remain in their decks.");
+      setPendingCharacter(null);
+      setMessage(wasCharacter ? "Character placement cancelled." : "Placement cancelled. The cards remain in their decks.");
     }
 
     document.addEventListener("keydown", cancelOnEscape);
     return () => document.removeEventListener("keydown", cancelOnEscape);
-  }, [placingCards]);
+  }, [placingCards, placingCharacter]);
 
   function alignPosition(position: BoardPoint): BoardPoint {
     return snapToGrid ? snapPointToGrid(position, gridSize) : position;
@@ -355,7 +358,7 @@ function GameTable({
   }
 
   function drawCharacterAttributes() {
-    if (pendingDraw) return;
+    if (pendingDraw || pendingCharacter) return;
     const deck = decks.find((item) => item.id === ATTRIBUTE_TALENTS_DECK_ID);
     const definitions = deck ? selectCharacterAttributeCards(deck, drawPiles[deck.id] ?? []) : null;
     if (!deck || !definitions) {
@@ -373,7 +376,7 @@ function GameTable({
   }
 
   function beginDraw(deckIds: string[], amount: number) {
-    if (pendingDraw) return;
+    if (pendingDraw || pendingCharacter) return;
     const selectedDecks = deckIds.map((deckId) => decks.find((deck) => deck.id === deckId));
     if (selectedDecks.some((deck) => !deck)) {
       setMessage("One of the decks in this set could not be found.");
@@ -402,7 +405,7 @@ function GameTable({
   }
 
   function findCard(deckId: string, cardId: string) {
-    if (pendingDraw) return;
+    if (pendingDraw || pendingCharacter) return;
     const deck = decks.find((item) => item.id === deckId);
     const definition = deck?.cards.find((card) => card.id === cardId);
     if (!deck || !definition || !(drawPiles[deckId] ?? []).includes(cardId)) {
@@ -480,15 +483,17 @@ function GameTable({
     setMessage(`${drawnCards.length} ${drawnCards.length === 1 ? "card" : "cards"} placed ${pendingDraw.faceUp ? "face up" : "face down"} on the board.`);
   }
 
-  function cancelPendingDraw(event: MouseEvent<HTMLElement>) {
-    if (!pendingDraw) return;
+  function cancelPlacementMenu(event: MouseEvent<HTMLElement>) {
+    if (!pendingDraw && !pendingCharacter) return;
     event.preventDefault();
+    const wasCharacter = pendingCharacter !== null;
     setPendingDraw(null);
-    setMessage("Placement cancelled. The cards remain in their decks.");
+    setPendingCharacter(null);
+    setMessage(wasCharacter ? "Character placement cancelled." : "Placement cancelled. The cards remain in their decks.");
   }
 
   function shuffleDeck() {
-    if (!activeDeck || pendingDraw) return;
+    if (!activeDeck || pendingDraw || pendingCharacter) return;
     setDrawPiles((current) => ({ ...current, [activeDeck.id]: shuffle(drawPile) }));
     setMessage("The remaining deck has been shuffled.");
   }
@@ -523,23 +528,33 @@ function GameTable({
     setMessage("Card removed from the board.");
   }
 
-  function addCharacter() {
-    if (pendingDraw) return;
-    const usedLabels = new Set(characters.map((character) => character.label));
-    const availableLabels = [...CHARACTER_LABELS].filter((label) => !usedLabels.has(label));
-    if (availableLabels.length === 0) {
-      setMessage("All unique character labels are in use. Remove a character before adding another.");
-      return;
-    }
+  function characterTopLeftForScreenPoint(clientX: number, clientY: number): BoardPoint | null {
+    const point = screenToBoard(clientX, clientY);
+    if (!point) return null;
+    const size = window.innerWidth <= 800 ? 52 : 58;
+    const center = snapToGrid ? snapPointToGrid(point, gridSize) : point;
+    return { x: center.x - size / 2, y: center.y - size / 2 };
+  }
 
-    const board = boardRef.current;
-    const tokenSize = 58;
-    const width = board?.clientWidth ?? 0;
-    const height = board?.clientHeight ?? 0;
-    const position = alignPosition(board
-      ? randomVisiblePosition(width, height, tokenSize, tokenSize, boardViewRef.current)
-      : { x: 0, y: 0 });
-    const label = availableLabels[Math.floor(Math.random() * availableLabels.length)];
+  function cancelCharacterPlacement() {
+    setPendingCharacter(null);
+    setMessage("Character placement cancelled.");
+  }
+
+  function movePendingCharacter(event: PointerEvent<HTMLElement>) {
+    if (!pendingCharacter) return;
+    const position = characterTopLeftForScreenPoint(event.clientX, event.clientY);
+    if (position) setPendingCharacter((current) => (current ? { ...current, position } : current));
+  }
+
+  function placePendingCharacter(event: MouseEvent<HTMLElement>) {
+    if (!pendingCharacter || event.button !== 0) return;
+    const position = characterTopLeftForScreenPoint(event.clientX, event.clientY);
+    if (!position) return;
+    event.preventDefault();
+    event.stopPropagation();
+
+    const { label } = pendingCharacter;
     setCharacters((current) => [
       ...current,
       {
@@ -549,7 +564,31 @@ function GameTable({
         y: position.y,
       },
     ]);
-    setMessage(`Character ${label} added to the board.`);
+    setPendingCharacter(null);
+    setMessage(`Character ${label} placed on the board.`);
+  }
+
+  function addCharacter() {
+    if (pendingCharacter) {
+      cancelCharacterPlacement();
+      return;
+    }
+    if (pendingDraw) return;
+    const usedLabels = new Set(characters.map((character) => character.label));
+    const availableLabels = [...CHARACTER_LABELS].filter((label) => !usedLabels.has(label));
+    if (availableLabels.length === 0) {
+      setMessage("All unique character labels are in use. Remove a character before adding another.");
+      return;
+    }
+
+    const board = boardRef.current;
+    const bounds = board?.getBoundingClientRect();
+    const position = bounds
+      ? characterTopLeftForScreenPoint(bounds.left + bounds.width / 2, bounds.top + bounds.height * 0.45)
+      : null;
+    const label = availableLabels[Math.floor(Math.random() * availableLabels.length)];
+    setPendingCharacter({ label, position });
+    setMessage("");
   }
 
   function removeCharacter(characterId: string) {
@@ -566,6 +605,7 @@ function GameTable({
     setTableCards([]);
     setCharacters([]);
     setPendingDraw(null);
+    setPendingCharacter(null);
     updateBoardView(INITIAL_BOARD_VIEW);
     setMessage("Table reset. Every deck has been shuffled.");
   }
@@ -595,7 +635,7 @@ function GameTable({
   }
 
   function startDrag(event: PointerEvent<HTMLElement>, itemId: string, itemType: DragState["itemType"]) {
-    if (pendingDraw) return;
+    if (pendingDraw || pendingCharacter) return;
     if ((event.target as HTMLElement).closest("button")) return;
     if (itemType === "card" && (event.target as HTMLElement).closest(".card-copy")) return;
     if (event.pointerType === "touch" && hasMultipleTouches()) return;
@@ -666,10 +706,10 @@ function GameTable({
       onPointerUpCapture={trackTouchEnd}
       onPointerCancelCapture={trackTouchEnd}
       onClickCapture={suppressGestureClick}
-      onContextMenu={cancelPendingDraw}
+      onContextMenu={cancelPlacementMenu}
     >
       <div
-        className={`table-surface${isPanning ? " is-panning" : ""}${placingCards ? " is-placing" : ""}${showGrid ? "" : " grid-hidden"}`}
+        className={`table-surface${isPanning ? " is-panning" : ""}${placingCards || placingCharacter ? " is-placing" : ""}${showGrid ? "" : " grid-hidden"}`}
         style={{
           "--grid-cell-size": `${gridSize * boardView.scale}px`,
           "--grid-offset-x": `${boardView.x}px`,
@@ -677,17 +717,21 @@ function GameTable({
         } as CSSProperties}
         ref={boardRef}
         onPointerDown={(event) => {
-          if (!pendingDraw) startMousePan(event);
+          if (!placingCards) startPan(event);
         }}
         onPointerMove={(event) => {
-          moveMousePan(event);
+          movePan(event);
           movePendingDraw(event);
+          movePendingCharacter(event);
         }}
-        onPointerUp={endMousePan}
-        onPointerCancel={endMousePan}
+        onPointerUp={endPan}
+        onPointerCancel={endPan}
         onPointerLeave={hidePendingDraw}
-        onClickCapture={placePendingDraw}
-        aria-label="Playtest board. Drag empty space or use two fingers to pan; scroll or pinch to zoom."
+        onClickCapture={(event) => {
+          if (pendingCharacter) placePendingCharacter(event);
+          else if (pendingDraw) placePendingDraw(event);
+        }}
+        aria-label="Playtest board. Drag empty space with mouse or one finger to pan; scroll or pinch with two fingers to zoom."
       >
         <div
           className="table-content"
@@ -720,6 +764,15 @@ function GameTable({
             </button>
           </div>
         ))}
+        {pendingCharacter?.position && (
+          <div
+            className="character-token character-placement-ghost"
+            style={{ left: pendingCharacter.position.x, top: pendingCharacter.position.y }}
+            aria-hidden="true"
+          >
+            <span className="character-label">{pendingCharacter.label}</span>
+          </div>
+        )}
         {pendingDraw?.positions?.map((position, index) => {
           const card = pendingDraw.definitions[index];
           if (!card) return null;
@@ -884,7 +937,7 @@ function GameTable({
           <>
         <div className="dock-deck-select">
           <span className="dock-label">CURRENT DECK</span>
-          <select aria-label="Select deck" value={activeDeck.id} onChange={changeDeck} disabled={placingCards}>
+          <select aria-label="Select deck" value={activeDeck.id} onChange={changeDeck} disabled={placingCards || placingCharacter}>
             {hasDeckGroups
               ? deckGroups.map((group) => (
                 <optgroup key={group.name} label={group.name}>
@@ -902,20 +955,26 @@ function GameTable({
         <button
           className="tool-button shuffle-tool"
           onClick={shuffleDeck}
-          disabled={drawPile.length < 2 || placingCards}
+          disabled={drawPile.length < 2 || placingCards || placingCharacter}
           title="Shuffle remaining cards"
           aria-label="Shuffle remaining cards"
         >
           <Shuffle size={17} />
         </button>
-        <CardSearch decks={decks} drawPiles={drawPiles} onSelect={findCard} disabled={placingCards} />
-        <button className="tool-button draw-tool" onClick={drawCard} disabled={drawPile.length === 0 || placingCards}>
+        <CardSearch decks={decks} drawPiles={drawPiles} onSelect={findCard} disabled={placingCards || placingCharacter} />
+        <button className="tool-button draw-tool" onClick={drawCard} disabled={drawPile.length === 0 || placingCards || placingCharacter}>
           <ArrowUpFromLine size={17} />
           <span>{placingCards ? "Place on grid" : drawPile.length ? "Draw card" : "Deck empty"}</span>
         </button>
-        <button className="tool-button character-tool" onClick={addCharacter} disabled={placingCards}>
-          <UserRoundPlus size={16} />
-          <span>Add character</span>
+        <button
+          className={`tool-button character-tool${placingCharacter ? " is-active" : ""}`}
+          onClick={addCharacter}
+          disabled={placingCards}
+          aria-pressed={placingCharacter}
+          title={placingCharacter ? "Cancel character placement" : "Add character to the board"}
+        >
+          {placingCharacter ? <X size={16} /> : <UserRoundPlus size={16} />}
+          <span>{placingCharacter ? "Cancel spawn" : "Add character"}</span>
         </button>
         {hasDrawSets && (
           <DrawSetControls
@@ -923,7 +982,7 @@ function GameTable({
             drawPiles={drawPiles}
             onDraw={drawDeckSet}
             onDrawCharacterAttributes={drawCharacterAttributes}
-            disabled={placingCards}
+            disabled={placingCards || placingCharacter}
           />
         )}
         <DiceRoller />
@@ -964,9 +1023,28 @@ function GameTable({
         <span>
           {placingCards
             ? <>Move to position <i>·</i> Click to place <i>·</i> Esc or right-click to cancel</>
-            : <>Drag map to pan <i>·</i> Scroll to zoom <i>·</i> Drag cards to arrange <i>·</i> Tap to flip</>}
+            : placingCharacter
+              ? <>Click board to place <i>·</i> Drag empty space to pan <i>·</i> Esc or right-click to cancel</>
+              : <>Drag map to pan <i>·</i> Scroll to zoom <i>·</i> Drag cards to arrange <i>·</i> Tap to flip</>}
         </span>
       </div>
+
+      {pendingCharacter && (
+        <div className="placement-banner" role="region" aria-label="Character placement">
+          <div className="placement-banner-copy">
+            <strong>Placing Character {pendingCharacter.label}</strong>
+            <span>Tap or click board to place <i>·</i> Drag to pan</span>
+          </div>
+          <button
+            type="button"
+            className="placement-cancel-button"
+            onClick={cancelCharacterPlacement}
+            aria-label="Cancel character placement"
+          >
+            Cancel
+          </button>
+        </div>
+      )}
 
       {message && (
         <div className="toast" role="status">
