@@ -1,0 +1,121 @@
+name,front,typeLabel,symbol,brandLabel
+The Captain's Warrant,"A company of soldiers blocks the bridge. Their captain unrolls a warrant bearing the face and name of one of the heroes. She claims to know that person personally and describes a betrayal the rest of the party has never heard about. She offers to let everyone else cross safely if the accused hero surrenders alone. Behind her, a prisoner looks up and recognizes the same hero.
+
+What does the accused hero do when the captain repeats her offer?",ROAD SCENE,01,ROAD SCENES
+The Home That Waits,"At a lonely crossroads stands a house from one hero's past, exactly as they remember it. A familiar meal is cooling on the table, and an old chair has been repaired with fresh wood. Inside waits someone beloved whom that hero thought they would never see again. They promise shelter for the whole party—but only if the hero stays with them. Outside, the road behind you is disappearing into mist.
+
+What does the hero choose when their companions reach for the door?",ROAD SCENE,02,ROAD SCENES
+The Old Oath,"Rain washes the moss from a roadside shrine, revealing an oath signed by one of the heroes. The shrine keeper remembers them and produces the prisoner they swore to execute if ever the shrine's bell rang. The prisoner has been secretly helping travelers for years, including the party. As the bell begins to toll, armed riders appear on the road, demanding that the prisoner be released to them.
+
+What does the oath-bound hero do when the keeper places an executioner's sword in their hands?",ROAD SCENE,03,ROAD SCENES
+The Debt at the Tollhouse,"The tollkeeper produces a contract written in one hero's own handwriting. The debt is not gold but one year of service, and the final payment is due tonight. A hooded buyer waits beside a cage wagon, ready to purchase the contract. The tollkeeper offers to erase the debt if the hero surrenders a treasured possession carried by one of their companions.
+
+How does the hero answer when the tollkeeper demands payment?",ROAD SCENE,04,ROAD SCENES
+The Rival at the Ford,"The only boat at the flooded ford belongs to a former companion whom one hero left behind years ago. Now a mercenary, they control the crossing and have archers hidden among the reeds. They offer the entire party safe passage if the hero publicly admits what happened on the night they were abandoned. The river continues to rise around the boat.
+
+What does the hero do when their former companion extends a hand?",ROAD SCENE,05,ROAD SCENES
+The Letter Never Sent,"A wounded courier collapses beside the road, clutching a letter addressed to one of the heroes. It is written in the hand of someone they trust completely. Before dying, the courier warns that the letter contains an order to kill another member of the party. He begs the hero to burn it unread. The seal is already beginning to crack in the heat of the courier's blood.
+
+What does the hero do when their companions ask what the letter says?",ROAD SCENE,06,ROAD SCENES
+The Village That Remembers,"A village welcomes one hero as the savior who defeated a terrible enemy years before. The celebration retells the hero's deeds, but the hero remembers those events very differently. As the feast begins, war horns sound beyond the walls. The villagers take up their old weapons and look to the hero to save them again.
+
+What does the hero do when the village elder asks them to give the first command?",ROAD SCENE,07,ROAD SCENES
+The Impostor's Funeral,"A funeral procession carries a coffin bearing one hero's name. The mourners praise adventures the hero never experienced and virtues they have never claimed. The person delivering the eulogy is someone the hero believed dead. When the hero approaches, the mourners recoil as though seeing a ghost. Then three slow knocks come from inside the coffin.
+
+What does the hero do when the coffin lid begins to rise?",ROAD SCENE,08,ROAD SCENES
+The Voice in the Well,"At a dry well, one hero hears the voice of someone they trust calling from below. The voice offers to reveal the location of something the hero desperately seeks, but only if they descend alone. Their companions hear a different voice—one accusing the hero of concealing the true purpose of their journey. The old rope will hold only one person.
+
+What does the hero do when the voice below whispers, ""Do not tell them why you are really here""?",ROAD SCENE,09,ROAD SCENES
+The Last Ferry,"A storm lashes the river, and the ferryman offers to make only one final crossing. He recognizes one hero and says their passage was purchased years ago by someone now chained aboard the ferry. He will carry the entire party to safety if the hero agrees to take the prisoner's place. The prisoner lifts their head and speaks the hero's name.
+
+What does the hero do when the ferryman holds out the chains?",ROAD SCENE,10,ROAD SCENES
+The Broken Promise,"The leader of a band of road raiders removes her mask and reveals herself as someone one hero promised never to abandon. She has been stealing grain to feed a settlement of refugees, and soldiers are approaching to burn their camp. She asks the hero to finally keep their promise and stand beside her. The refugees have already begun to gather behind her.
+
+What does the hero do when she lowers her weapon and offers them a place at her side?",ROAD SCENE,11,ROAD SCENES
+The Army at the Crossroads,"Exhausted soldiers wait beside an ancient banner belonging to one hero's family, order, or homeland. When they recognize the hero, they kneel and offer their swords. Their captain asks for a command to retake a nearby occupied town. The town lies in the opposite direction from the party's destination, and enemy reinforcements will arrive by dawn.
+
+What does the hero do when the captain asks for their first order?",ROAD SCENE,12,ROAD SCENES
+The Wounded Beast,"Villagers have surrounded a wounded creature at the edge of their fields. Around its neck hangs a collar bearing one hero's family crest. The creature speaks the name of a relative that hero lost years ago and offers to lead the party to them. The villagers insist it destroyed their harvest and demand that the hero carry out its execution.
+
+What does the hero do when the villagers place a spear in their hands?",ROAD SCENE,13,ROAD SCENES
+The Price of the Gate,"At moonrise, a silver gate appears across the road. Its keeper explains that passage will cost one hero a cherished memory of another member of the party. Once surrendered, both people will forget that the memory ever happened. The keeper opens the gate and waits patiently while something vast moves through the darkness behind the party.
+
+Which memory does the hero surrender, and what do they do as it begins to fade?",ROAD SCENE,14,ROAD SCENES
+The Benefactor's Carriage,"An elegant carriage waits where no carriage could reasonably have traveled. Its owner once gave one hero everything they needed to begin this journey. Inside sits the person who can now fulfil that hero's deepest desire. The benefactor offers to take the hero to them immediately—but only if they leave the party behind. The carriage door opens, and the familiar person inside begins to speak.
+
+What does the hero do when their companions ask them to stay?",ROAD SCENE,15,ROAD SCENES
+The Feast of Forgiveness,"A village offers the party food, shelter, and medicine, but its elders require one hero to participate in a public ceremony of forgiveness. The hero must apologize to someone they wronged years ago for an action they still believe was necessary. The wronged person agrees to the ceremony and offers their hand before the assembled village.
+
+What does the hero say when the elders demand an apology before anyone may eat?",ROAD SCENE,16,ROAD SCENES
+The Companion's Confession,"Around the campfire, one hero admits that they have been carrying sealed orders since the journey began. Those orders instruct them to deliver another member of the party to an enemy at the final destination. They surrender the orders without opening them and ask the accused companion to decide what should happen next. Horses are approaching along the road.
+
+What does the accused hero do when everyone turns to them for an answer?",ROAD SCENE,17,ROAD SCENES
+The Two Prisoners,"Fire spreads through a roadside watchtower. One cell holds someone from a hero's past whom they have spent years trying to find. The other holds a stranger who claims to know the only safe path to the party's destination. The fallen gaoler's key will open only one lock before the ceiling collapses. Both prisoners reach through the bars.
+
+What does the hero do when the person they love tells them to save the stranger?",ROAD SCENE,18,ROAD SCENES
+The Refugees' Accusation,"A column of refugees recognizes one hero by their clothing, weapon, or family emblem. They blame that hero for the destruction of their home. Their spokesperson is someone the hero once rescued, and they ask whether the accusations are true. Behind the refugees, soldiers are already setting fire to the abandoned settlement.
+
+How does the hero answer when the refugees ask whether they were responsible?",ROAD SCENE,19,ROAD SCENES
+The Enemy at the Hearth,"At a crowded roadside inn, one hero finds the enemy they swore to kill working peacefully beside their unsuspecting family. The enemy recognizes the hero immediately but makes no move toward a weapon. They offer information the party urgently needs in exchange for one undisturbed night with their family. Then they pour a drink and place it beside the fire.
+
+What does the hero do when their enemy asks whether vengeance is still worth it?",ROAD SCENE,20,ROAD SCENES
+The Granary Seal,"A village storehouse holds enough grain to feed the valley through winter, but its doors bear the unbroken seal of a noble house that one hero serves. A messenger arrives with orders to guard the grain for a garrison ten days away. Meanwhile, hungry villagers begin carrying ladders and axes toward the granary.
+
+Does the hero break their patron's seal, and how do they answer when the messenger reads the orders aloud?",ROAD SCENE,21,ROAD SCENES
+The Broken Bridge's Builder,"A wooden bridge across a gorge has begun to sag under the party's cart. The only person who understands its construction is an engineer in chains, condemned by a nearby town for building it. She offers to bring it safely down if the heroes carry her across first and promise her freedom. Behind you, armed riders are following her trail.
+
+What does the party do when she refuses to touch a rope until one of them gives their word?",ROAD SCENE,22,ROAD SCENES
+The Pilgrim's Flame,"An old pilgrim asks one hero to carry a shrine flame through the storm to a chapel beyond the pass. The flame burns steadily in rain and wind, but she warns that it dies in the hands of anyone acting against their deepest vow. Halfway up the mountain, a landslide forces a choice between the shortest path to the chapel and the path where stranded travelers are calling for help.
+
+Which path does the flame-bearer choose, and who do they tell to go on ahead?",ROAD SCENE,23,ROAD SCENES
+The Pack Mule's Burden,"A runaway pack mule follows the party along the road, and its saddlebags bear the seal of one hero's house. Inside are heirlooms reported stolen from their family years ago. A furious merchant riding after the mule claims the bags were legally purchased from an anonymous seller and demands them back. The mule, however, refuses to let anyone except that hero remove the packs.
+
+What does the hero do when the merchant demands to see what is inside the bags?",ROAD SCENE,24,ROAD SCENES
+The Crossroads Storyteller,"An innkeeper offers the party a free night under his roof if one hero tells the true story of their greatest deed before his guests. Another traveler in the common room immediately stands and claims to have witnessed that same deed. Their version casts the hero's choice as an act of selfishness that cost innocent people everything. The guests fall silent and watch to see which version the hero disputes.
+
+What part of the story does the hero tell, and what do they leave out?",ROAD SCENE,25,ROAD SCENES
+The Empty Watchtower,"At a border watchtower, the captain recognizes one hero as a soldier who deserted from this very post years ago. Instead of ordering an arrest, she demands that the hero stand the final watch until dawn so she can judge whether they have changed. She warns that raiders often test the valley on moonless nights. The rest of the party is confined to the guardroom while the watch begins.
+
+Does the hero take the watch, and what do they do if a warning horn sounds from their friends' direction?",ROAD SCENE,26,ROAD SCENES
+The Herbalist's Price,"A herbalist living beneath an abandoned bridge holds the only medicine that can ease a companion's worsening fever. She will not sell it for coin. Instead, she asks one hero to spend the night teaching her a secret skill, trick, or piece of knowledge that the hero has kept hidden from everyone on the journey. Her child listens quietly from the doorway.
+
+What secret is the hero willing to share, and who in the party will learn it with them?",ROAD SCENE,27,ROAD SCENES
+The Boundary Bell,"A bronze bell stands beside the stone marker at the edge of a forbidden valley. Its inscription forbids crossing with drawn steel after sunset. Local villagers demand that the party leave every weapon in their care, promising to guard them until the heroes return. Their eldest tells the heroes plainly that no one who has left weapons here has ever come back for them.
+
+What do the heroes leave with the villagers, and what do they refuse to surrender?",ROAD SCENE,28,ROAD SCENES
+The Poacher's Trap,"The party finds a poacher caught in one of his own steel snares beside the road. As they cut him free, he begs them to flee before the lord's hunt arrives and offers them a purse to look the other way. One hero recognizes him as the person who once fed or sheltered them during a desperate winter. Then riders in the lord's colors emerge from the trees, asking who has helped free their prisoner.
+
+What does the hero tell the riders, and where does the poacher go?",ROAD SCENE,29,ROAD SCENES
+The Names on the Tree,"A shrine tree beside the road is carved with the names of companions who have sworn to share one destiny. Fresh carvings at its base show the name of one hero beside the name of a living member of the party, joined by a line that is beginning to split. The shrine keeper says the tree records only bonds that must be tested before either person is ready.
+
+What do the two companions carve, erase, or speak beneath the tree?",ROAD SCENE,30,ROAD SCENES
+The Fleeing Squire,"A young squire runs out of the woods carrying a saddlebag and begging to travel with the party as an unnamed servant. Moments later, a knight rides up with armed guards and a writ permitting him to reclaim his property. He offers a generous reward for anyone who points to the runaway. The squire pulls a signed confession from the bag and whispers that it proves the knight's crimes.
+
+Who does the hero stand beside when the knight dismounts and asks for an answer?",ROAD SCENE,31,ROAD SCENES
+The Sleepwalking Guide,"A guide hired at the last crossroads wakes in the middle of the night with no memory of walking half a mile along the ridge. Her boots are muddy, and she holds a drawn map showing a shortcut that the party has never discussed. Scouting ahead, a hero finds fresh tracks of the very enemies they have been avoiding moving along that shortcut.
+
+Does the party follow the map, question the guide, or continue along the original road?",ROAD SCENE,32,ROAD SCENES
+The Lost-Property Auction,"At a crossroads auction, merchants are selling packs and keepsakes recovered from a caravan wreck. One hero recognizes an item from their own past among the lots, while a companion recognizes another piece as a heirloom lost by their family. The auctioneer declares that both items will be sold together as one lot, and a wealthy buyer immediately begins driving up the price.
+
+How do the two heroes decide who claims the lot, or whether to let it go?",ROAD SCENE,33,ROAD SCENES
+The Compass That Points Inward,"A cheerful merchant demonstrates compasses that do not point north but toward whatever their holder most desires. When one hero tests the compass, the needle swings steadily toward another member of the party. The merchant raises an eyebrow and offers to explain the compass's meaning for an extra coin, while the other companions try to peer at the dial.
+
+What does the hero do with the compass, and what do they tell their friends it showed?",ROAD SCENE,34,ROAD SCENES
+The Gatehouse Hospitality,"A customs captain welcomes the party to dine and sleep inside his gatehouse before inspecting travelers at dawn. Under his roof, the ancient custom of hospitality forbids drawing weapons on either side. One hero then recognizes the captain's second-in-command as the person sent to arrest them at the next province's border. At midnight, they see guards quietly oiling the hinges of the gatehouse doors.
+
+Does the hero break hospitality to leave before dawn, or stay and face the inspection?",ROAD SCENE,35,ROAD SCENES
+The Oathstone Pass,"The guardian of a narrow mountain pass will open the gate only after one hero swears an oath upon an ancient stone. The oath demanded is to return this way before the next winter and carry the guardian's brother home from a distant battlefield. The road beyond the pass leads to a destination the party may never survive reaching.
+
+What words does the hero swear, and how do they make clear what they cannot promise?",ROAD SCENE,36,ROAD SCENES
+The Shepherd's Hound,"A shepherd begs the party to guard his flock overnight against a wolf that has killed twice in a week. Near dawn, they catch him leaving raw meat beside a huge grey wolf at the edge of the pasture. Around the wolf's neck hangs a collar inscribed with the name of a hunting hound that one hero lost years ago. The shepherd claims the hound returns each night to lead the pack away from his lambs.
+
+What does the hero do when the wolf looks directly at them?",ROAD SCENE,37,ROAD SCENES
+The Winter Post,"A mail station on a snowy pass has no riders left, and three sealed dispatches lie ready for delivery in opposite directions. The stationmaster can pay for only one rider to be supplied and equipped. The longest route carries orders that could protect one hero's homeland; the shortest route carries medicine for a village the party just promised to help.
+
+Which dispatch does the party carry, and what do they tell the stationmaster to do with the other two?",ROAD SCENE,38,ROAD SCENES
+The Chapel Bell Rope,"A roadside chapel offers sanctuary from the storm, but its priest asks every traveler to pull the chapel rope once and confess any wrong that would endanger someone under that roof. The bell has not sounded falsely in two hundred years, according to the carved notice above it. Outside, pursuers are questioning travelers about the party's direction. Inside, everyone can hear whether a rope is pulled or left still.
+
+What does the doubtful hero do when the rope is placed in their hands?",ROAD SCENE,39,ROAD SCENES
+The Milestone's Warning,"At the top of a pass, the party finds a stone milestone with an inscription in fresh paint: GO BACK BEFORE THE ROAD KNOWS YOU. A mason's cart stands beside it with brushes and buckets still wet. The mason admits he was paid to paint the warning and refuses to name his employer, except to say that one hero will recognize the voice if they return to the crossroads inn by midnight.
+
+Does the hero ride back to find out who sent the warning, or keep to the journey and leave the party to decide?",ROAD SCENE,40,ROAD SCENES

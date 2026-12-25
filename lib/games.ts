@@ -8,17 +8,54 @@ export type Game = {
   decks: Deck[];
 };
 
+const DECK_DIRECTORY = join(process.cwd(), "data", "decks");
+const MAIN_DECK_DIRECTORY = join(process.cwd(), "data", "main-decks");
 const TAROT_AND_POKER_DIRECTORY = join(process.cwd(), "data", "tarot-and-poker");
 
+type MainDeckSpec = {
+  fileName: string;
+  name: string;
+  group: string;
+  mainOnly?: boolean;
+};
+
+const MAIN_DECK_SPECS: MainDeckSpec[] = [
+  { fileName: "25-story-seed-task.csv", name: "Task", group: "Story" },
+  { fileName: "26-story-seed-mythic.csv", name: "Mythic", group: "Story" },
+  { fileName: "31-story-source.csv", name: "Source", group: "Story" },
+  { fileName: "32-story-purpose.csv", name: "Purpose", group: "Story" },
+  { fileName: "33-story-price.csv", name: "Price", group: "Story" },
+  { fileName: "road-scenarios.csv", name: "Road Scenario", group: "Road", mainOnly: true },
+  { fileName: "36-story-attributes.csv", name: "Attribute", group: "Attributes" },
+  { fileName: "30-attribute-talents.csv", name: "Attribute Talents", group: "Attributes" },
+  { fileName: "34-attribute-weapons.csv", name: "Weapons", group: "Weapons & Abilities" },
+  { fileName: "35-abilities.csv", name: "Abilities", group: "Weapons & Abilities" },
+  { fileName: "18-oracle-event.csv", name: "Event", group: "Oracle" },
+  { fileName: "19-oracle-focus.csv", name: "Focus", group: "Oracle" },
+];
+
+async function loadMainDecks(): Promise<Deck[]> {
+  return Promise.all(
+    MAIN_DECK_SPECS.map(async (spec) => {
+      const directory = spec.mainOnly ? MAIN_DECK_DIRECTORY : DECK_DIRECTORY;
+      const deck = await loadDeck(join(directory, spec.fileName), spec.name);
+      return { ...deck, group: spec.group };
+    }),
+  );
+}
+
 export async function loadGames(): Promise<Game[]> {
-  const [decks, tarot, poker] = await Promise.all([
+  const [mainDecks, prototypeDecks, tarot, poker] = await Promise.all([
+    loadMainDecks(),
     loadDecks(),
     loadDeck(join(TAROT_AND_POKER_DIRECTORY, "tarot.csv"), "Tarot · 78 cards"),
     loadDeck(join(TAROT_AND_POKER_DIRECTORY, "poker.csv"), "Poker · 52 cards"),
   ]);
 
   return [
-    { id: "deck-and-lore", name: "Deck & Lore", decks },
+    // Prototype 1 keeps its original id so existing saved tables remain attached to it.
+    { id: "deck-and-lore-main", name: "Deck & Lore", decks: mainDecks },
+    { id: "deck-and-lore", name: "Prototype 1", decks: prototypeDecks },
     { id: "tarot-and-poker", name: "Tarot & Poker", decks: [tarot, poker] },
   ];
 }

@@ -3,6 +3,7 @@
 import { Layers2, Minus, Plus, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Deck } from "@/lib/csv";
+import { ATTRIBUTE_TALENTS_DECK_ID, canDrawCharacterAttributes } from "@/lib/character-attributes";
 
 const MAX_SETS = 4;
 
@@ -73,11 +74,13 @@ export function DrawSetControls({
   decks,
   drawPiles,
   onDraw,
+  onDrawCharacterAttributes,
   disabled = false,
 }: {
   decks: Deck[];
   drawPiles: Record<string, string[]>;
   onDraw: (deckIds: string[], amount: number) => void;
+  onDrawCharacterAttributes: () => void;
   disabled?: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -87,6 +90,8 @@ export function DrawSetControls({
   const presets = DRAW_SET_PRESETS.filter((preset) =>
     preset.deckIds.every((deckId) => decks.some((deck) => deck.id === deckId)),
   );
+  const attributeDeck = decks.find((deck) => deck.id === ATTRIBUTE_TALENTS_DECK_ID);
+  const canDrawAttributes = canDrawCharacterAttributes(attributeDeck, drawPiles[attributeDeck?.id ?? ""] ?? []);
 
   useEffect(() => {
     if (!open) return;
@@ -156,8 +161,31 @@ export function DrawSetControls({
             </div>
           </div>
 
-          {presets.length > 0 && (
+          {(presets.length > 0 || attributeDeck) && (
             <div className="draw-set-options">
+              {attributeDeck && (
+                <button
+                  className="draw-set-option"
+                  type="button"
+                  data-preset="character-attributes"
+                  disabled={disabled || !canDrawAttributes}
+                  onClick={() => {
+                    setOpen(false);
+                    onDrawCharacterAttributes();
+                  }}
+                >
+                  <span className="draw-set-option-heading">
+                    <span className="draw-set-option-label">CHARACTER ATTRIBUTES</span>
+                    <span className="draw-set-option-count">3 CARDS</span>
+                  </span>
+                  <strong>Random +2, +1, and −1</strong>
+                  <span>
+                    {canDrawAttributes
+                      ? "Three cards from three different attributes in +2, +1, −1 order. Removes them from Attribute Talents; −2 cards stay in the deck."
+                      : "Not enough +2, +1, and −1 cards remain in three distinct attributes. Return cards to the deck or reset the table."}
+                  </span>
+                </button>
+              )}
               {presets.map((preset) => (
                 <button
                   className="draw-set-option"

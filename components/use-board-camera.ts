@@ -13,8 +13,9 @@ type PinchGesture = {
   anchor: BoardPoint;
 };
 
-type MousePan = {
+type BoardPan = {
   pointerId: number;
+  pointerType: string;
   startX: number;
   startY: number;
   startView: BoardView;
@@ -33,7 +34,7 @@ export function useBoardCamera(cancelItemInteraction: () => void, onMultiTouchEn
   const boardViewRef = useRef(INITIAL_BOARD_VIEW);
   const touchPointsRef = useRef(new Map<number, BoardPoint>());
   const pinchGestureRef = useRef<PinchGesture | null>(null);
-  const mousePanRef = useRef<MousePan | null>(null);
+  const panRef = useRef<BoardPan | null>(null);
   const multiTouchRef = useRef(false);
   const suppressBoardClickRef = useRef(false);
 
@@ -90,14 +91,18 @@ export function useBoardCamera(cancelItemInteraction: () => void, onMultiTouchEn
     };
   }
 
-  function startMousePan(event: PointerEvent<HTMLElement>) {
-    if (event.pointerType !== "mouse" || event.button !== 0 || multiTouchRef.current) return;
-    if ((event.target as Element).closest("button, a, select, input, .play-card, .character-token")) return;
+  function startPan(event: PointerEvent<HTMLElement>) {
+    if (multiTouchRef.current || panRef.current) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (event.pointerType !== "mouse" && event.pointerType !== "touch" && event.pointerType !== "pen") return;
+    if ((event.target as Element).closest("button, a, select, input, .tool-dock, .board-topbar, .toast, .placement-banner")) return;
+    if ((event.target as Element).closest(".play-card, .character-token")) return;
     const board = boardRef.current;
     if (!board) return;
 
-    mousePanRef.current = {
+    panRef.current = {
       pointerId: event.pointerId,
+      pointerType: event.pointerType,
       startX: event.clientX,
       startY: event.clientY,
       startView: boardViewRef.current,
@@ -105,15 +110,16 @@ export function useBoardCamera(cancelItemInteraction: () => void, onMultiTouchEn
     };
     board.setPointerCapture(event.pointerId);
     setIsPanning(true);
-    event.preventDefault();
+    if (event.pointerType !== "touch") event.preventDefault();
   }
 
-  function moveMousePan(event: PointerEvent<HTMLElement>) {
-    const pan = mousePanRef.current;
-    if (event.pointerType !== "mouse" || !pan || pan.pointerId !== event.pointerId) return;
+  function movePan(event: PointerEvent<HTMLElement>) {
+    const pan = panRef.current;
+    if (!pan || pan.pointerId !== event.pointerId) return;
     const deltaX = event.clientX - pan.startX;
     const deltaY = event.clientY - pan.startY;
-    if (!pan.moved && Math.hypot(deltaX, deltaY) < 3) return;
+    const threshold = pan.pointerType === "touch" ? 7 : 3;
+    if (!pan.moved && Math.hypot(deltaX, deltaY) < threshold) return;
 
     pan.moved = true;
     suppressBoardClickRef.current = true;
@@ -125,10 +131,10 @@ export function useBoardCamera(cancelItemInteraction: () => void, onMultiTouchEn
     event.preventDefault();
   }
 
-  function endMousePan(event: PointerEvent<HTMLElement>) {
-    const pan = mousePanRef.current;
-    if (event.pointerType !== "mouse" || !pan || pan.pointerId !== event.pointerId) return;
-    mousePanRef.current = null;
+  function endPan(event: PointerEvent<HTMLElement>) {
+    const pan = panRef.current;
+    if (!pan || pan.pointerId !== event.pointerId) return;
+    panRef.current = null;
     setIsPanning(false);
     if (pan.moved) {
       window.setTimeout(() => {
@@ -139,7 +145,7 @@ export function useBoardCamera(cancelItemInteraction: () => void, onMultiTouchEn
 
   function trackTouchStart(event: PointerEvent<HTMLElement>) {
     if (event.pointerType !== "touch") return;
-    if ((event.target as Element).closest("button, a, select, input, .tool-dock, .board-topbar, .toast")) {
+    if ((event.target as Element).closest("button, a, select, input, .tool-dock, .board-topbar, .toast, .placement-banner")) {
       return;
     }
 
@@ -153,6 +159,10 @@ export function useBoardCamera(cancelItemInteraction: () => void, onMultiTouchEn
     const board = boardRef.current;
     const view = boardViewRef.current;
     if (firstId === undefined || secondId === undefined || !first || !second || !board) return;
+
+    // A second finger transitions a one-finger pan (or item drag) into a pinch gesture.
+    panRef.current = null;
+    setIsPanning(false);
 
     const midpoint = {
       x: (first.x + second.x) / 2,
@@ -234,9 +244,9 @@ export function useBoardCamera(cancelItemInteraction: () => void, onMultiTouchEn
     isPanning,
     updateBoardView,
     screenToBoard,
-    startMousePan,
-    moveMousePan,
-    endMousePan,
+    startPan,
+    movePan,
+    endPan,
     trackTouchStart,
     trackTouchMove,
     trackTouchEnd,
