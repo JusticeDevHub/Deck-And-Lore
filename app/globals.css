@@ -43,7 +43,7 @@ button:disabled { cursor: not-allowed; }
   height: 100dvh;
   overflow: hidden;
   isolation: isolate;
-  touch-action: none;
+  touch-action: manipulation;
   background-color: #e6e8dc;
   background-image: radial-gradient(ellipse at 48% 47%, #f1f1e8 0%, #e8eade 47%, #dfe3d6 100%);
 }
@@ -366,6 +366,8 @@ button:disabled { cursor: not-allowed; }
   color: #f2efdf;
 }
 .card-back .card-action:hover { background: #63846b; }
+
+button, select, .board-topbar, .tool-dock, .placement-banner, .card-search-popover { touch-action: manipulation; }
 
 .board-topbar {
   position: absolute;
@@ -1150,6 +1152,24 @@ button:disabled { cursor: not-allowed; }
 .placement-cancel-button:hover { background: #ffffff33; }
 .placement-cancel-button:focus-visible { outline: 2px solid #b7d8b9; outline-offset: 2px; }
 
+.browser-zoom-reset {
+  position: absolute;
+  z-index: 30;
+  padding: 12px 18px;
+  border: 2px solid #456b55;
+  border-radius: 999px;
+  background: #fffdf4;
+  color: #2d4c38;
+  box-shadow: 0 10px 30px #00000038;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation !important;
+  transform: translate(-50%, -50%);
+}
+.browser-zoom-reset:focus-visible { outline: 3px solid #779377; outline-offset: 3px; }
+
 @media (min-width: 801px) and (max-width: 1100px) {
   .tool-dock { gap: 9px; }
   .character-tool { min-width: 42px; }
@@ -1166,7 +1186,7 @@ button:disabled { cursor: not-allowed; }
   .brand-mark { width: 31px; height: 31px; }
   .board-navigation .brand-name, .board-navigation .brand-tag { display: none; }
   .game-picker { padding: 4px 8px 5px; }
-  .game-picker select { max-width: 132px; font-size: 10px; }
+  .game-picker select { max-width: 132px; font-size: 16px; }
   .board-status { gap: 8px; padding: 8px 9px; }
   .save-status { font-size: 0; }
   .save-status .status-dot { width: 7px; height: 7px; }
@@ -1212,7 +1232,8 @@ button:disabled { cursor: not-allowed; }
     transform: translateX(-50%);
   }
   .dock-deck-select { grid-area: deck; min-width: 0; max-width: none; }
-  .dock-deck-select select { max-width: 100%; font-size: 11px; }
+  .dock-deck-select select { max-width: 100%; font-size: 16px; }
+  .card-search-input input { font-size: 16px; }
   .dock-divider { display: none; }
   .dock-count { grid-area: count; min-width: 31px; }
   .count-number { font-size: 18px; }

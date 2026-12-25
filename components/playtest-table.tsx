@@ -220,6 +220,7 @@ function GameTable({
   const [pendingDraw, setPendingDraw] = useState<PendingDraw | null>(null);
   const [pendingCharacter, setPendingCharacter] = useState<{ label: string; position: BoardPoint | null } | null>(null);
   const [dockMinimized, setDockMinimized] = useState(false);
+  const [browserZoom, setBrowserZoom] = useState({ scale: 1, centerX: 0, centerY: 0 });
   const placingCards = pendingDraw !== null;
   const placingCharacter = pendingCharacter !== null;
   const dragRef = useRef<DragState | null>(null);
@@ -319,6 +320,27 @@ function GameTable({
       setMessage(reason instanceof Error ? `Could not save the table: ${reason.message}` : "Could not save the table.");
     }
   }, [loaded, activeDeckId, drawPiles, tableCards, characters, gridSize, showGrid, snapToGrid, game.id]);
+
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+
+    function updateBrowserZoom() {
+      setBrowserZoom({
+        scale: viewport!.scale,
+        centerX: viewport!.offsetLeft + viewport!.width / 2,
+        centerY: viewport!.offsetTop + viewport!.height / 2,
+      });
+    }
+
+    updateBrowserZoom();
+    viewport.addEventListener("resize", updateBrowserZoom);
+    viewport.addEventListener("scroll", updateBrowserZoom);
+    return () => {
+      viewport.removeEventListener("resize", updateBrowserZoom);
+      viewport.removeEventListener("scroll", updateBrowserZoom);
+    };
+  }, []);
 
   useEffect(() => {
     if (!placingCards && !placingCharacter) return;
@@ -1044,6 +1066,18 @@ function GameTable({
             Cancel
           </button>
         </div>
+      )}
+
+      {browserZoom.scale > 1.02 && (
+        <button
+          type="button"
+          className="browser-zoom-reset"
+          style={{ left: browserZoom.centerX, top: browserZoom.centerY }}
+          onClick={() => window.location.reload()}
+          title="Reload from the saved table to reset browser page zoom"
+        >
+          Reset page zoom ({browserZoom.scale.toFixed(1)}×)
+        </button>
       )}
 
       {message && (
