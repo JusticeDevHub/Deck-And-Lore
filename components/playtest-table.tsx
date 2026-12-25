@@ -3,6 +3,8 @@
 import {
   ArrowUpFromLine,
   Check,
+  ChevronDown,
+  ChevronUp,
   FlipHorizontal2,
   Layers2,
   MousePointer2,
@@ -217,6 +219,7 @@ function GameTable({
   const [message, setMessage] = useState("");
   const [dragging, setDragging] = useState<string | null>(null);
   const [pendingDraw, setPendingDraw] = useState<PendingDraw | null>(null);
+  const [dockMinimized, setDockMinimized] = useState(false);
   const placingCards = pendingDraw !== null;
   const dragRef = useRef<DragState | null>(null);
   const dragMovedRef = useRef(false);
@@ -250,6 +253,12 @@ function GameTable({
   const hasDrawSets = decks.length >= 2;
 
   useEffect(() => {
+    try {
+      setDockMinimized(localStorage.getItem(`${gameStorageKey(game.id)}-dock-minimized`) === "1");
+    } catch {
+      setDockMinimized(false);
+    }
+
     try {
       const saved = localStorage.getItem(gameStorageKey(game.id));
       if (saved) {
@@ -330,6 +339,15 @@ function GameTable({
   function drawCard() {
     if (!activeDeck || drawPile.length === 0) return;
     beginDraw([activeDeck.id], 1);
+  }
+
+  function updateDockMinimized(minimized: boolean) {
+    setDockMinimized(minimized);
+    try {
+      localStorage.setItem(`${gameStorageKey(game.id)}-dock-minimized`, minimized ? "1" : "0");
+    } catch {
+      // Keeping the control usable matters more than persisting its layout preference.
+    }
   }
 
   function drawDeckSet(deckIds: string[], amount: number) {
@@ -849,7 +867,21 @@ function GameTable({
         </div>
       </header>
 
-      <section className={`tool-dock${hasDrawSets ? " has-draw-sets" : ""}`} aria-label="Deck controls">
+      <section className={`tool-dock${hasDrawSets ? " has-draw-sets" : ""}${dockMinimized ? " is-minimized" : ""}`} aria-label="Deck controls">
+        {dockMinimized ? (
+          <button
+            type="button"
+            className="dock-expand-button"
+            onClick={() => updateDockMinimized(false)}
+            aria-expanded={false}
+            aria-label={`Expand deck controls. Current deck: ${activeDeck?.name ?? "none"}. ${drawPile.length} cards left.`}
+            title="Expand deck controls"
+          >
+            <ChevronUp size={18} />
+            <span className="dock-expand-count" aria-hidden="true">{drawPile.length}</span>
+          </button>
+        ) : (
+          <>
         <div className="dock-deck-select">
           <span className="dock-label">CURRENT DECK</span>
           <select aria-label="Select deck" value={activeDeck.id} onChange={changeDeck} disabled={placingCards}>
@@ -912,6 +944,19 @@ function GameTable({
           <RotateCcw size={16} />
           <span>Reset</span>
         </button>
+        <button
+          type="button"
+          className="dock-minimize-button"
+          onClick={() => updateDockMinimized(true)}
+          aria-expanded={true}
+          aria-label="Minimise bottom controls"
+          title="Minimise bottom controls"
+        >
+          <ChevronDown size={13} />
+          <span>Minimise</span>
+        </button>
+          </>
+        )}
       </section>
 
       <div className="board-hint">

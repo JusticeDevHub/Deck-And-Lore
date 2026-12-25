@@ -540,6 +540,78 @@ button:disabled { cursor: not-allowed; }
 .reset-tool { min-width: 86px; color: #7d6658; }
 .reset-tool:hover:not(:disabled) { border-color: #d7c8bb; background: #f8f2ed; color: #8d5341; }
 
+.dock-minimize-button {
+  position: absolute;
+  top: -34px;
+  right: 6px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 9px;
+  border: 1px solid #e2e4da;
+  border-radius: 7px;
+  background: #fbfaf6f2;
+  color: #58715e;
+  box-shadow: 0 3px 10px #263b3012;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dock-minimize-button:hover { background: #eef2e9; border-color: #b6c4b5; }
+.dock-minimize-button:focus-visible { outline: 2px solid #779377; outline-offset: 2px; }
+
+.tool-dock.is-minimized {
+  min-height: 0;
+  width: auto;
+  padding: 0;
+  gap: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.dock-expand-button {
+  position: relative;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid #ffffffd9;
+  border-radius: 50%;
+  background: #fbfaf6f5;
+  color: #456b55;
+  box-shadow: 0 7px 22px #263b3024;
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+.dock-expand-button:hover { background: #eef4eb; transform: translateY(-1px); }
+.dock-expand-button::after { content: ""; position: absolute; inset: -8px; }
+.dock-expand-button:focus-visible { outline: 2px solid #779377; outline-offset: 3px; }
+.dock-expand-count {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fbfaf6;
+  border-radius: 999px;
+  background: #456b55;
+  color: #fffdf6;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .card-search { position: relative; display: flex; }
 .card-search-tool { min-width: 100px; }
 .card-search-popover {
@@ -1123,6 +1195,8 @@ button:disabled { cursor: not-allowed; }
   .card-actions { top: 6px; right: 6px; opacity: .82; }
   .card-action { width: 28px; height: 28px; }
   .toast { top: 60px; right: 12px; }
+  .tool-dock.is-minimized { right: auto; left: 50%; display: flex; width: 42px; padding: 0; transform: translateX(-50%); }
+  .dock-minimize-button { top: -36px; right: 0; height: 32px; }
 }
 
 @media (max-width: 390px) {
