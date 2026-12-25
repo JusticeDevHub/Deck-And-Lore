@@ -748,8 +748,14 @@ function GameTable({
                     onPointerUp={stopCardTextScroll}
                     onPointerCancel={stopCardTextScroll}
                   >
-                    <h2>{card.name}</h2>
-                    <p>{formatCardFront(card.front)}</p>
+                    {card.brandLabel === "STORY SENTENCE" ? (
+                      <h2 className="sentence-fragment">{formatCardFront(card.front)}</h2>
+                    ) : (
+                      <>
+                        <h2>{card.name}</h2>
+                        <p>{formatCardFront(card.front)}</p>
+                      </>
+                    )}
                   </div>
                   <div className="card-bottomline">{card.brandLabel ?? "DECK & LORE"}</div>
                 </div>

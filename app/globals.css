@@ -257,6 +257,11 @@ button:disabled { cursor: not-allowed; }
   line-height: 1.2;
   font-weight: 600;
 }
+.card-copy h2.sentence-fragment {
+  margin: 0;
+  font-size: clamp(15px, 1.4vw, 19px);
+  line-height: 1.35;
+}
 .card-copy p {
   margin: 0;
   color: #69756a;
