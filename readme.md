@@ -1,77 +1,277 @@
 # Deck & Lore Playtest Table
 
-A full-screen tabletop card playtester with multiple game options. Use the **Game** selector to switch between **Deck & Lore** (the main 12-deck game), **Prototype 1** (the previous enabled deck pool), and **Tarot & Poker**. Each game has its own saved table and draw piles. Draw cards face down onto the board, then drag, flip, or remove them. Face-down cards show only the card back design. Drag empty board space with the mouse or one finger on touchscreens to pan, and use the mouse wheel or a two-finger pinch to zoom. Clicking **Add character** enters character placement mode: a ghost token and instruction banner appear, clicking/tapping the board spawns the token at that point (respecting grid snap), and dragging empty space pans the board. Cancel character placement with the banner's Cancel button, Esc, right-click, or the dock's Cancel spawn button.
-
-The main **Deck & Lore** game has 12 decks and 265 cards: five Story Sentence decks (**Task, Mythic, Source, Purpose, Price**, 20 each), **Road Scenario** (40, combining the 20 existing Road Scenes with 20 matching scenarios), **Attribute** (5), **Attribute Talents** (20), **Weapons** (30), **Abilities** (30), and two Oracle decks (**Event** and **Focus**, 20 each). **Prototype 1** keeps its previous enabled decks in `data/decks.json`.
-
-The **Dice** control rolls 1–12 dice with d4, d6, d8, d10, d12, d20, or d100 sides. It defaults to 2d6 and shows an animated roll, individual results, the total, the possible minimum and maximum, and the total's percentage of that range. Click **Shake again** repeatedly to reshuffle only the dice still moving; after a pause, the remaining dice settle from left to right.
-
-The **Draw set** control draws linked decks together and places their cards on the board in reading order. Presets appear when their decks are enabled in the current game and include **Character Attributes** (random +2, +1, and −1 from three distinct Attribute Talents attributes, consuming those cards), **Complete Story Sentence** (Task + Mythic + Source + Purpose + Price), **Apparent Quest** (Task + Mythic + Source + Purpose), **Story Opening** (Task + Mythic + Source), **Character Bond** (Relationship + History), and Story Oracle options such as **Event + Focus**. Story and Character Attributes presets draw one set. The custom set builder can draw from any two or more decks in a chosen order. **Sets per draw** applies to multi-set presets and custom sets, allowing up to four complete sets at once; every selected deck must have enough cards remaining.
-
-The **Find card** control searches every remaining card in the active game by name or description and offers live suggestions. Selecting a suggestion starts the board-placement interaction; placing the card puts it face up on the field and removes it from its draw pile. Cancelling placement leaves the card in its deck.
-
-The **Story Sentence** system uses five 20-card decks of literal sentence fragments. Read them from left to right:
-
-> **Task + Mythic + Source + Purpose + Price**
-
-A Task begins “The group must destroy the,” “The group must recover the,” or another action. Mythic supplies the target, such as “Rune,” “Song,” or “Talisman.” Source continues “of the Dying God,” “of the Grand Wizard,” or another legendary figure. Purpose supplies an apparent outcome beginning “to” and ending with a comma. Price supplies an independent cost beginning “but” and ending the sentence.
-
-For example:
-
-> **The group must destroy the** + **Rune** + **of the Dying God** + **to restore the balance,** + **but someone must confess a buried truth.**
-
-Read together:
-
-> The group must destroy the Rune of the Dying God to restore the balance, but someone must confess a buried truth.
-
-Source can identify the Mythic's creator, guardian, master, subject, or origin rather than its literal owner. Purpose states what the group currently believes the Task will accomplish; it is not guaranteed truth. Price cards work independently of every other deck and avoid required roles such as “the rightful heir” or “its bearer.” Play establishes whose truth, which enemy, what sacrifice, or why the Price matters.
-
-**Complete Story Sentence** draws all five fragments at once. **Apparent Quest** omits Price so it can be discovered later. **Story Opening** draws only Task + Mythic + Source, leaving Purpose and Price to emerge during play. The group can also generate any missing fragment upfront.
-
-The generated sentence is the apparent quest, not the ending. Players still discover the Mythic's nature, the Source's relationship to it, whether the Purpose is possible or desirable, how the Price applies, and whether to complete or change the Task. The optional **Location** deck supplies a place connected to the quest. **Opposition** introduces current resistance during Stages 3–5, and **Complication** changes the meaning of established facts at Stage 7 without prescribing the ending.
-
-The five-card **Story Attributes** deck draws Strength, Dexterity, Intelligence, Perception, or Charisma as a narrative lens for the current scene, quest, or character dilemma. Each card supplies story concerns and a question without prescribing a solution or adding a roll modifier.
-
-The Story Oracle decides what happens in the story rather than whether an action succeeds: Event describes what happens, Focus describes what is involved or affected, and Twist describes how or under what circumstances it happens. Interpret the cards as related ideas rather than necessarily as a literal sentence.
-
-Deck & Lore decks are loaded from CSV files in `data/decks/` by the app; nothing is uploaded through the browser. Tarot & Poker loads `data/tarot-and-poker/tarot.csv` and `data/tarot-and-poker/poker.csv`: a standard 78-card Tarot deck (22 Major Arcana and 56 Minor Arcana) and a standard 52-card poker deck. Select either deck independently to draw or shuffle it.
-
-The **Board settings** control opens a grid panel. Show or hide the grid, adjust its cell size from 20 to 200 pixels, and optionally snap cards and character tokens to grid intersections. Snapping is enabled by default and applies when cards are placed, when character placement points are chosen, and when items are dragged, including while the grid is hidden. The grid pans and zooms with the board. Grid settings are saved locally per game and are retained when resetting the table.
-
-The starter library contains 39 decks and 635 cards: 10 cards in each of the twelve Stage decks; 10 **Road Challenge** cards; 20 **Road Scene** cards; 10 **Environment: Setting** cards and 10 **Environment: Feature** cards; 20 **Character Motives**; 20 cards in each hand-card tier: **Common**, **Rare**, and **Mythical**; 20 cards in each of the three Oracle decks; 20 cards in each of the eight Story Sentence and Story Support decks; 20 cards in each Character Bond, Weapons, and Physical Damage deck; 20 **Attribute Talents** cards; 30 cards each in the **Attribute Weapons** and **Abilities** decks; and 5 **Story Attributes** cards. Each attribute—Strength, Dexterity, Intelligence, Perception, and Charisma—has one −2, −1, +1, and +2 card with a plain description, ordinary usage examples, and a roll modifier. Every +1 card presents an ordered list of six abilities, while every +2 card presents an ordered list of six weapons. The dedicated Attribute Weapons and Abilities decks provide flavour descriptions without stats.
-
-Every Stage card prints **Easy Challenge**, **Medium Challenge**, or **Hard Challenge**, followed by explicit success, reward, and failure instructions. The wave distribution is **Easy, Easy, Medium → Easy, Medium, Hard → Medium, Medium, Hard → Easy, Medium, Hard**. Any success earns one Rare card, subject to the limit of one Rare per stage.
-
-During Stage 2, read the local's scene, acknowledgement, suspicion, and request first. Then **Generate a Destination**: use the landmark on the Stage 2 card, draw one card from each Environment deck, and keep the three destination cards together. The Setting supplies the broader location, and the Feature supplies a local detail. After generating the destination, each player reads their Motive's Call script aloud, then the party resolves the printed Easy Challenge.
-
-During Stage 3, travel toward that same destination. Read the Stage card from top to bottom: draw and resolve one **Road Challenge** as a Medium Challenge, continue regardless of its outcome, then Generate the Mentor and follow the guidance and Mythical gift instructions. The Mentor offers guidance about the existing destination and departs after the gift. Move the Mentor's piece to **Home / Left Behind**, retaining its Identity and Motive for possible later use. Road Challenge cards are independent and do not instruct future draws.
-
-The 20-card **Road Scenes** deck provides narrative sandbox spaces tied to the heroes. Each card presents a short story passage involving a hero's past, relationships, choices, or obligations, then ends with a question. Read the passage aloud and let the players decide which hero it concerns, how it connects to their story, and what happens next. Use these cards as narrative prompts alongside the story decks rather than as Medium Challenges.
-
-**Generate a Character** references the Identity component currently being designed. Character Motives are included, but the app's **Add character** control only tracks a character's position on the board; it does not generate an Identity or attach a Motive automatically.
-
-Players start with two Common hand cards. A successful challenge allows a Rare draw; a failed challenge costs the committed card. Mythical cards are exceptional milestone rewards.
-
-Every deck is shuffled when a new game starts. **Reset** asks for confirmation, clears the current game's board and character tokens, selects its first deck, and shuffles all of its decks. Reloading the page restores each game's saved table and draw-pile order.
+A browser-based tabletop card playtester for running and testing several card systems on a shared pan-and-zoom board. Decks are loaded from CSV files in the repository; nothing is uploaded through the browser.
 
 ## Run locally
 
+Requires Node.js and npm.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The current table and draw-pile state are saved in this browser.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Add a deck
+Other useful scripts:
 
-Add a UTF-8 CSV file to `data/decks/`. Its file name becomes the default deck name; for example, `17-my-new-deck.csv` appears as **My New Deck**. Deck files are read by the app on the server when it starts/builds. Deck names, groups, enabled state, and display order are defined in `data/decks.json`. Decks without a configuration entry are enabled by default and appear alphabetically in **Other Decks** after the configured groups.
-
-Each deck CSV must have `name` and `front` columns. Optional `typeLabel`, `symbol`, `brandLabel`, and `accent` columns control card presentation; `red` is the supported accent value.
-
-```csv
-name,front
-"The old road","Take the path everyone else avoids."
+```bash
+npm run build   # Production build (also runs Next.js type checks)
+npm run lint    # ESLint
 ```
 
-Fields may contain commas, quotes, and line breaks when quoted. A flipped card only shows the shared decorative back, not front text or card-specific information.
+### Restarting the dev server (and fixing stale `.next` errors)
+
+> **Do not run `npm run build` while `npm run dev` is running in the same checkout.** Both commands write to `.next`. A production build can overwrite Next’s dev manifests and cause intermittent HTTP 500s or errors such as `SegmentViewNode` missing from the React Client Manifest and `__webpack_modules__[moduleId] is not a function`. To build for production while also testing dev, run the build in a **separate checkout or worktree**—or stop dev, build, then clear `.next` and restart dev.
+
+**Normal restart**
+
+1. Press `Ctrl+C` in the terminal running `npm run dev`.
+2. Run `npm run dev` again.
+
+**Clean restart (after a `.next` cache conflict, branch switch, dependency update, or unexplained 500/module errors)**
+
+1. Stop `npm run dev` with `Ctrl+C`. If an old process still holds the port, check and stop that specific process (macOS/Linux: `lsof -i :3000` to find its PID; Windows PowerShell: `Get-NetTCPConnection -LocalPort 3000`). Alternatively start on another port (step 4).
+2. Delete the Next build cache using the cross-platform Node command:
+   ```bash
+   node -e "require('fs').rmSync('.next', { recursive: true, force: true })"
+   ```
+   (On macOS/Linux, `rm -rf .next` does the same thing.)
+3. If `package-lock.json` changed or dependencies look stale, run `npm ci`.
+4. Start the dev server on the default or chosen port:
+   ```bash
+   npm run dev -- --hostname 0.0.0.0 --port 3000
+   # Or for a different port:
+   # npm run dev -- --port 3001
+   ```
+5. **Verify with actual HTTP responses, not just the “Ready” log line.** Request the page two or three times and confirm HTTP `200` (e.g. `curl -sS -o /dev/null -w "%{http_code}\n" http://127.0.0.1:3000/`). The first request triggers route compilation and surfaces manifest errors that do not appear at startup.
+
+### Restarting a public tunnel link (when sharing the dev server)
+
+Temporary tunnels such as Cloudflare Quick Tunnel (`trycloudflare.com`) belong to a specific running `cloudflared` process. Restarting `npm run dev` alone **does not** revive an expired tunnel URL:
+
+- **Error 1016 / “Origin DNS error” / domain cannot be resolved:** that quick-tunnel hostname has expired or never finished registering. **Old URLs do not come back.** Start a new tunnel and open its **new full URL** in a fresh tab—close old bookmarks/tabs whose names end in the previous tunnel words.
+- **Error 1033 / HTTP 530:** the URL is still registered at Cloudflare, but the `cloudflared` connector is no longer connected. Restart `cloudflared` and use the URL it prints (or a new tunnel if the old hostname was retired).
+- **Tunnel returns HTTP 500:** first curl `http://127.0.0.1:3000/` locally two or three times. If local also returns 500, do the **Clean restart** above (often `.next` was overwritten by `next build`). If local is consistently 200, restart the tunnel client.
+
+Example for exposing local port 3000 (HTTP/2 transport works in networks where outbound QUIC/UDP is blocked):
+
+```bash
+# Terminal 1 — dev server (keep running)
+npm run dev -- --hostname 0.0.0.0 --port 3000
+
+# Terminal 2 — public tunnel (requires cloudflared; gives a new https://….trycloudflare.com URL)
+cloudflared tunnel --protocol http2 --url http://127.0.0.1:3000 --no-autoupdate
+```
+
+In ephemeral cloud sandboxes, background dev and tunnel processes can be killed after idle time even when project files remain. Always curl the exact public URL before sending it to someone else, and treat every restart as producing a new URL unless you are certain the tunnel process survived.
+
+## Games in the selector
+
+Use the **Game** selector in the top bar to switch between three independent games. Each game keeps its own saved board, draw-pile order, grid settings, and dock-minimised preference in browser `localStorage`. Switching games does not copy cards or progress between them.
+
+| Selector label | Purpose | Decks and cards | Internal game ID |
+|---|---|---|---|
+| **Deck & Lore** | Current main Story Sentence game (default on load) | 12 decks, 265 cards | `deck-and-lore-main` |
+| **Prototype 1** | Previous combined playtest pool controlled by `data/decks.json` | 27 enabled decks, 515 enabled cards | `deck-and-lore` (kept for saved-table compatibility) |
+| **Tarot & Poker** | Standard Tarot and poker decks for standalone draws | 2 decks, 130 cards | `tarot-and-poker` |
+
+> **Developer note:** Prototype 1 intentionally keeps the internal ID `deck-and-lore` and storage key `deck-and-lore-playtest-v3` so existing browser-saved tables stay attached to it. Do not rename game IDs casually.
+
+## Main Deck & Lore deck list
+
+The main **Deck & Lore** game has 12 decks and 265 cards. Its deck manifest is defined explicitly in `MAIN_DECK_SPECS` in `lib/games.ts` and is independent of which decks are enabled in `data/decks.json`.
+
+| Group | Deck label in Main | Source CSV | Cards |
+|---|---|---|---:|
+| Story | Task | `data/decks/25-story-seed-task.csv` | 20 |
+| Story | Mythic | `data/decks/26-story-seed-mythic.csv` | 20 |
+| Story | Source | `data/decks/31-story-source.csv` | 20 |
+| Story | Purpose | `data/decks/32-story-purpose.csv` | 20 |
+| Story | Price | `data/decks/33-story-price.csv` | 20 |
+| Road | Road Scenario | `data/main-decks/road-scenarios.csv` | 40 |
+| Attributes | Attribute | `data/decks/36-story-attributes.csv` | 5 |
+| Attributes | Attribute Talents | `data/decks/30-attribute-talents.csv` | 20 |
+| Weapons & Abilities | Weapons | `data/decks/34-attribute-weapons.csv` | 30 |
+| Weapons & Abilities | Abilities | `data/decks/35-abilities.csv` | 30 |
+| Oracle | Event | `data/decks/18-oracle-event.csv` | 20 |
+| Oracle | Focus | `data/decks/19-oracle-focus.csv` | 20 |
+
+Notes on shared CSVs and names:
+
+- Some source CSVs are shared with Prototype 1 under a different display label: Main **Weapons** is called **Attribute Weapons** in Prototype 1, and Main **Attribute** is called **Story Attributes** in Prototype 1.
+- **Road Scenario (40)** lives in `data/main-decks/` so it does not appear inside Prototype 1. Its first 20 cards are the existing Road Scenes copied verbatim, followed by 20 new matching scenarios.
+- Card placement order in multi-card draws follows reading order (left to right, wrapping onto additional rows when the viewport is narrow).
+
+## Controls and board interaction
+
+### Navigating the board
+
+- **Pan:** drag empty board space with the mouse on desktop or **one finger** on a touchscreen. On touchscreens, dragging directly on a card or character token moves that item instead of panning.
+- **Zoom:** use the mouse wheel or a **two-finger pinch** on touchscreens. Zoom is centred around the cursor or pinch midpoint. A second finger transitions smoothly from a one-finger pan or item drag into a pinch.
+- **Cards:** normal draws place cards **face down**, showing only the shared card back. Tap a card (or its flip button) to turn it face up or face down. Drag cards and tokens to reposition them.
+- **Minimising the dock:** click the **Minimise** tab above the bottom dock to collapse it to a small floating up-chevron button with a remaining-card badge. Tap that button to expand the dock again. The preference is saved per game.
+- **Reset:** asks for confirmation, clears the current game's cards and character tokens, returns to its first deck, and reshuffles every deck. Grid settings are kept. Reloading the page restores the last saved table, draw piles, and grid settings.
+
+### Drawing and placing cards
+
+Drawing is a two-step interaction so cards land where you want them:
+
+1. Click **Draw card** (or choose a Draw set / Find card result). The card or cards are staged for placement—nothing has been removed from a draw pile yet.
+2. **Click or tap the board** to place the staged card(s) at that position, respecting grid snap. Pressing Escape or right-clicking cancels card placement, leaving every card in its draw pile.
+
+### Draw sets
+
+The **Draw set** button opens multi-deck presets and a custom set builder. **Only presets whose required decks exist in the active game are shown.**
+
+| Preset | What it draws | Main | Prototype 1 |
+|---|---|---|---|
+| **Character Attributes** | One random `+2`, one random `+1`, and one random `−1` card from **Attribute Talents**, each with a different attribute. `−2` cards are never drawn. Consumes the 3 cards when placed. | Yes | Yes |
+| **Complete Story Sentence** | One card each from Task, Mythic, Source, Purpose, Price (5 cards). | Yes | Yes |
+| **Apparent Quest** | Task, Mythic, Source, Purpose—omits Price to discover later (4 cards). | Yes | Yes |
+| **Story Opening** | Task, Mythic, Source (3 cards). | Yes | Yes |
+| **Ordinary Situation** | Event + Focus (2 cards). | Yes | Yes |
+| **Character Bond** | Relationship + History (2 cards). | No (decks absent) | Yes |
+| **Important Encounter** | Event + Focus + Twist (3 cards). | No (Twist absent) | Yes |
+
+Additional rules:
+
+- Story Sentence presets and **Character Attributes** always draw **one set per click**. The **Sets per draw** stepper (1–4) applies to the other presets and custom sets.
+- **Character Attributes** consumes cards from the Attribute Talents draw pile. After five sets are placed without returning cards, all `+2`, `+1`, and `−1` cards are gone and only five `−2` cards remain; the preset then disables until cards are returned to the deck or the table is reset. Cancelling placement never removes cards.
+- The custom set builder lets you pick **two or more decks** in any order and draws one or more sets from that selection.
+
+### Find card
+
+**Find card** searches the remaining (undrawn) cards in the active game by name or card text. Choosing a result stages that specific card for placement **face up** and removes it from its draw pile only when placed.
+
+### Add character
+
+**Add character** places a labelled character token (`A`–`Z` or numbered labels) but does **not** generate an Identity or Motive automatically.
+
+1. Click **Add character** to enter placement mode. A dashed ghost token and a **Placing Character …** banner appear at the top; the dock button changes to **Cancel spawn**. No token exists yet.
+2. **Click or tap the board** to spawn the token there, with its centre aligned to grid intersections when snapping is enabled. Dragging empty board space pans instead of spawning.
+3. Cancel without spawning using the banner's **Cancel** button, **Cancel spawn** in the dock, **Esc**, or right-click.
+
+Remove a token from the table with its small `×` button.
+
+### Dice
+
+**Dice** rolls 1–12 dice with d4, d6, d8, d10, d12, d20, or d100 sides (default `2d6`). It shows an animated roll, individual results, total, minimum and maximum, and the total's percentage of the possible range. **Shake again** reshuffles only the dice still moving; after a pause, the remaining dice settle from left to right.
+
+### Board settings
+
+**Board settings** (grid icon) toggles grid visibility, changes cell size from **20 to 200 px**, and toggles grid snapping. Snapping is enabled by default and applies when cards are placed, when character placement points are chosen, and when cards or tokens are dragged—even while the grid is hidden. Grid settings are saved per game and retained on **Reset**.
+
+## Deck systems in the main game
+
+### Story Sentence (five 20-card decks)
+
+The story engine builds an apparent quest from five sentence fragments read left to right:
+
+> **Task + Mythic + Source + Purpose + Price**
+
+- **Task** begins the action, such as “The group must destroy the”.
+- **Mythic** supplies the target, such as “Rune”.
+- **Source** continues “of …” and identifies a creator, guardian, master, subject, or origin—not necessarily a literal owner.
+- **Purpose** states an apparent goal beginning with “to” and ending with a comma; it is what the group believes, not guaranteed truth.
+- **Price** begins with “but” and names an independent cost, avoiding fixed roles such as “the rightful heir”.
+
+Example:
+
+> The group must destroy the **Rune** of the Dying God to restore the balance, but someone must confess a buried truth.
+
+On the board, face-up Story Sentence cards display **only their `front` sentence fragment** as the card heading so they can be read straight through; the CSV `name` values are unchanged.
+
+A drawn sentence is an **apparent quest**, not a fixed ending. Play reveals the Mythic's true nature, the Source's relationship to it, whether the Purpose is possible or desirable, how the Price applies, and whether to complete or change the Task. Missing fragments from **Story Opening** or **Apparent Quest** can be drawn later as they emerge.
+
+### Attribute, Attribute Talents, Weapons, and Abilities
+
+The five attributes are **Strength, Dexterity, Intelligence, Perception, and Charisma**. Three related but distinct decks support them:
+
+- **Attribute (5 cards):** narrative lenses for a scene, quest, or dilemma. Each gives story concerns and a guiding question, **without a roll modifier**. (Called *Story Attributes* in Prototype 1.)
+- **Attribute Talents (20 cards):** four cards per attribute—`−2`, `−1`, `+1`, `+2`. `−1` and `−2` cards give plain-language usage examples and subtract from that attribute's roll. Every `+1` card lists **six abilities**, and every `+2` card lists **six weapons**.
+- **Weapons (30 cards) and Abilities (30 cards):** six weapons and six abilities per attribute, each with a flavour description rather than extra stat text. They correspond to the ability and weapon lists printed on `+1` and `+2` Attribute Talents cards.
+
+### Road Scenario and legacy road decks
+
+- **Road Scenario (Main, 40 cards):** narrative road prompts about a hero's past, relationships, choices, and obligations, each ending with a question for the players to answer. These are story prompts, not Medium Challenges.
+- In **Prototype 1**, the library also includes **Road Scenes** (20 prompt cards, the source of the first half of Main's Road Scenario deck) and **Road Challenges** (10 Medium Challenges with explicit success and failure outcomes used by legacy Stage 3 scripts).
+
+### Story Oracle
+
+The Oracle produces story direction rather than pass/fail answers. Interpret drawn words as associated ideas rather than a rigid grammatical sentence:
+
+- **Event:** what happens.
+- **Focus:** who or what is involved or affected.
+- **Twist:** how or under what circumstances it happens (**Prototype 1 only**; Main uses Event + Focus).
+
+## Prototype 1 CSV inventory
+
+All 39 deck CSVs in `data/decks/` contain **635 cards**. `data/decks.json` currently enables **27 decks (515 cards)** in Prototype 1 and disables the **12 legacy Stage CSVs (120 cards)**, which remain in the repository as design files.
+
+| Config group (`data/decks.json`) | CSV decks | Total CSV cards | Enabled in Prototype 1 |
+|---|---:|---:|---|
+| Story Stages (`01`–`12` stage files) | 12 | 120 | None (all 12 disabled by default) |
+| Challenges & Rewards | 6 | 110 | All 6 (Road Challenges, Common, Rare, Mythical, Weapons, Physical Damage) |
+| World & Characters | 8 | 160 | All 8 (Setting, Feature, Motives, Relationship, History, Attribute Talents, Attribute Weapons, Abilities) |
+| Story Oracle | 3 | 60 | All 3 (Event, Focus, Twist) |
+| Story Sentence | 5 | 100 | All 5 (Task, Mythic, Source, Purpose, Price) |
+| Story Support | 5 | 85 | All 5 (Location, Opposition, Complication, Story Attributes, Road Scenes) |
+| **Total** | **39** | **635** | **27 decks, 515 cards** |
+
+The legacy 12-stage rules (Easy/Medium/Hard challenges, Common/Rare/Mythical rewards, Environment destination generation, Mentor and Motive scripts) are documented separately in the design references below. They apply to the legacy Stage CSVs, not to the main Story Sentence game.
+
+## Tarot & Poker
+
+Loads `data/tarot-and-poker/tarot.csv` (78 cards: 22 Major Arcana and 56 Minor Arcana) and `data/tarot-and-poker/poker.csv` (52 cards). Select either deck in **Current deck** to draw or shuffle it independently.
+
+## Add or edit decks
+
+### CSV format
+
+Deck CSV files are UTF-8 and require `name` and `front` columns. Optional columns `typeLabel`, `symbol`, `brandLabel`, and `accent` control card presentation; `red` is the only supported value for `accent`.
+
+```csv
+name,front,typeLabel,symbol,brandLabel
+"The old road","Take the path everyone else avoids.","ROAD SCENE","21","ROAD SCENES"
+```
+
+Fields containing commas, double quotes, or line breaks must be enclosed in double quotes (escape a quote by doubling it, `""`). Note that `typeLabel` or `symbol` values can also be read by specialised draw rules—for example, **Character Attributes** reads Attribute Talents tiers (`+2`, `+1`, `−1`) and `typeLabel` attributes.
+
+A card's face-down state shows only the shared card back and never its front text.
+
+### For Prototype 1 (`data/decks.json`)
+
+1. Add the UTF-8 CSV to `data/decks/`.
+2. Add or update an entry in `data/decks.json` keyed by the filename **without `.csv`**:
+   - `enabled`: `true` or `false` (`true` is the default when an entry exists without `enabled`, and CSVs missing from `decks.json` are also enabled by default).
+   - `group`: option-group heading in the **Current deck** selector (default **Other Decks**).
+   - `order`: numeric sort order within the full list (unconfigured decks sort alphabetically after configured ones).
+   - `name`: optional display-name override.
+3. Every key in `data/decks.json` must correspond to an existing CSV in `data/decks/`—the app fails fast at startup/build if a configured file is missing.
+
+### For the main Deck & Lore game
+
+Main loads only the entries listed in `MAIN_DECK_SPECS` in `lib/games.ts` (plus Tarot & Poker as a separate game). To add or replace a Main deck:
+
+- Put a Main-only CSV in `data/main-decks/` (so it is not automatically pulled into Prototype 1) or point to a shared CSV in `data/decks/`, and add a `MainDeckSpec` entry with its `fileName`, display `name`, and `group`.
+- **Keep deck IDs stable when presets depend on them.** A deck's ID is its CSV filename without `.csv` (loaded via `loadDeck`). Presets and rules reference IDs directly:
+  - Story Sentence presets: `25-story-seed-task`, `26-story-seed-mythic`, `31-story-source`, `32-story-purpose`, `33-story-price`.
+  - Character Attributes preset: `30-attribute-talents`.
+  - Ordinary Situation: `18-oracle-event` and `19-oracle-focus`.
+  - Character Bond / Important Encounter also require `21-relationship` + `22-history` and `20-oracle-twist` respectively.
+
+## Git and AI chat workflow
+
+Commits, branch switches, pushes, and pull requests are performed **only when the user explicitly asks for them**. The default deliverable after a change is a clean set of local file edits plus a summary and test results. When commits are requested, related changes are committed by **logical topic groups**, each with a clear commit message and body explaining that group. See [AGENTS.md](AGENTS.md) for the full Git-permission rules, token hygiene, multi-chat branch guidance, and verification checklist.
+
+## Design documents
+
+The Markdown design files in the repository root describe different layers and stages of the game's design:
+
+| Document | Status and scope |
+|---|---|
+| [GAME_DESIGN.md](GAME_DESIGN.md) | Consolidated **design v2.0** specification for the **legacy twelve-stage** model (kept as a design reference; not the active Main Story Sentence specification). |
+| [STAGE_1_DESIGN.md](STAGE_1_DESIGN.md) | Card-writing rules, template, and review checklist for legacy **Stage 1 (The Incident)** cards. |
+| [STAGE_3_DESIGN.md](STAGE_3_DESIGN.md) | Card-writing rules, template, and review checklist for legacy **Stage 3 (Mentor and the Road)** cards. |
+| [STORY_ENGINE_IDEAS.md](STORY_ENGINE_IDEAS.md) | Exploratory rationale, antagonist/Motive principles, and story catalysts for the twelve-stage story model. |

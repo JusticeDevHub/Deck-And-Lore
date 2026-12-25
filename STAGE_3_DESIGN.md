@@ -1,4 +1,7 @@
-# Stage 3 Card Design
+# Stage 3 Card Design (Legacy Twelve-Stage Model)
+
+> **Status:** Legacy twelve-stage design reference, part of [GAME_DESIGN.md](GAME_DESIGN.md) (design v2.0).  
+> Applies to `data/decks/03-the-mentor-and-the-road.csv` and `data/decks/14-road-challenges.csv`. The Stage 3 CSV is **disabled by default** in Prototype 1 and not part of the main Story Sentence game (Road Challenges remain enabled in Prototype 1). For current playable games and controls, see [readme.md](readme.md).
 
 ## Purpose
 
@@ -166,7 +169,7 @@ Independent components provide variety without requiring bespoke pairings:
 
 > **Road Challenges × Mentor Roles × Identities × Motives**
 
-With 10 Road Challenges, 10 Mentor Roles, 20 Identities, and 20 Motives, Stage 3 can produce 40,000 combinations before considering earlier and later draws.
+Assuming a planned 20-card Identity deck alongside the 10 Road Challenges, 10 Mentor Roles, and 20 Motives, Stage 3 can produce 40,000 combinations before considering earlier and later draws. (At the time of this note, the Identity deck remained unimplemented.)
 
 The destination is a separate three-card combination:
 
