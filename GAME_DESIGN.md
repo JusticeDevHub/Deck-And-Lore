@@ -1,11 +1,18 @@
-# Deck and Lore — Game Design
+# Deck and Lore — Game Design (Twelve-Stage Model, v2.0)
 
-**Status:** Active story-engine redesign — design v2.0  
-**Updated:** 2026-12-15  
+**Status:** Legacy twelve-stage design reference — design v2.0  
+**Original design date:** 2026-12-15  
 **Format:** GM-less cooperative storytelling card game  
 **Players:** 1–8; designed for 2–4, with solo supported  
-**Session length:** 40–60 minutes remains the target; timing for twelve stages is unverified  
+**Session length:** 40–60 minutes target; timing for twelve stages is unverified  
 **Intended release:** Kickstarter
+
+> **Scope and currency:** This document is the consolidated v2.0 specification for the **twelve-stage story model**, not the current default game in the app. In the current playtester, **Deck & Lore** is the Story Sentence main game and **Prototype 1** enables a broader supporting-deck pool; the 12 legacy Stage CSVs remain in `data/decks/` with `enabled: false`. For current games, deck lists, controls, and counts, see [readme.md](readme.md).
+>
+> **Related design documents:**
+> - [STAGE_1_DESIGN.md](STAGE_1_DESIGN.md) — Stage 1 card-writing rules and template
+> - [STAGE_3_DESIGN.md](STAGE_3_DESIGN.md) — Stage 3 card-writing rules and template
+> - [STORY_ENGINE_IDEAS.md](STORY_ENGINE_IDEAS.md) — exploratory rationale behind the twelve-stage story engine
 
 ## 1. Pitch
 
@@ -43,11 +50,11 @@ The target structure is twelve stages. Each stage has a distinct narrative funct
 | 11 | **The Restoration** | The party addresses what the antagonist set in motion. Stopping the antagonist and repairing the world are separate decisions. |
 | 12 | **The Return** | The party returns to the ordinary world and describes what each character carries home. |
 
-### Prototype status
+### Original v2.0 prototype status (as of 2026-12-15)
 
-All twelve Stage decks have playable drafts. Stages 4–12 remain early drafts and require playtesting and narrative refinement.
+At the v2.0 snapshot, all twelve Stage decks had playable drafts, with Stages 4–12 still early drafts requiring playtesting and refinement.
 
-The current playtest library contains twelve Stage decks of 10 cards each, a 10-card Road Challenge deck, two Environment decks of 10 cards each, and three hand-card decks of 20 cards each: **210 cards in 18 decks**.
+The v2.0 baseline library contained twelve Stage decks of 10 cards each, a 10-card Road Challenge deck, two Environment decks of 10 cards each, and three hand-card decks of 20 cards each: **210 cards in 18 decks**. Later commits added further supporting CSVs to the repository; see [readme.md](readme.md#prototype-1-csv-inventory) for current inventory and enabled counts.
 
 ## 4. Ordered encounter scripts
 
@@ -374,9 +381,9 @@ A summon with Escalations remains in the world and is eligible to become the ant
 - Beyond six players, consider two or three shared party hands.
 - Use a rotating Lead to roll for the group.
 
-## 16. Current and planned components
+## 16. Original v2.0 and planned components
 
-### Current playtest library
+### Original v2.0 playtest baseline (2026-12-15 snapshot)
 
 | Component | Count | Status |
 |---|---:|---|
@@ -386,14 +393,16 @@ A summon with Escalations remains in the world and is eligible to become the ant
 | Common hand cards | 20 | Current. |
 | Rare hand cards | 20 | Current. |
 | Mythical hand cards | 20 | Current. |
-| **Total** | **210 cards in 18 decks** | Current files. |
+| **Total** | **210 cards in 18 decks** | v2.0 baseline files; repository later expanded (see README). |
 
-### Components still to design
+### Components still to design (as of the v2.0 snapshot)
 
 - Identity deck and generated character pieces.
 - Motive deck with Call scripts, fulfillment, corruption, redemption, and Resolve powers.
 - Event and Escalation decks.
 - Board areas for Party, Home / Left Behind, Encounter, Antagonist, and Fallen.
+
+*Snapshot note:* this checklist reflects 2026-12-15. Later commits added a `Character Motives` CSV and other supporting decks to the repository, but no Identity deck was added. The app's **Add character** control places a position token at a player-chosen point and still does not generate Identity or Motive cards.
 
 A possible full production target is approximately 300 cards: twelve Stage decks, Road Challenges, Environment cards, Identity cards, Motive cards, hand cards, and Events. Counts remain provisional.
 

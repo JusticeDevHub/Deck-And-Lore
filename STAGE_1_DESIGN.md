@@ -1,4 +1,7 @@
-# Stage 1 Card Design
+# Stage 1 Card Design (Legacy Twelve-Stage Model)
+
+> **Status:** Legacy twelve-stage design reference, part of [GAME_DESIGN.md](GAME_DESIGN.md) (design v2.0).  
+> Applies to `data/decks/01-the-incident.csv` (`01-the-incident`), which is **disabled by default** in Prototype 1 and not part of the main Story Sentence game. For current playable games and controls, see [readme.md](readme.md).
 
 ## Purpose
 

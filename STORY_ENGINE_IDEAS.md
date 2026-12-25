@@ -1,6 +1,7 @@
-# Story Engine Ideas
+# Story Engine Ideas (Twelve-Stage Model)
 
-**Status:** Exploratory design notes for developing and testing the current model. These notes guide future cards without establishing a canonical hidden plot.
+> **Status:** Exploratory rationale and catalyst notes for the **legacy twelve-stage story model**, companion to [GAME_DESIGN.md](GAME_DESIGN.md) (design v2.0).  
+> These notes explain the reasoning and direction behind the twelve-stage engine without establishing a canonical hidden plot. They are **not** the active specification for the main Story Sentence game. For current games, deck lists, and controls, see [readme.md](readme.md). For card-level templates, see [STAGE_1_DESIGN.md](STAGE_1_DESIGN.md) and [STAGE_3_DESIGN.md](STAGE_3_DESIGN.md).
 
 ## Core story chain
 
