@@ -20,6 +20,52 @@ npm run build   # Production build (also runs Next.js type checks)
 npm run lint    # ESLint
 ```
 
+### Restarting the dev server (and fixing stale `.next` errors)
+
+> **Do not run `npm run build` while `npm run dev` is running in the same checkout.** Both commands write to `.next`. A production build can overwrite Next’s dev manifests and cause intermittent HTTP 500s or errors such as `SegmentViewNode` missing from the React Client Manifest and `__webpack_modules__[moduleId] is not a function`. To build for production while also testing dev, run the build in a **separate checkout or worktree**—or stop dev, build, then clear `.next` and restart dev.
+
+**Normal restart**
+
+1. Press `Ctrl+C` in the terminal running `npm run dev`.
+2. Run `npm run dev` again.
+
+**Clean restart (after a `.next` cache conflict, branch switch, dependency update, or unexplained 500/module errors)**
+
+1. Stop `npm run dev` with `Ctrl+C`. If an old process still holds the port, check and stop that specific process (macOS/Linux: `lsof -i :3000` to find its PID; Windows PowerShell: `Get-NetTCPConnection -LocalPort 3000`). Alternatively start on another port (step 4).
+2. Delete the Next build cache using the cross-platform Node command:
+   ```bash
+   node -e "require('fs').rmSync('.next', { recursive: true, force: true })"
+   ```
+   (On macOS/Linux, `rm -rf .next` does the same thing.)
+3. If `package-lock.json` changed or dependencies look stale, run `npm ci`.
+4. Start the dev server on the default or chosen port:
+   ```bash
+   npm run dev -- --hostname 0.0.0.0 --port 3000
+   # Or for a different port:
+   # npm run dev -- --port 3001
+   ```
+5. **Verify with actual HTTP responses, not just the “Ready” log line.** Request the page two or three times and confirm HTTP `200` (e.g. `curl -sS -o /dev/null -w "%{http_code}\n" http://127.0.0.1:3000/`). The first request triggers route compilation and surfaces manifest errors that do not appear at startup.
+
+### Restarting a public tunnel link (when sharing the dev server)
+
+Temporary tunnels such as Cloudflare Quick Tunnel (`trycloudflare.com`) belong to a specific running `cloudflared` process. Restarting `npm run dev` alone **does not** revive an expired tunnel URL:
+
+- **Error 1016 / “Origin DNS error” / domain cannot be resolved:** that quick-tunnel hostname has expired or never finished registering. **Old URLs do not come back.** Start a new tunnel and open its **new full URL** in a fresh tab—close old bookmarks/tabs whose names end in the previous tunnel words.
+- **Error 1033 / HTTP 530:** the URL is still registered at Cloudflare, but the `cloudflared` connector is no longer connected. Restart `cloudflared` and use the URL it prints (or a new tunnel if the old hostname was retired).
+- **Tunnel returns HTTP 500:** first curl `http://127.0.0.1:3000/` locally two or three times. If local also returns 500, do the **Clean restart** above (often `.next` was overwritten by `next build`). If local is consistently 200, restart the tunnel client.
+
+Example for exposing local port 3000 (HTTP/2 transport works in networks where outbound QUIC/UDP is blocked):
+
+```bash
+# Terminal 1 — dev server (keep running)
+npm run dev -- --hostname 0.0.0.0 --port 3000
+
+# Terminal 2 — public tunnel (requires cloudflared; gives a new https://….trycloudflare.com URL)
+cloudflared tunnel --protocol http2 --url http://127.0.0.1:3000 --no-autoupdate
+```
+
+In ephemeral cloud sandboxes, background dev and tunnel processes can be killed after idle time even when project files remain. Always curl the exact public URL before sending it to someone else, and treat every restart as producing a new URL unless you are certain the tunnel process survived.
+
 ## Games in the selector
 
 Use the **Game** selector in the top bar to switch between three independent games. Each game keeps its own saved board, draw-pile order, grid settings, and dock-minimised preference in browser `localStorage`. Switching games does not copy cards or progress between them.
