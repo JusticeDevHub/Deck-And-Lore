@@ -261,6 +261,10 @@ Main loads only the entries listed in `MAIN_DECK_SPECS` in `lib/games.ts` (plus 
   - Ordinary Situation: `18-oracle-event` and `19-oracle-focus`.
   - Character Bond / Important Encounter also require `21-relationship` + `22-history` and `20-oracle-twist` respectively.
 
+## Git and AI chat workflow
+
+Commits, branch switches, pushes, and pull requests are performed **only when the user explicitly asks for them**. The default deliverable after a change is a clean set of local file edits plus a summary and test results. When commits are requested, related changes are committed by **logical topic groups**, each with a clear commit message and body explaining that group. See [AGENTS.md](AGENTS.md) for the full Git-permission rules, token hygiene, multi-chat branch guidance, and verification checklist.
+
 ## Design documents
 
 The Markdown design files in the repository root describe different layers and stages of the game's design:
