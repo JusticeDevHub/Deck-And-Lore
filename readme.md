@@ -1,6 +1,8 @@
 # Deck & Lore Playtest Table
 
-A full-screen tabletop card playtester with multiple game options. Use the **Game** selector to switch between **Deck & Lore** and **Tarot & Poker**. Each game has its own saved table and draw piles. Draw cards face down onto the board, then drag, flip, or remove them. Face-down cards show only the card back design. Drag empty board space with the mouse to pan and use the mouse wheel to zoom around the cursor; two-finger pan and pinch zoom remain available on touchscreens.
+The main **Deck & Lore** game has 12 decks and 265 cards: five Story Sentence decks (**Task, Mythic, Source, Purpose, Price**, 20 each), **Road Scenario** (40, combining the 20 existing Road Scenes with 20 matching scenarios), **Attribute** (5), **Attribute Talents** (20), **Weapons** (30), **Abilities** (30), and two Oracle decks (**Event** and **Focus**, 20 each). **Prototype 1** keeps its previous enabled decks in `data/decks.json`.
+
+A full-screen tabletop card playtester with multiple game options. Use the **Game** selector to switch between **Deck & Lore** (the main 12-deck game), **Prototype 1** (the previous enabled deck pool), and **Tarot & Poker**. Each game has its own saved table and draw piles. Draw cards face down onto the board, then drag, flip, or remove them. Face-down cards show only the card back design. Drag empty board space with the mouse to pan and use the mouse wheel to zoom around the cursor; two-finger pan and pinch zoom remain available on touchscreens.
 
 The **Dice** control rolls 1–12 dice with d4, d6, d8, d10, d12, d20, or d100 sides. It defaults to 2d6 and shows an animated roll, individual results, the total, the possible minimum and maximum, and the total's percentage of that range. Click **Shake again** repeatedly to reshuffle only the dice still moving; after a pause, the remaining dice settle from left to right.
 
