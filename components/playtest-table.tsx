@@ -32,6 +32,7 @@ import {
 import { INITIAL_BOARD_VIEW, useBoardCamera } from "@/components/use-board-camera";
 import { DiceRoller } from "@/components/dice-roller";
 import { DrawSetControls } from "@/components/draw-set-controls";
+import { ATTRIBUTE_TALENTS_DECK_ID, selectCharacterAttributeCards } from "@/lib/character-attributes";
 import { CardSearch } from "@/components/card-search";
 import { BoardSettings } from "@/components/board-settings";
 
@@ -333,6 +334,24 @@ function GameTable({
 
   function drawDeckSet(deckIds: string[], amount: number) {
     beginDraw(deckIds, amount);
+  }
+
+  function drawCharacterAttributes() {
+    if (pendingDraw) return;
+    const deck = decks.find((item) => item.id === ATTRIBUTE_TALENTS_DECK_ID);
+    const definitions = deck ? selectCharacterAttributeCards(deck, drawPiles[deck.id] ?? []) : null;
+    if (!deck || !definitions) {
+      setMessage("Character Attributes needs one +2, one +1, and one −1 card left in three different attributes. Return cards to the deck or reset the table.");
+      return;
+    }
+
+    setPendingDraw({
+      deckIds: definitions.map(() => deck.id),
+      amount: 1,
+      definitions,
+      positions: null,
+    });
+    setMessage("Move over the grid and click to place 3 attribute cards in +2, +1, −1 order. Esc or right-click to cancel.");
   }
 
   function beginDraw(deckIds: string[], amount: number) {
@@ -871,6 +890,7 @@ function GameTable({
             decks={decks}
             drawPiles={drawPiles}
             onDraw={drawDeckSet}
+            onDrawCharacterAttributes={drawCharacterAttributes}
             disabled={placingCards}
           />
         )}
