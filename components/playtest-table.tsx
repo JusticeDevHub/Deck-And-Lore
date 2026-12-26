@@ -10,13 +10,14 @@ import {
   MousePointer2,
   RotateCcw,
   Shuffle,
+  SlidersHorizontal,
   Trash2,
   Undo2,
   UserRoundPlus,
   X,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { ChangeEvent, CSSProperties, MouseEvent, PointerEvent } from "react";
 import type { CardDefinition, Deck, TableCard } from "@/lib/csv";
 import { createId } from "@/lib/csv";
@@ -36,6 +37,7 @@ import { DrawSetControls } from "@/components/draw-set-controls";
 import { ATTRIBUTE_TALENTS_DECK_ID, selectCharacterAttributeCards } from "@/lib/character-attributes";
 import { CardSearch } from "@/components/card-search";
 import { BoardSettings } from "@/components/board-settings";
+import { MobileToolsSheet } from "@/components/mobile-tools-sheet";
 
 const STORAGE_KEY = "deck-and-lore-playtest-v3";
 const CHARACTER_LABELS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -187,6 +189,22 @@ function gameStorageKey(gameId: string): string {
   return gameId === "deck-and-lore" ? STORAGE_KEY : `${STORAGE_KEY}-${gameId}`;
 }
 
+const MOBILE_LAYOUT_QUERY = "(max-width: 800px), (max-height: 540px) and (pointer: coarse)";
+
+function subscribeMobileLayout(onChange: () => void): () => void {
+  const query = window.matchMedia(MOBILE_LAYOUT_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function useIsMobileLayout(): boolean {
+  return useSyncExternalStore(
+    subscribeMobileLayout,
+    () => window.matchMedia(MOBILE_LAYOUT_QUERY).matches,
+    () => false,
+  );
+}
+
 export function PlaytestTable({ games }: { games: Game[] }) {
   const [activeGameId, setActiveGameId] = useState(games[0]?.id ?? "");
   const activeGame = games.find((game) => game.id === activeGameId) ?? games[0];
@@ -220,6 +238,8 @@ function GameTable({
   const [pendingDraw, setPendingDraw] = useState<PendingDraw | null>(null);
   const [pendingCharacter, setPendingCharacter] = useState<{ label: string; position: BoardPoint | null } | null>(null);
   const [dockMinimized, setDockMinimized] = useState(false);
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
+  const isMobileLayout = useIsMobileLayout();
   const [browserZoom, setBrowserZoom] = useState({ scale: 1, centerX: 0, centerY: 0 });
   const placingCards = pendingDraw !== null;
   const placingCharacter = pendingCharacter !== null;
@@ -341,6 +361,12 @@ function GameTable({
       viewport.removeEventListener("scroll", updateBrowserZoom);
     };
   }, []);
+
+  const closeMobileTools = useCallback(() => setMobileToolsOpen(false), []);
+
+  useEffect(() => {
+    if (!isMobileLayout || placingCards || placingCharacter) setMobileToolsOpen(false);
+  }, [isMobileLayout, placingCards, placingCharacter]);
 
   useEffect(() => {
     if (!placingCards && !placingCharacter) return;
@@ -618,9 +644,9 @@ function GameTable({
     setMessage("Character removed from the board.");
   }
 
-  function resetTable() {
+  function resetTable(): boolean {
     if (!window.confirm("Reset the whole table? This clears all cards and characters and shuffles every deck.")) {
-      return;
+      return false;
     }
     setActiveDeckId(decks[0]?.id ?? "");
     setDrawPiles(shuffledDrawPiles(decks));
@@ -630,6 +656,7 @@ function GameTable({
     setPendingCharacter(null);
     updateBoardView(INITIAL_BOARD_VIEW);
     setMessage("Table reset. Every deck has been shuffled.");
+    return true;
   }
 
   function startCardTextScroll(event: PointerEvent<HTMLDivElement>) {
@@ -713,9 +740,13 @@ function GameTable({
     flipCard(cardId);
   }
 
-  function changeDeck(event: ChangeEvent<HTMLSelectElement>) {
-    setActiveDeckId(event.target.value);
+  function selectDeckById(deckId: string) {
+    setActiveDeckId(deckId);
     setMessage("");
+  }
+
+  function changeDeck(event: ChangeEvent<HTMLSelectElement>) {
+    selectDeckById(event.target.value);
   }
 
   if (!activeDeck) return null;
@@ -942,8 +973,8 @@ function GameTable({
         </div>
       </header>
 
-      <section className={`tool-dock${hasDrawSets ? " has-draw-sets" : ""}${dockMinimized ? " is-minimized" : ""}`} aria-label="Deck controls">
-        {dockMinimized ? (
+      {dockMinimized ? (
+        <section className="tool-dock is-minimized mobile-chrome" aria-label="Deck controls">
           <button
             type="button"
             className="dock-expand-button"
@@ -955,90 +986,137 @@ function GameTable({
             <ChevronUp size={18} />
             <span className="dock-expand-count" aria-hidden="true">{drawPile.length}</span>
           </button>
-        ) : (
-          <>
-        <div className="dock-deck-select">
-          <span className="dock-label">CURRENT DECK</span>
-          <select aria-label="Select deck" value={activeDeck.id} onChange={changeDeck} disabled={placingCards || placingCharacter}>
-            {hasDeckGroups
-              ? deckGroups.map((group) => (
-                <optgroup key={group.name} label={group.name}>
-                  {group.decks.map((deck) => <option key={deck.id} value={deck.id}>{deck.name}</option>)}
-                </optgroup>
-              ))
-              : decks.map((deck) => <option key={deck.id} value={deck.id}>{deck.name}</option>)}
-          </select>
-        </div>
-        <span className="dock-divider" />
-        <div className="dock-count" aria-live="polite">
-          <span className="count-number">{drawPile.length}</span>
-          <span className="count-caption">LEFT</span>
-        </div>
-        <button
-          className="tool-button shuffle-tool"
-          onClick={shuffleDeck}
-          disabled={drawPile.length < 2 || placingCards || placingCharacter}
-          title="Shuffle remaining cards"
-          aria-label="Shuffle remaining cards"
-        >
-          <Shuffle size={17} />
-        </button>
-        <CardSearch decks={decks} drawPiles={drawPiles} onSelect={findCard} disabled={placingCards || placingCharacter} />
-        <button className="tool-button draw-tool" onClick={drawCard} disabled={drawPile.length === 0 || placingCards || placingCharacter}>
-          <ArrowUpFromLine size={17} />
-          <span>{placingCards ? "Place on grid" : drawPile.length ? "Draw card" : "Deck empty"}</span>
-        </button>
-        <button
-          className={`tool-button character-tool${placingCharacter ? " is-active" : ""}`}
-          onClick={addCharacter}
-          disabled={placingCards}
-          aria-pressed={placingCharacter}
-          title={placingCharacter ? "Cancel character placement" : "Add character to the board"}
-        >
-          {placingCharacter ? <X size={16} /> : <UserRoundPlus size={16} />}
-          <span>{placingCharacter ? "Cancel spawn" : "Add character"}</span>
-        </button>
-        {hasDrawSets && (
-          <DrawSetControls
-            decks={decks}
-            drawPiles={drawPiles}
-            onDraw={drawDeckSet}
-            onDrawCharacterAttributes={drawCharacterAttributes}
-            disabled={placingCards || placingCharacter}
+        </section>
+      ) : isMobileLayout ? (
+        <section className="mobile-tool-dock mobile-chrome" aria-label="Mobile deck controls">
+          <button
+            type="button"
+            className="mobile-minimise-tab"
+            onClick={() => updateDockMinimized(true)}
+            aria-label="Minimise bottom controls"
+            title="Minimise bottom controls"
+          >
+            <ChevronDown size={15} />
+          </button>
+          <div className="mobile-deck-control">
+            <span className="mobile-deck-caption" aria-live="polite">{drawPile.length} cards left</span>
+            <div className="mobile-deck-select-wrap">
+              <select aria-label="Select deck" value={activeDeck.id} onChange={changeDeck} disabled={placingCards || placingCharacter}>
+                {hasDeckGroups
+                  ? deckGroups.map((group) => (
+                    <optgroup key={group.name} label={group.name}>
+                      {group.decks.map((deck) => <option key={deck.id} value={deck.id}>{deck.name}</option>)}
+                    </optgroup>
+                  ))
+                  : decks.map((deck) => <option key={deck.id} value={deck.id}>{deck.name}</option>)}
+              </select>
+              <ChevronDown size={14} aria-hidden="true" />
+            </div>
+          </div>
+          <button
+            type="button"
+            className="mobile-draw-button"
+            onClick={drawCard}
+            disabled={drawPile.length === 0 || placingCards || placingCharacter}
+          >
+            <ArrowUpFromLine size={18} />
+            <span>{placingCards ? "Place on grid" : drawPile.length ? "Draw card" : "Deck empty"}</span>
+          </button>
+          <button
+            type="button"
+            className="mobile-tools-button"
+            onClick={() => setMobileToolsOpen((current) => !current)}
+            aria-expanded={mobileToolsOpen}
+            aria-controls="mobile-tools-sheet"
+            aria-label="Tools"
+          >
+            <SlidersHorizontal size={18} />
+            <span>Tools</span>
+          </button>
+        </section>
+      ) : (
+        <section className={`tool-dock${hasDrawSets ? " has-draw-sets" : ""}`} aria-label="Deck controls">
+          <div className="dock-deck-select">
+            <span className="dock-label">CURRENT DECK</span>
+            <select aria-label="Select deck" value={activeDeck.id} onChange={changeDeck} disabled={placingCards || placingCharacter}>
+              {hasDeckGroups
+                ? deckGroups.map((group) => (
+                  <optgroup key={group.name} label={group.name}>
+                    {group.decks.map((deck) => <option key={deck.id} value={deck.id}>{deck.name}</option>)}
+                  </optgroup>
+                ))
+                : decks.map((deck) => <option key={deck.id} value={deck.id}>{deck.name}</option>)}
+            </select>
+          </div>
+          <span className="dock-divider" />
+          <div className="dock-count" aria-live="polite">
+            <span className="count-number">{drawPile.length}</span>
+            <span className="count-caption">LEFT</span>
+          </div>
+          <button
+            className="tool-button shuffle-tool"
+            onClick={shuffleDeck}
+            disabled={drawPile.length < 2 || placingCards || placingCharacter}
+            title="Shuffle remaining cards"
+            aria-label="Shuffle remaining cards"
+          >
+            <Shuffle size={17} />
+          </button>
+          <CardSearch decks={decks} drawPiles={drawPiles} onSelect={findCard} disabled={placingCards || placingCharacter} />
+          <button className="tool-button draw-tool" onClick={drawCard} disabled={drawPile.length === 0 || placingCards || placingCharacter}>
+            <ArrowUpFromLine size={17} />
+            <span>{placingCards ? "Place on grid" : drawPile.length ? "Draw card" : "Deck empty"}</span>
+          </button>
+          <button
+            className={`tool-button character-tool${placingCharacter ? " is-active" : ""}`}
+            onClick={addCharacter}
+            disabled={placingCards}
+            aria-pressed={placingCharacter}
+            title={placingCharacter ? "Cancel character placement" : "Add character to the board"}
+          >
+            {placingCharacter ? <X size={16} /> : <UserRoundPlus size={16} />}
+            <span>{placingCharacter ? "Cancel spawn" : "Add character"}</span>
+          </button>
+          {hasDrawSets && (
+            <DrawSetControls
+              decks={decks}
+              drawPiles={drawPiles}
+              onDraw={drawDeckSet}
+              onDrawCharacterAttributes={drawCharacterAttributes}
+              disabled={placingCards || placingCharacter}
+            />
+          )}
+          <DiceRoller />
+          <BoardSettings
+            gridSize={gridSize}
+            showGrid={showGrid}
+            snapToGrid={snapToGrid}
+            onGridSizeChange={setGridSize}
+            onShowGridChange={setShowGrid}
+            onSnapToGridChange={setSnapToGrid}
           />
-        )}
-        <DiceRoller />
-        <BoardSettings
-          gridSize={gridSize}
-          showGrid={showGrid}
-          snapToGrid={snapToGrid}
-          onGridSizeChange={setGridSize}
-          onShowGridChange={setShowGrid}
-          onSnapToGridChange={setSnapToGrid}
-        />
-        <button
-          className="tool-button reset-tool"
-          onClick={resetTable}
-          title="Reset table and shuffle every deck"
-          aria-label="Reset table and shuffle every deck"
-        >
-          <RotateCcw size={16} />
-          <span>Reset</span>
-        </button>
-        <button
-          type="button"
-          className="dock-minimize-button"
-          onClick={() => updateDockMinimized(true)}
-          aria-expanded={true}
-          aria-label="Minimise bottom controls"
-          title="Minimise bottom controls"
-        >
-          <ChevronDown size={13} />
-          <span>Minimise</span>
-        </button>
-          </>
-        )}
-      </section>
+          <button
+            className="tool-button reset-tool"
+            onClick={resetTable}
+            title="Reset table and shuffle every deck"
+            aria-label="Reset table and shuffle every deck"
+          >
+            <RotateCcw size={16} />
+            <span>Reset</span>
+          </button>
+          <button
+            type="button"
+            className="dock-minimize-button"
+            onClick={() => updateDockMinimized(true)}
+            aria-expanded={true}
+            aria-label="Minimise bottom controls"
+            title="Minimise bottom controls"
+          >
+            <ChevronDown size={13} />
+            <span>Minimise</span>
+          </button>
+        </section>
+      )}
 
       <div className="board-hint">
         <MousePointer2 size={14} />
@@ -1078,6 +1156,41 @@ function GameTable({
         >
           Reset page zoom ({browserZoom.scale.toFixed(1)}×)
         </button>
+      )}
+
+      {mobileToolsOpen && isMobileLayout && !placingCards && !placingCharacter && (
+        <MobileToolsSheet
+          decks={decks}
+          deckGroups={deckGroups}
+          hasDeckGroups={hasDeckGroups}
+          activeDeckId={activeDeck.id}
+          drawPileLength={drawPile.length}
+          onSelectDeck={selectDeckById}
+          onShuffle={shuffleDeck}
+          shuffleDisabled={drawPile.length < 2 || placingCards || placingCharacter}
+          onDrawCard={drawCard}
+          drawCardDisabled={drawPile.length === 0 || placingCards || placingCharacter}
+          drawCardLabel={placingCards ? "Place on grid" : drawPile.length ? `Draw from ${activeDeck.name}` : "Deck empty"}
+          onFindCard={findCard}
+          drawPiles={drawPiles}
+          hasDrawSets={hasDrawSets}
+          onDrawSet={drawDeckSet}
+          onDrawCharacterAttributes={drawCharacterAttributes}
+          onAddCharacter={addCharacter}
+          placingDisabled={placingCards || placingCharacter}
+          gridSize={gridSize}
+          showGrid={showGrid}
+          snapToGrid={snapToGrid}
+          onGridSizeChange={setGridSize}
+          onShowGridChange={setShowGrid}
+          onSnapToGridChange={setSnapToGrid}
+          onReset={resetTable}
+          onMinimise={() => {
+            setMobileToolsOpen(false);
+            updateDockMinimized(true);
+          }}
+          onClose={closeMobileTools}
+        />
       )}
 
       {message && (

@@ -15,11 +15,15 @@ export function CardSearch({
   drawPiles,
   onSelect,
   disabled = false,
+  inline = false,
+  onRequestClose,
 }: {
   decks: Deck[];
   drawPiles: Record<string, string[]>;
   onSelect: (deckId: string, cardId: string) => void;
   disabled?: boolean;
+  inline?: boolean;
+  onRequestClose?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -53,7 +57,7 @@ export function CardSearch({
   }, [decks, drawPiles, normalizedQuery]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || inline) return;
 
     function closeOnOutsideClick(event: globalThis.PointerEvent) {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
@@ -68,7 +72,7 @@ export function CardSearch({
       document.removeEventListener("pointerdown", closeOnOutsideClick);
       document.removeEventListener("keydown", closeOnEscape);
     };
-  }, [open]);
+  }, [open, inline]);
 
   useEffect(() => {
     if (disabled) setOpen(false);
@@ -83,28 +87,11 @@ export function CardSearch({
     setQuery("");
     setOpen(false);
     setActiveIndex(0);
+    onRequestClose?.();
   }
 
-  return (
-    <div className="card-search" ref={rootRef}>
-      <button
-        className="tool-button card-search-tool"
-        type="button"
-        aria-label="Find card"
-        aria-expanded={open}
-        aria-controls={open ? listId : undefined}
-        title="Find a specific card"
-        disabled={disabled}
-        onClick={() => {
-          setOpen((current) => !current);
-          window.requestAnimationFrame(() => inputRef.current?.focus());
-        }}
-      >
-        <Search size={17} />
-        <span>Find card</span>
-      </button>
-      {open && (
-        <section className="card-search-popover" role="dialog" aria-label="Find a card">
+  const inputAndResults = (
+<>
           <div className="card-search-input">
             <Search size={16} aria-hidden="true" />
             <input
@@ -130,7 +117,9 @@ export function CardSearch({
                   event.preventDefault();
                   selectCard(suggestions[activeIndex]);
                 } else if (event.key === "Escape") {
-                  setOpen(false);
+                  event.stopPropagation();
+                  if (inline) onRequestClose?.();
+                  else setOpen(false);
                 }
               }}
             />
@@ -167,6 +156,34 @@ export function CardSearch({
           ) : (
             <p className="card-search-empty" role="status">No remaining cards found.</p>
           )}
+</>
+);
+
+  if (inline) {
+    return <div className="card-search is-inline">{inputAndResults}</div>;
+  }
+
+  return (
+    <div className="card-search" ref={rootRef}>
+      <button
+        className="tool-button card-search-tool"
+        type="button"
+        aria-label="Find card"
+        aria-expanded={open}
+        aria-controls={open ? listId : undefined}
+        title="Find a specific card"
+        disabled={disabled}
+        onClick={() => {
+          setOpen((current) => !current);
+          window.requestAnimationFrame(() => inputRef.current?.focus());
+        }}
+      >
+        <Search size={17} />
+        <span>Find card</span>
+      </button>
+      {open && (
+        <section className="card-search-popover" role="dialog" aria-label="Find a card">
+          {inputAndResults}
         </section>
       )}
     </div>
