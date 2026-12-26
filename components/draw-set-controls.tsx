@@ -9,6 +9,14 @@ const MAX_SETS = 4;
 
 const DRAW_SET_PRESETS = [
   {
+    id: "story1-world-test",
+    label: "STORY 1 TEST",
+    title: "Setting + Culture + Incident",
+    description: "Draw one Setting, one Culture & Tension, and one Incident card together to build a Story 1 opening.",
+    deckIds: ["test-story1-setting", "test-story1-culture", "test-story1-incident"],
+    singleSet: true,
+  },
+  {
     id: "complete-story-sentence",
     label: "COMPLETE STORY SENTENCE",
     title: "Task + Mythic + Source + Purpose + Price",
