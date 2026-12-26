@@ -14,7 +14,7 @@ function randomFace(sides: number): number {
   return Math.floor(Math.random() * sides) + 1;
 }
 
-export function DiceRoller() {
+export function DiceRoller({ inline = false }: { inline?: boolean }) {
   const [open, setOpen] = useState(false);
   const [sides, setSides] = useState(6);
   const [amount, setAmount] = useState(2);
@@ -27,7 +27,7 @@ export function DiceRoller() {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || inline) return;
 
     function closeOnOutsideClick(event: globalThis.PointerEvent) {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
@@ -42,7 +42,7 @@ export function DiceRoller() {
       document.removeEventListener("pointerdown", closeOnOutsideClick);
       document.removeEventListener("keydown", closeOnEscape);
     };
-  }, [open]);
+  }, [open, inline]);
 
   useEffect(() => {
     if (phase === "idle") return;
@@ -124,20 +124,8 @@ export function DiceRoller() {
   const maximum = amount * sides;
   const rollPercentage = maximum === minimum ? 100 : Math.round(((total - minimum) / (maximum - minimum)) * 100);
 
-  return (
-    <div className="dice-roller" ref={rootRef}>
-      {open && (
-        <section className="dice-popover" id="dice-roller-panel" role="dialog" aria-label="Dice roller">
-          <div className="dice-header">
-            <div>
-              <span className="dock-label">DICE ROLLER</span>
-              <strong>{amount}d{sides}</strong>
-            </div>
-            <button className="dice-close" type="button" onClick={() => setOpen(false)} aria-label="Close dice roller">
-              <X size={15} />
-            </button>
-          </div>
-
+  const panelBody = (
+<>
           <div className="dice-settings">
             <label className="dice-setting">
               <span>SIDES</span>
@@ -212,6 +200,37 @@ export function DiceRoller() {
             <Dices size={17} />
             {active ? "Shake again" : `Roll ${amount}d${sides}`}
           </button>
+</>
+);
+
+  if (inline) {
+    return (
+      <div className="dice-roller is-inline">
+        <section className="dice-inline-panel" aria-label="Dice roller">
+          <div className="dice-inline-heading">
+            <span className="dock-label">DICE ROLLER</span>
+            <strong>{amount}d{sides}</strong>
+          </div>
+          {panelBody}
+        </section>
+      </div>
+    );
+  }
+
+  return (
+    <div className="dice-roller" ref={rootRef}>
+      {open && (
+        <section className="dice-popover" id="dice-roller-panel" role="dialog" aria-label="Dice roller">
+          <div className="dice-header">
+            <div>
+              <span className="dock-label">DICE ROLLER</span>
+              <strong>{amount}d{sides}</strong>
+            </div>
+            <button className="dice-close" type="button" onClick={() => setOpen(false)} aria-label="Close dice roller">
+              <X size={15} />
+            </button>
+          </div>
+          {panelBody}
         </section>
       )}
 

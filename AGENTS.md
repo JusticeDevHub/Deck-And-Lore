@@ -44,12 +44,38 @@ When the user asks you to commit, **commit by logical groups (topics) and give e
 - Follow the **Restarting the dev server** and **public tunnel** guides in [readme.md](readme.md).
 - **Never run `npm run build` in the same directory while `npm run dev` is running.** Both share `.next`, and mixing them breaks dev manifests. Build in a temporary checkout/worktree (or separate native folder with `node_modules`) for verification while leaving the live dev server untouched.
 - If `.next` becomes inconsistent (HTTP 500s, missing React Client Manifest modules), stop the dev server, delete `.next`, restart dev, and confirm multiple real HTTP `200` responses locally and through any tunnel URL before sharing the link.
-- Tunnel URLs expire and old URLs do not recover when `npm run dev` restarts. Always share the exact newly verified public URL and tell the user to close expired tabs.
+- Tunnel URLs expire and old URLs do not recover when a tunnel or sandbox restarts. Always share the exact newly verified public URL and tell the user to close expired tabs.
+
+### Mandatory end-of-response link check & auto-rebuild
+
+**Whenever you finish responding and a public dev link (or preview link) is part of what the user is using or testing, check that link immediately before writing your final answer.** Do this even for short follow-up turns, pure design/Markdown discussions, or answers that did not touch server code — sandboxes go idle between user turns and kill background processes or wipe `/tmp`.
+
+1. **Check two consecutive public HTTP responses** (not just local `localhost`):
+   ```sh
+   curl -s -o /dev/null -w "%{http_code}\n" --max-time 15 "<PUBLIC_URL>/"
+   sleep 2
+   curl -s -o /dev/null -w "%{http_code}\n" --max-time 15 "<PUBLIC_URL>/"
+   ```
+   Treat anything other than two HTTP `200`s (timeouts, connection refused, Cloudflare `1016`/`1033` pages, or non-200 status) as **down**.
+2. **If the link is up:** do nothing further — share or keep the existing URL.
+3. **If the link is down — automatically rebuild and replace it (no need to ask permission first; restarting local preview servers/tunnels is pre-authorised):**
+   - First check locally on `http://127.0.0.1:3000/`. Diagnose whether `npm run dev` died, the tunnel died, or `/tmp` was wiped (sandbox reset deletes `/tmp` and kills all processes).
+   - Stop stale processes **by executable name**, never with `pkill -f "next dev"` / `pkill -f cloudflared` inside a shell command (the pattern matches the shell's own command line and kills your script with exit 143):
+     ```sh
+     ps -eo pid,comm | awk '$2=="node" || $2=="cloudflared" {print $1}' | xargs -r kill 2>/dev/null || true
+     ```
+   - Re-sync source into a clean dev directory (if `/tmp` was wiped, copy source from persistent storage such as `/mnt/agents` or a fresh `git clone` — **never rely on `/tmp` alone to survive between turns**, so keep a plain-file source backup under `/mnt/agents` after every edit). Run `npm ci` if `node_modules` is missing, delete `.next`, and start:
+     `npm run dev -- --hostname 0.0.0.0 --port 3000`
+   - Start a **new** Cloudflare tunnel (download `cloudflared-linux-amd64` to a native path first if `/tmp/cloudflared` was wiped):
+     `cloudflared tunnel --url http://127.0.0.1:3000 --protocol http2 --no-autoupdate`
+   - Grab the **new** `https://*.trycloudflare.com` URL from the tunnel log and run step 1's two-consecutive-HTTP-200 check against it before replying.
+   - In your response, give the user the **new verified URL prominently** and state plainly that the old URL is dead.
+4. **Never "fix" a down dev server by running `npm run build` in its directory.** That overwrites `.next` and causes HTTP 500s. Build production/static bundles in a separate temp checkout only.
 
 ## 4. Project guardrails
 
 - **Games in the selector:**
-  - **Deck & Lore** (`deck-and-lore-main`) — the 12-deck, 265-card main Story Sentence game, loaded from `MAIN_DECK_SPECS` in `lib/games.ts`.
+- **Deck & Lore** (`deck-and-lore-main`) — the Main game defined in `MAIN_DECK_SPECS` (`lib/games.ts`), including the core decks plus the `Stage Scripts` and `Experiments` groups (check `MAIN_DECK_SPECS` for current counts). Main-only CSVs live in `data/main-decks/` with `mainOnly: true` so Prototype 1 stays unchanged.
   - **Prototype 1** (`deck-and-lore`) — the pool controlled by `data/decks.json`. It intentionally keeps the legacy game ID `deck-and-lore` and storage key `deck-and-lore-playtest-v3` so existing browser tables are not orphaned. Do not rename game IDs casually.
   - **Tarot & Poker** (`tarot-and-poker`).
 - **Deck files:**
@@ -57,10 +83,11 @@ When the user asks you to commit, **commit by logical groups (topics) and give e
   - Do not change existing card text (`name`, `front`) or CSV counts unless the user explicitly asks. When adding rows, keep UTF-8 CSV quoting valid and run the app’s loader or build to confirm row counts.
   - Presets and specialised draw rules reference deck IDs and `typeLabel`/`symbol` values. Check `lib/character-attributes.ts` and `components/draw-set-controls.tsx` before renaming files or fields.
 - **Placement semantics:** drawing or choosing Add character stages a pending placement. Mutations to `drawPiles` or board items happen only when placed on the board; cancelling placement must leave them unchanged.
-- **Documentation:** update `readme.md` whenever controls, deck composition, setup commands, or file paths change. Keep the twelve-stage design files clearly labelled as legacy v2.0 references unless the user asks to redesign that model.
+- **Documentation:** update `readme.md` whenever controls, deck composition, setup commands, or file paths change. Stage procedures and draw/check rules for the five Main Stage Lore decks live in [STAGE_GUIDE.md](STAGE_GUIDE.md) — keep rule text in that guide (or a rulebook), not in Stage Lore card CSVs. Keep the twelve-stage design files clearly labelled as legacy v2.0 references unless the user asks to redesign that model.
 
 ## 5. Verification before handing work back
 
 - **Code changes:** run TypeScript (`npx tsc --noEmit`), ESLint (`npm run lint` or on changed files), and a production build in a non-dev checkout. Use a real browser (Playwright/Chromium) to exercise the feature, and test touch behaviour with real pointer/touch events where relevant. Do not claim iOS Safari-specific zoom behaviour was verified on a simulator alone—flag physical iPhone verification honestly.
 - **Markdown changes:** verify all relative links and heading anchors resolve, code fences and pipe tables are well-formed, referenced file paths exist, and counts match the code/CSV data. Render with a GFM parser when available.
 - Report clearly which checks passed and which tests the user still needs to run on their device.
+- **Last step before final answer:** run the Mandatory end-of-response link check (Section 3). Rebuild a fresh tunnel/server automatically if the public link is down, and only paste URLs that returned two HTTP `200`s just now.

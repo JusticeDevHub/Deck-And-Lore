@@ -95,7 +95,7 @@ export function useBoardCamera(cancelItemInteraction: () => void, onMultiTouchEn
     if (multiTouchRef.current || panRef.current) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
     if (event.pointerType !== "mouse" && event.pointerType !== "touch" && event.pointerType !== "pen") return;
-    if ((event.target as Element).closest("button, a, select, input, .tool-dock, .board-topbar, .toast, .placement-banner")) return;
+    if ((event.target as Element).closest("button, a, select, input, .tool-dock, .board-topbar, .toast, .placement-banner, .mobile-chrome")) return;
     if ((event.target as Element).closest(".play-card, .character-token")) return;
     const board = boardRef.current;
     if (!board) return;
@@ -145,7 +145,7 @@ export function useBoardCamera(cancelItemInteraction: () => void, onMultiTouchEn
 
   function trackTouchStart(event: PointerEvent<HTMLElement>) {
     if (event.pointerType !== "touch") return;
-    if ((event.target as Element).closest("button, a, select, input, .tool-dock, .board-topbar, .toast, .placement-banner")) {
+    if ((event.target as Element).closest("button, a, select, input, .tool-dock, .board-topbar, .toast, .placement-banner, .mobile-chrome")) {
       return;
     }
 

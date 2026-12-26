@@ -9,6 +9,14 @@ const MAX_SETS = 4;
 
 const DRAW_SET_PRESETS = [
   {
+    id: "story1-world-test",
+    label: "STORY 1 TEST",
+    title: "Setting + Culture + Incident",
+    description: "Draw one Setting, one Culture & Tension, and one Incident card together to build a Story 1 opening.",
+    deckIds: ["test-story1-setting", "test-story1-culture", "test-story1-incident"],
+    singleSet: true,
+  },
+  {
     id: "complete-story-sentence",
     label: "COMPLETE STORY SENTENCE",
     title: "Task + Mythic + Source + Purpose + Price",
@@ -76,12 +84,14 @@ export function DrawSetControls({
   onDraw,
   onDrawCharacterAttributes,
   disabled = false,
+  inline = false,
 }: {
   decks: Deck[];
   drawPiles: Record<string, string[]>;
   onDraw: (deckIds: string[], amount: number) => void;
   onDrawCharacterAttributes: () => void;
   disabled?: boolean;
+  inline?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [amount, setAmount] = useState(1);
@@ -94,7 +104,7 @@ export function DrawSetControls({
   const canDrawAttributes = canDrawCharacterAttributes(attributeDeck, drawPiles[attributeDeck?.id ?? ""] ?? []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || inline) return;
 
     function closeOnOutsideClick(event: globalThis.PointerEvent) {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
@@ -109,7 +119,7 @@ export function DrawSetControls({
       document.removeEventListener("pointerdown", closeOnOutsideClick);
       document.removeEventListener("keydown", closeOnEscape);
     };
-  }, [open]);
+  }, [open, inline]);
 
   function canDraw(deckIds: string[], setAmount = amount) {
     return deckIds.every((deckId) => (drawPiles[deckId]?.length ?? 0) >= setAmount);
@@ -133,19 +143,8 @@ export function DrawSetControls({
   const customCardCount = selectedDeckIds.length * amount;
   const canDrawCustom = selectedDeckIds.length >= 2 && canDraw(selectedDeckIds);
 
-  return (
-    <div className="draw-sets" ref={rootRef}>
-      {open && (
-        <section className="draw-set-popover" id="draw-set-panel" role="dialog" aria-label="Multi-deck draw">
-          <div className="draw-set-header">
-            <div>
-              <span className="dock-label">MULTI-DECK DRAW</span>
-              <strong>Draw a card set</strong>
-            </div>
-            <button className="draw-set-close" type="button" onClick={() => setOpen(false)} aria-label="Close multi-deck draw">
-              <X size={15} />
-            </button>
-          </div>
+  const panelBody = (
+<>
           <p className="draw-set-intro">Draw cards in reading order. Story presets draw one set; other presets and custom draws use the selected set count.</p>
 
           <div className="draw-set-amount">
@@ -254,6 +253,33 @@ export function DrawSetControls({
                   : "Not enough cards remaining"}
             </button>
           </div>
+</>
+);
+
+  if (inline) {
+    return (
+      <div className="draw-sets is-inline">
+        <section className="draw-set-inline-panel" role="region" aria-label="Draw sets">
+          {panelBody}
+        </section>
+      </div>
+    );
+  }
+
+  return (
+    <div className="draw-sets" ref={rootRef}>
+      {open && (
+        <section className="draw-set-popover" id="draw-set-panel" role="dialog" aria-label="Multi-deck draw">
+          <div className="draw-set-header">
+            <div>
+              <span className="dock-label">MULTI-DECK DRAW</span>
+              <strong>Draw a card set</strong>
+            </div>
+            <button className="draw-set-close" type="button" onClick={() => setOpen(false)} aria-label="Close multi-deck draw">
+              <X size={15} />
+            </button>
+          </div>
+          {panelBody}
         </section>
       )}
 
