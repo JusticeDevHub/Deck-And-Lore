@@ -272,12 +272,13 @@ button:disabled { cursor: not-allowed; }
   line-height: 1.35;
 }
 .card-copy p {
-  margin: 0;
+  margin: 0 0 9px;
   color: #69756a;
   font-size: clamp(10px, .92vw, 12px);
   line-height: 1.55;
   white-space: pre-line;
 }
+.card-copy p:last-child { margin-bottom: 0; }
 .card-bottomline {
   padding-top: 8px;
   border-top: 1px solid #e6e1d2;

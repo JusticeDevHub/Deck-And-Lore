@@ -129,9 +129,16 @@ function isSavedGame(value: unknown): value is SavedGame {
 
 function formatCardFront(front: string): string {
   return front.replace(
-    /\s+(?=(?:Stage 1 Character|Setting|Present|Call|Situation|On success|Reward on success|On failure|Requires|Echo|Transformation):)/g,
-    "\n",
+    /\s+(?=(?:Stage 1 Character|Setting|Present|Call|Situation|On success|Reward on success|On failure|Requires|Echo|Transformation|Use for|Desire|Call script|Fulfillment|Virtue|Corruption|Redemption|Double-down|Resolve|Abilities|Weapons):|(?:Subtract|Add)\s+\d)/g,
+    "\n\n",
   );
+}
+
+function cardParagraphs(front: string): string[] {
+  return formatCardFront(front)
+    .split(/\n\s*\n+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
 }
 
 function shuffle<T,>(items: T[]): T[] {
@@ -896,7 +903,9 @@ function GameTable({
                     ) : (
                       <>
                         <h2>{card.name}</h2>
-                        <p>{formatCardFront(card.front)}</p>
+                        {cardParagraphs(card.front).map((paragraph, index) => (
+                          <p key={`${card.id}-p-${index}`}>{paragraph}</p>
+                        ))}
                       </>
                     )}
                   </div>
