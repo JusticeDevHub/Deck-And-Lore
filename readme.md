@@ -72,7 +72,7 @@ Use the **Game** selector in the top bar to switch between three independent gam
 
 | Selector label | Purpose | Decks and cards | Internal game ID |
 |---|---|---|---|
-| **Deck & Lore** | Current main Story Sentence game (default on load) | 12 decks, 265 cards | `deck-and-lore-main` |
+| **Deck & Lore** | Current main Story Sentence game (default on load) | 21 decks, 445 cards (core 12 + Stage Scripts + Experiments) | `deck-and-lore-main` |
 | **Prototype 1** | Previous combined playtest pool controlled by `data/decks.json` | 27 enabled decks, 515 enabled cards | `deck-and-lore` (kept for saved-table compatibility) |
 | **Tarot & Poker** | Standard Tarot and poker decks for standalone draws | 2 decks, 130 cards | `tarot-and-poker` |
 
@@ -80,7 +80,7 @@ Use the **Game** selector in the top bar to switch between three independent gam
 
 ## Main Deck & Lore deck list
 
-The main **Deck & Lore** game has 12 decks and 265 cards. Its deck manifest is defined explicitly in `MAIN_DECK_SPECS` in `lib/games.ts` and is independent of which decks are enabled in `data/decks.json`.
+The main **Deck & Lore** game loads 21 decks and 445 cards from its manifest defined explicitly in `MAIN_DECK_SPECS` in `lib/games.ts`, independent of `data/decks.json`. The core set is 12 decks (265 cards); five Main-only **Stage Scripts** decks (20 cards each) and four Main-only **Experiments** decks (20 cards each) extend it. See [STAGE_GUIDE.md](STAGE_GUIDE.md) for the five-part stage rules.
 
 | Group | Deck label in Main | Source CSV | Cards |
 |---|---|---|---:|
@@ -97,6 +97,20 @@ The main **Deck & Lore** game has 12 decks and 265 cards. Its deck manifest is d
 | Oracle | Event | `data/decks/18-oracle-event.csv` | 20 |
 | Oracle | Focus | `data/decks/19-oracle-focus.csv` | 20 |
 
+Additional Main-only groups:
+
+| Group | Deck label in Main | Source CSV | Cards |
+|---|---|---|---:|
+| Stage Scripts | Part 1: The Call | `data/main-decks/part-1-call.csv` | 20 |
+| Stage Scripts | Part 2: Mythic & Master | `data/main-decks/part-2-mythic.csv` | 20 |
+| Stage Scripts | Part 3: The Villain | `data/main-decks/part-3-villain.csv` | 20 |
+| Stage Scripts | Part 4: The Climax | `data/main-decks/part-4-climax.csv` | 20 |
+| Stage Scripts | Part 5: The Price | `data/main-decks/part-5-price.csv` | 20 |
+| Experiments | Experiment: Setting & Culture | `data/main-decks/experiment-setting-culture.csv` | 20 |
+| Experiments | Test 1A: Setting | `data/main-decks/test-story1-setting.csv` | 20 |
+| Experiments | Test 1B: Culture & Tension | `data/main-decks/test-story1-culture.csv` | 20 |
+| Experiments | Test 1C: Incident | `data/main-decks/test-story1-incident.csv` | 20 |
+
 Notes on shared CSVs and names:
 
 - Some source CSVs are shared with Prototype 1 under a different display label: Main **Weapons** is called **Attribute Weapons** in Prototype 1, and Main **Attribute** is called **Story Attributes** in Prototype 1.
@@ -110,7 +124,9 @@ Notes on shared CSVs and names:
 - **Pan:** drag empty board space with the mouse on desktop or **one finger** on a touchscreen. On touchscreens, dragging directly on a card or character token moves that item instead of panning.
 - **Zoom:** use the mouse wheel or a **two-finger pinch** on touchscreens. Zoom is centred around the cursor or pinch midpoint. A second finger transitions smoothly from a one-finger pan or item drag into a pinch.
 - **Cards:** normal draws place cards **face down**, showing only the shared card back. Tap a card (or its flip button) to turn it face up or face down. Drag cards and tokens to reposition them.
-- **Minimising the dock:** click the **Minimise** tab above the bottom dock to collapse it to a small floating up-chevron button with a remaining-card badge. Tap that button to expand the dock again. The preference is saved per game.
+- **Minimising the dock:** click the **Minimise** tab above the bottom dock to collapse it to a small floating up-chevron button with a remaining-card badge. Tap that button to expand the dock again. The preference is saved per game. On mobile layout the collapsed button sits at the bottom right.
+- **Mobile action bar and Tools sheet:** on small viewports (and coarse-pointer landscape phones) only the mobile layout is mounted: a one-row bottom bar with a deck selector showing remaining cards (16px select text to prevent iOS focus zoom), a green **Draw card** button, a **Tools** button, and a minimise chevron. **Tools** opens a bottom sheet with grouped actions and inline views for **Find card**, **Draw sets**, **Dice roller**, and **Board settings**, plus Shuffle and confirmed **Reset**. Choosing a search result, draw set, draw, or Add character closes the sheet into placement. Board pan and pinch gestures ignore touches on mobile UI chrome (`.mobile-chrome`). Only one deck `<select>` layout is mounted at a time.
+- **Card paragraph layout:** non-fragment card bodies split on blank lines and labelled sections into separate paragraphs with spacing between paragraphs; Story Sentence cards still show only their fragment as a heading.
 - **Reset:** asks for confirmation, clears the current game's cards and character tokens, returns to its first deck, and reshuffles every deck. Grid settings are kept. Reloading the page restores the last saved table, draw piles, and grid settings.
 
 ### Drawing and placing cards
@@ -130,6 +146,7 @@ The **Draw set** button opens multi-deck presets and a custom set builder. **Onl
 | **Complete Story Sentence** | One card each from Task, Mythic, Source, Purpose, Price (5 cards). | Yes | Yes |
 | **Apparent Quest** | Task, Mythic, Source, Purpose—omits Price to discover later (4 cards). | Yes | Yes |
 | **Story Opening** | Task, Mythic, Source (3 cards). | Yes | Yes |
+| **Story 1 Test** | One `Test 1A: Setting`, one `Test 1B: Culture & Tension`, and one `Test 1C: Incident` card (3 cards, one set per click). | Yes | No (Experiment decks absent) |
 | **Ordinary Situation** | Event + Focus (2 cards). | Yes | Yes |
 | **Character Bond** | Relationship + History (2 cards). | No (decks absent) | Yes |
 | **Important Encounter** | Event + Focus + Twist (3 cards). | No (Twist absent) | Yes |
@@ -275,3 +292,4 @@ The Markdown design files in the repository root describe different layers and s
 | [STAGE_1_DESIGN.md](STAGE_1_DESIGN.md) | Card-writing rules, template, and review checklist for legacy **Stage 1 (The Incident)** cards. |
 | [STAGE_3_DESIGN.md](STAGE_3_DESIGN.md) | Card-writing rules, template, and review checklist for legacy **Stage 3 (Mentor and the Road)** cards. |
 | [STORY_ENGINE_IDEAS.md](STORY_ENGINE_IDEAS.md) | Exploratory rationale, antagonist/Motive principles, and story catalysts for the twelve-stage story model. |
+| [STAGE_GUIDE.md](STAGE_GUIDE.md) | Playtest procedures, checks, draws, and rewards for Main's five-part Stage Lore decks (rulebook rules kept off the lore cards). |
