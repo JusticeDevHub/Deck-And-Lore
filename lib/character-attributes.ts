@@ -88,3 +88,125 @@ export function selectCharacterAttributeCards(
 ): CardDefinition[] | null {
   return chooseFromPools(buildPools(deck, pileIds), random);
 }
+
+
+export const WEAPONS_DECK_ID = "34-attribute-weapons";
+export const ABILITIES_DECK_ID = "35-abilities";
+
+export type AttributeLoadout = {
+  weapon: CardDefinition;
+  ability: CardDefinition;
+};
+
+function listedNames(front: string, targetNames: Set<string>): string[] {
+  const matches = Array.from(front.matchAll(/(?:^|\n)\s*\d+\.\s*([^\n]+)/g));
+  const names = new Set<string>();
+  for (const match of matches) {
+    const name = match[1].trim();
+    if (targetNames.has(name)) names.add(name);
+  }
+  return [...names];
+}
+
+function getAttributeLoadoutPools(
+  tableTalentCards: CardDefinition[],
+  weaponsDeck: Deck | undefined,
+  abilitiesDeck: Deck | undefined,
+  weaponPileIds: string[],
+  abilityPileIds: string[],
+): { weapons: CardDefinition[]; abilities: CardDefinition[] } {
+  if (!weaponsDeck || !abilitiesDeck) return { weapons: [], abilities: [] };
+
+  const weaponNames = new Set<string>();
+  const abilityNames = new Set<string>();
+  const allWeaponNames = new Set(weaponsDeck.cards.map((card) => card.name));
+  const allAbilityNames = new Set(abilitiesDeck.cards.map((card) => card.name));
+
+  const plusTwoAttributes = new Set<string>();
+  const plusOneAttributes = new Set<string>();
+
+  for (const card of tableTalentCards) {
+    const tier = bonusTier(card);
+    const attribute = attributeOf(card);
+    if (tier === "+2") {
+      plusTwoAttributes.add(attribute);
+      for (const name of listedNames(card.front, allWeaponNames)) weaponNames.add(name);
+    } else if (tier === "+1") {
+      plusOneAttributes.add(attribute);
+      for (const name of listedNames(card.front, allAbilityNames)) abilityNames.add(name);
+    }
+  }
+
+  const remainingWeapons = new Set(weaponPileIds);
+  const remainingAbilities = new Set(abilityPileIds);
+
+  let weapons = weaponsDeck.cards.filter(
+    (card) => remainingWeapons.has(card.id) && weaponNames.has(card.name),
+  );
+  let abilities = abilitiesDeck.cards.filter(
+    (card) => remainingAbilities.has(card.id) && abilityNames.has(card.name),
+  );
+
+  // Fallback for saved boards whose Talent card objects predate full front text.
+  if (weapons.length === 0 && plusTwoAttributes.size > 0) {
+    weapons = weaponsDeck.cards.filter(
+      (card) =>
+        remainingWeapons.has(card.id) &&
+        [...plusTwoAttributes].some((attr) => card.typeLabel?.startsWith(attr)),
+    );
+  }
+  if (abilities.length === 0 && plusOneAttributes.size > 0) {
+    abilities = abilitiesDeck.cards.filter(
+      (card) =>
+        remainingAbilities.has(card.id) &&
+        [...plusOneAttributes].some((attr) => card.typeLabel?.startsWith(attr)),
+    );
+  }
+
+  return { weapons, abilities };
+}
+
+export function canDrawCharacterLoadoutSet(
+  talentDeck: Deck | undefined,
+  weaponsDeck: Deck | undefined,
+  abilitiesDeck: Deck | undefined,
+  talentPileIds: string[],
+  weaponPileIds: string[],
+  abilityPileIds: string[],
+): boolean {
+  if (!talentDeck || !weaponsDeck || !abilitiesDeck) return false;
+  if (!canDrawCharacterAttributes(talentDeck, talentPileIds)) return false;
+
+  const availableTalentIds = new Set(talentPileIds);
+  const candidateTalents = talentDeck.cards.filter(
+    (card) => availableTalentIds.has(card.id) && (bonusTier(card) === "+2" || bonusTier(card) === "+1"),
+  );
+  const pools = getAttributeLoadoutPools(
+    candidateTalents, weaponsDeck, abilitiesDeck, weaponPileIds, abilityPileIds,
+  );
+  return pools.weapons.length > 0 && pools.abilities.length > 0;
+}
+
+export function selectCharacterLoadoutSetCards(
+  talentDeck: Deck | undefined,
+  weaponsDeck: Deck | undefined,
+  abilitiesDeck: Deck | undefined,
+  talentPileIds: string[],
+  weaponPileIds: string[],
+  abilityPileIds: string[],
+  random: () => number = Math.random,
+): CardDefinition[] | null {
+  if (!talentDeck || !weaponsDeck || !abilitiesDeck) return null;
+  const talents = selectCharacterAttributeCards(talentDeck, talentPileIds, random);
+  if (!talents) return null;
+
+  const pools = getAttributeLoadoutPools(
+    talents, weaponsDeck, abilitiesDeck, weaponPileIds, abilityPileIds,
+  );
+  if (pools.weapons.length === 0 || pools.abilities.length === 0) return null;
+
+  const weapon = pools.weapons[Math.floor(random() * pools.weapons.length)];
+  const ability = pools.abilities[Math.floor(random() * pools.abilities.length)];
+  // Order: Weapon (from +2), Ability (from +1), then +2, +1, -1
+  return [weapon, ability, ...talents];
+}
