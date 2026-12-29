@@ -1,0 +1,31 @@
+name,front,typeLabel,symbol,brandLabel
+Beast-Slaying Lore,the group must learn a beast-slaying spell suited to their foe,BEAST,01,THEREFORE
+Shed-Claw Blade,they need to forge a weapon tipped with the monster's own shed claw,BEAST,02,THEREFORE
+Keeper's Weakness,the group must find the creature's keeper and learn its one weakness,BEAST,03,THEREFORE
+Scale Charms,they need to craft protection charms from pieces of shed monster-scale,BEAST,04,THEREFORE
+Wagonload of Bait,the group must lure the beast away with a wagonload of fresh meat,BEAST,05,THEREFORE
+Royal Writ,the group must win an official exemption writ stamped with the royal seal,LAW,06,THEREFORE
+An Honest Judge,they need to find an uncorrupted magistrate willing to hear their side,LAW,07,THEREFORE
+Forged Border Pass,the group must forge a travel pass that stands up to inspection,LAW,08,THEREFORE
+Loophole Clause,they need to study the old statutes for a clause that lets them pass,LAW,09,THEREFORE
+Court of Public Voice,the group must win such loud public favour that the law leaves them alone,LAW,10,THEREFORE
+Duplicate Key,the group must find the key-maker's apprentice and cut a copy in secret,SEAL,11,THEREFORE
+Counter-Phrase,they need to recover a surviving scroll holding the counter-phrase,SEAL,12,THEREFORE
+Master Tinker,the group must hire a master tinker able to rebuild the broken mechanism,SEAL,13,THEREFORE
+Feed the Ward,they need to appease the ward by offering what it was sworn to guard,SEAL,14,THEREFORE
+Clockwork Vault,the group must retrieve the missing key wheel from the sealed clocktower,SEAL,15,THEREFORE
+Richer Patron,the group must find a wealthier backer and outbid their rivals first,RIVAL,16,THEREFORE
+Find the Informant,they need to unmask and silence the camp informant before marching,RIVAL,17,THEREFORE
+False Trail,the group must lay false tracks to draw their rivals onto the wrong road,RIVAL,18,THEREFORE
+Split the Alliance,they need to break their rivals' pact by exposing its hidden bargain,RIVAL,19,THEREFORE
+Captain's Price,the group must strike a private deal with the mercenary captain directly,RIVAL,20,THEREFORE
+Pay the Old Debt,the group must settle their patron's debt with gold and sworn service,OATH,21,THEREFORE
+Letter of the Oath,they need to find a wording in the vow that leaves their hands free,OATH,22,THEREFORE
+One Unselfish Deed,the group must earn their enemy's trust through one great unselfish deed,OATH,23,THEREFORE
+Founder's Relic,they need to recover a token belonging to the oath's first maker,OATH,24,THEREFORE
+Elders' Release,the group must persuade the village elders to release them from the vow,OATH,25,THEREFORE
+Night Ride,the group must secure fresh horses and ride without sleep through the night,TIME,26,THEREFORE
+Shepherd's Cut,they need to hire a shepherd who knows a hidden mountain track,TIME,27,THEREFORE
+Ice Barge,the group must bargain for a sled-barge that glides over cracking ice,TIME,28,THEREFORE
+Buy a Day,they need to block the narrow pass behind them and buy a full day's delay,TIME,29,THEREFORE
+Stillwater Charm,the group must find a charm that slows the curse until the next dawn,TIME,30,THEREFORE
