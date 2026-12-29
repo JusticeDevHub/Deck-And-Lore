@@ -1,0 +1,31 @@
+name,front,typeLabel,symbol,brandLabel
+Dragon on the Pass,a red dragon guards the pass and burns anything that tries to cross,BEAST,01,BUT
+Wyvern Brood,a brood of winged wyverns circles overhead and strikes at open banners,BEAST,02,BUT
+The Stone Warden,an ancient stone guardian stands before the goal and crushes armed trespassers,BEAST,03,BUT
+Leviathan Below,a swamp leviathan coils under the causeway and drags carts into deep water,BEAST,04,BUT
+The Dire Pack,a starving dire-wolf pack shadows the group and strikes whenever night falls,BEAST,05,BUT
+Arms Ban Decree,an emergency royal decree forbids the group from carrying weapons,LAW,06,BUT
+Warrants Issued,a corrupt magistrate has issued arrest warrants with the group's names,LAW,07,BUT
+Gate Tolls Tripled,the lord's new toll law demands coin far beyond what the group carries,LAW,08,BUT
+Guild Injunction,the guild masters have outlawed the group's task and refuse every permit,LAW,09,BUT
+Quarantine Seal,a border quarantine law shuts every gate to travellers without a temple pass,LAW,10,BUT
+Seven-Lock Door,a seven-lock iron door bars entry and its master key was melted down,SEAL,11,BUT
+Rune-Bound Seal,a rune seal turns away anyone who cannot speak the dead high tongue,SEAL,12,BUT
+Broken Engine,the mechanism needed to reach the goal is shattered and its blueprint lost,SEAL,13,BUT
+Unmaking Ward,"an invisible ward deflects blades, arrows and every ordinary spell",SEAL,14,BUT
+Century Lock,the passage opens by clockwork once each century and its key is missing,SEAL,15,BUT
+Outbid Locally,a rival company with deeper purses has already bought off the local guides,RIVAL,16,BUT
+Route Betrayed,the enemy commander knows every step of the route because a guide sold it,RIVAL,17,BUT
+False Pretenders,a rival band claims the same prize and offers double coin to any deserter,RIVAL,18,BUT
+Second Hired Blade,their own patron secretly hired a second crew to claim the prize first,RIVAL,19,BUT
+Mercenary Blockade,a mercenary company blocks the approach and demands a king's ransom to stand aside,RIVAL,20,BUT
+Patron's Blood Debt,an ancient debt binds the group's patron to the very power they oppose,OATH,21,BUT
+Bound Hands Oath,a sacred oath forbids one hero from drawing steel against the lord's men,OATH,22,BUT
+Village Hunger,breaking the old compact would doom an innocent village to a winter of hunger,OATH,23,BUT
+Memory Price,the price of safe passage is a vow costing one hero their dearest memory,OATH,24,BUT
+Enemy's Claim,a binding vow requires the group to save their sworn enemy before finishing,OATH,25,BUT
+Three Nights Left,a lunar eclipse in three nights will close the window for the task,TIME,26,BUT
+Washing Tracks,heavy rain comes by dusk and will wash away every track the group follows,TIME,27,BUT
+First Ice,winter ice begins sealing the mountain passes within two days,TIME,28,BUT
+Dwindling Stores,food and lamp oil run low after a single night on the exposed heights,TIME,29,BUT
+Five Dawns Curse,a slow curse tightens with each sunrise and gives the group only five dawns,TIME,30,BUT

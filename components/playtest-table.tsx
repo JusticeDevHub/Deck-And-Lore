@@ -34,7 +34,8 @@ import {
 import { INITIAL_BOARD_VIEW, useBoardCamera } from "@/components/use-board-camera";
 import { DiceRoller } from "@/components/dice-roller";
 import { DrawSetControls } from "@/components/draw-set-controls";
-import { ATTRIBUTE_TALENTS_DECK_ID, selectCharacterAttributeCards } from "@/lib/character-attributes";
+import { DRAW_PRESETS, planTopOfDeckDraw } from "@/lib/draw-presets";
+import type { DrawPlan } from "@/lib/draw-presets";
 import { CardSearch } from "@/components/card-search";
 import { BoardSettings } from "@/components/board-settings";
 import { MobileToolsSheet } from "@/components/mobile-tools-sheet";
@@ -69,12 +70,16 @@ type DragState = {
   startY: number;
 };
 
+type PendingDrawItem = {
+  deckId: string;
+  card: CardDefinition;
+};
+
 type PendingDraw = {
-  deckIds: string[];
+  items: PendingDrawItem[];
   amount: number;
-  definitions: CardDefinition[];
+  perSet: number;
   positions: BoardPoint[] | null;
-  faceUp?: boolean;
 };
 
 type CardTextScroll = {
@@ -179,6 +184,26 @@ function restoreCardSource(card: TableCard, decks: Deck[]): TableCard {
     ...card,
     sourceDeckId: match?.sourceDeckId,
     sourceCardId: match?.sourceCardId,
+  };
+}
+
+function refreshIncidentCardText(card: TableCard, decks: Deck[]): TableCard {
+  if (card.sourceDeckId !== "03-major-incident") return card;
+  const deck = decks.find((item) => item.id === "03-major-incident");
+  if (!deck) return card;
+  const definition =
+    deck.cards.find((item) => item.id === card.sourceCardId) ??
+    deck.cards.find((item) => item.symbol === card.symbol);
+  if (!definition) return card;
+  return {
+    ...card,
+    name: definition.name,
+    front: definition.front,
+    typeLabel: definition.typeLabel,
+    symbol: definition.symbol,
+    brandLabel: definition.brandLabel,
+    accent: definition.accent,
+    sourceCardId: definition.id,
   };
 }
 
@@ -311,7 +336,7 @@ function GameTable({
 
         setActiveDeckId(decks.some((deck) => deck.id === parsed.activeDeckId) ? parsed.activeDeckId : decks[0].id);
         setDrawPiles(pileState);
-        setTableCards(parsed.tableCards.map(restorePosition).map((card) => restoreCardSource(card, decks)));
+        setTableCards(parsed.tableCards.map(restorePosition).map((card) => restoreCardSource(card, decks)).map((card) => refreshIncidentCardText(card, decks)));
         setCharacters(parsed.characters.map(restorePosition));
         setGridSize(parsed.gridSize ?? DEFAULT_GRID_SIZE);
         setShowGrid(parsed.showGrid ?? true);
@@ -394,9 +419,42 @@ function GameTable({
     return snapToGrid ? snapPointToGrid(position, gridSize) : position;
   }
 
+  function applyPlan(plan: DrawPlan, amount: number, perSet: number) {
+    setPendingDraw({
+      items: plan.items,
+      amount,
+      perSet: plan.perSet ?? perSet,
+      positions: null,
+    });
+    setMessage(plan.message);
+  }
+
+  function startPresetDraw(presetId: string, amount: number) {
+    if (pendingDraw || pendingCharacter) return;
+    const preset = DRAW_PRESETS.find((item) => item.id === presetId);
+    if (!preset) return;
+    const plan = preset.plan({ decks, drawPiles, tableCards }, amount);
+    if (!plan) {
+      setMessage(preset.unavailableDescription);
+      return;
+    }
+    const presetPerSet = plan.perSet ?? plan.items.length;
+    applyPlan(plan, plan.items.length / presetPerSet, presetPerSet);
+  }
+
+  function startTopOfDeckDraw(deckIds: string[], amount: number) {
+    if (pendingDraw || pendingCharacter) return;
+    const plan = planTopOfDeckDraw({ decks, drawPiles, tableCards }, deckIds, amount);
+    if (!plan) {
+      setMessage("Not enough cards remaining in one or more decks. Return cards to their decks or reset the table.");
+      return;
+    }
+    applyPlan(plan, amount, deckIds.length);
+  }
+
   function drawCard() {
     if (!activeDeck || drawPile.length === 0) return;
-    beginDraw([activeDeck.id], 1);
+    startTopOfDeckDraw([activeDeck.id], 1);
   }
 
   function updateDockMinimized(minimized: boolean) {
@@ -408,57 +466,6 @@ function GameTable({
     }
   }
 
-  function drawDeckSet(deckIds: string[], amount: number) {
-    beginDraw(deckIds, amount);
-  }
-
-  function drawCharacterAttributes() {
-    if (pendingDraw || pendingCharacter) return;
-    const deck = decks.find((item) => item.id === ATTRIBUTE_TALENTS_DECK_ID);
-    const definitions = deck ? selectCharacterAttributeCards(deck, drawPiles[deck.id] ?? []) : null;
-    if (!deck || !definitions) {
-      setMessage("Character Attributes needs one +2, one +1, and one −1 card left in three different attributes. Return cards to the deck or reset the table.");
-      return;
-    }
-
-    setPendingDraw({
-      deckIds: definitions.map(() => deck.id),
-      amount: 1,
-      definitions,
-      positions: null,
-    });
-    setMessage("Move over the grid and click to place 3 attribute cards in +2, +1, −1 order. Esc or right-click to cancel.");
-  }
-
-  function beginDraw(deckIds: string[], amount: number) {
-    if (pendingDraw || pendingCharacter) return;
-    const selectedDecks = deckIds.map((deckId) => decks.find((deck) => deck.id === deckId));
-    if (selectedDecks.some((deck) => !deck)) {
-      setMessage("One of the decks in this set could not be found.");
-      return;
-    }
-
-    const definitions: CardDefinition[] = [];
-    for (let setIndex = 0; setIndex < amount; setIndex += 1) {
-      for (const deck of selectedDecks as Deck[]) {
-        const pile = drawPiles[deck.id] ?? [];
-        const definition = deck.cards.find((card) => card.id === pile[setIndex]);
-        if (!definition) {
-          setMessage(`Reset the table to refill ${deck.name} before drawing this set.`);
-          return;
-        }
-        definitions.push(definition);
-      }
-    }
-
-    setPendingDraw({ deckIds, amount, definitions, positions: null });
-    setMessage(
-      definitions.length === 1
-        ? "Move over the grid and click to place the card. Esc or right-click to cancel."
-        : `Move over the grid and click to place ${definitions.length} cards. Esc or right-click to cancel.`,
-    );
-  }
-
   function findCard(deckId: string, cardId: string) {
     if (pendingDraw || pendingCharacter) return;
     const deck = decks.find((item) => item.id === deckId);
@@ -468,8 +475,13 @@ function GameTable({
       return;
     }
 
-    setPendingDraw({ deckIds: [deckId], amount: 1, definitions: [definition], positions: null, faceUp: true });
-    setMessage(`Move over the grid and click to place ${definition.name} face up. Esc or right-click to cancel.`);
+    setPendingDraw({
+      items: [{ deckId, card: definition }],
+      amount: 1,
+      perSet: 1,
+      positions: null,
+    });
+    setMessage(`Move over the grid and click to place ${definition.name} face down. Esc or right-click to cancel.`);
   }
 
   function getDrawPositions(draw: PendingDraw, clientX: number, clientY: number): BoardPoint[] | null {
@@ -482,20 +494,20 @@ function GameTable({
     const viewportWidth = boardRef.current?.clientWidth ?? window.innerWidth;
     const visibleWidth = viewportWidth / boardViewRef.current.scale;
     const availableColumns = Math.max(1, Math.floor((visibleWidth + gap) / (cardSize.width + gap)));
-    const columns = Math.min(draw.deckIds.length, availableColumns);
-    const rowsPerSet = Math.ceil(draw.deckIds.length / columns);
+    const columns = Math.min(draw.perSet, availableColumns);
+    const rowsPerSet = Math.ceil(draw.perSet / columns);
     const rows = draw.amount * rowsPerSet;
     const groupWidth = columns * cardSize.width + (columns - 1) * gap;
     const groupHeight = rows * cardSize.height + (rows - 1) * gap + (draw.amount - 1) * gap;
-    const origin = { x: point.x - groupWidth / 2, y: point.y - groupHeight / 2 };
+    const origin = alignPosition({ x: point.x - groupWidth / 2, y: point.y - groupHeight / 2 });
 
-    return draw.definitions.map((_, index) => {
-      const setIndex = Math.floor(index / draw.deckIds.length);
-      const cardIndex = index % draw.deckIds.length;
-      return alignPosition({
+    return draw.items.map((_, index) => {
+      const setIndex = Math.floor(index / draw.perSet);
+      const cardIndex = index % draw.perSet;
+      return {
         x: origin.x + (cardIndex % columns) * (cardSize.width + gap),
         y: origin.y + (setIndex * rowsPerSet + Math.floor(cardIndex / columns)) * (cardSize.height + gap) + setIndex * gap,
-      });
+      };
     });
   }
 
@@ -516,26 +528,25 @@ function GameTable({
     const positions = getDrawPositions(pendingDraw, event.clientX, event.clientY);
     if (!positions) return;
 
-    const drawnCards = pendingDraw.definitions.map((definition, index) => ({
-      ...definition,
+    const drawnCards = pendingDraw.items.map((item, index) => ({
+      ...item.card,
       id: createId(),
-      sourceDeckId: pendingDraw.deckIds[index % pendingDraw.deckIds.length],
-      sourceCardId: definition.id,
+      sourceDeckId: item.deckId,
+      sourceCardId: item.card.id,
       x: positions[index].x,
       y: positions[index].y,
-      flipped: !pendingDraw.faceUp,
+      flipped: true,
     }));
-    const drawnDefinitionIds = new Set(pendingDraw.definitions.map((definition) => definition.id));
     setTableCards((current) => [...current, ...drawnCards]);
     setDrawPiles((current) => {
       const next = { ...current };
-      for (const deckId of new Set(pendingDraw.deckIds)) {
-        next[deckId] = (current[deckId] ?? []).filter((cardId) => !drawnDefinitionIds.has(cardId));
+      for (const item of pendingDraw.items) {
+        next[item.deckId] = (next[item.deckId] ?? []).filter((cardId) => cardId !== item.card.id);
       }
       return next;
     });
     setPendingDraw(null);
-    setMessage(`${drawnCards.length} ${drawnCards.length === 1 ? "card" : "cards"} placed ${pendingDraw.faceUp ? "face up" : "face down"} on the board.`);
+    setMessage(`${drawnCards.length} ${drawnCards.length === 1 ? "card" : "cards"} placed face down on the board.`);
   }
 
   function cancelPlacementMenu(event: MouseEvent<HTMLElement>) {
@@ -834,7 +845,7 @@ function GameTable({
           </div>
         )}
         {pendingDraw?.positions?.map((position, index) => {
-          const card = pendingDraw.definitions[index];
+          const card = pendingDraw.items[index]?.card;
           if (!card) return null;
           return (
             <article
@@ -899,7 +910,14 @@ function GameTable({
                     onPointerCancel={stopCardTextScroll}
                   >
                     {card.brandLabel === "STORY SENTENCE" ? (
-                      <h2 className="sentence-fragment">{formatCardFront(card.front)}</h2>
+                      <>
+                        <h2 className="sentence-fragment">
+                          {formatCardFront(cardParagraphs(card.front)[0])}
+                        </h2>
+                        {cardParagraphs(card.front).slice(1).map((paragraph, index) => (
+                          <p key={`${card.id}-p-${index}`}>{paragraph}</p>
+                        ))}
+                      </>
                     ) : (
                       <>
                         <h2>{card.name}</h2>
@@ -967,7 +985,7 @@ function GameTable({
           <label className="game-picker">
             <span className="game-picker-label">GAME</span>
             <select
-              aria-label="Select game"
+                      suppressHydrationWarning               aria-label="Select game"
               value={game.id}
               onChange={(event) => onGameChange(event.target.value)}
             >
@@ -1010,7 +1028,7 @@ function GameTable({
           <div className="mobile-deck-control">
             <span className="mobile-deck-caption" aria-live="polite">{drawPile.length} cards left</span>
             <div className="mobile-deck-select-wrap">
-              <select aria-label="Select deck" value={activeDeck.id} onChange={changeDeck} disabled={placingCards || placingCharacter}>
+              <select suppressHydrationWarning aria-label="Select deck" value={activeDeck.id} onChange={changeDeck} disabled={placingCards || placingCharacter}>
                 {hasDeckGroups
                   ? deckGroups.map((group) => (
                     <optgroup key={group.name} label={group.name}>
@@ -1047,7 +1065,7 @@ function GameTable({
         <section className={`tool-dock${hasDrawSets ? " has-draw-sets" : ""}`} aria-label="Deck controls">
           <div className="dock-deck-select">
             <span className="dock-label">CURRENT DECK</span>
-            <select aria-label="Select deck" value={activeDeck.id} onChange={changeDeck} disabled={placingCards || placingCharacter}>
+            <select suppressHydrationWarning aria-label="Select deck" value={activeDeck.id} onChange={changeDeck} disabled={placingCards || placingCharacter}>
               {hasDeckGroups
                 ? deckGroups.map((group) => (
                   <optgroup key={group.name} label={group.name}>
@@ -1090,8 +1108,9 @@ function GameTable({
             <DrawSetControls
               decks={decks}
               drawPiles={drawPiles}
-              onDraw={drawDeckSet}
-              onDrawCharacterAttributes={drawCharacterAttributes}
+              tableCards={tableCards}
+              onSelectPreset={startPresetDraw}
+              onDrawCustomSet={startTopOfDeckDraw}
               disabled={placingCards || placingCharacter}
             />
           )}
@@ -1182,9 +1201,10 @@ function GameTable({
           drawCardLabel={placingCards ? "Place on grid" : drawPile.length ? `Draw from ${activeDeck.name}` : "Deck empty"}
           onFindCard={findCard}
           drawPiles={drawPiles}
+          tableCards={tableCards}
           hasDrawSets={hasDrawSets}
-          onDrawSet={drawDeckSet}
-          onDrawCharacterAttributes={drawCharacterAttributes}
+          onSelectPreset={startPresetDraw}
+          onDrawCustomSet={startTopOfDeckDraw}
           onAddCharacter={addCharacter}
           placingDisabled={placingCards || placingCharacter}
           gridSize={gridSize}

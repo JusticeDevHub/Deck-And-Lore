@@ -1,0 +1,101 @@
+name,front,typeLabel,symbol,brandLabel
+Restore the Balance,"to restore the balance,
+
+LORE: The seasons arrive in the wrong order, rivers flood fields one week and dry to dust the next, and two priesthoods each claim the sky is tipping toward the other. Traders weigh grain with sandbags because brass scales refuse to settle steady here.
+
+Question: Where does your hero feel this imbalance most sharply, and who profits while it lasts?",PURPOSE,01,STORY SENTENCE
+End the Endless Winter,"to end the endless winter,
+
+LORE: Thirty winters have passed without a thaw, and children draw trees from books because no living branch has budded in their lifetime. Hearth-keepers ration warmth by the hour, and two rival guilds hoard every dry cellar.
+
+Question: What has this endless cold cost your hero's people, and what custom grew out of it?",PURPOSE,02,STORY SENTENCE
+Prevent the Final War,"to prevent the final war,
+
+LORE: Every border post is manned around the clock, draft rolls are read in public squares at noon, and old treaties are burned in bonfires as proof of resolve. Both armies have sent three truce riders apiece, and none of the six returned.
+
+Question: Which side does your hero's people stand on in this mobilisation, and what would peace cost them?",PURPOSE,03,STORY SENTENCE
+Break a Royal Curse,"to break a royal curse,
+
+LORE: Children born to the royal line with silver eyes slowly lose their sight before their twentieth year, and commoners who speak of it pay a year of labour in fines. Court mirrors hang under black cloth, and every royal decree is read aloud by a hired herald.
+
+Question: How has this curse touched ordinary families in your hero's life, and what story do nobles tell instead?",PURPOSE,04,STORY SENTENCE
+Free the Imprisoned Dead,"to free the imprisoned dead,
+
+LORE: Nobody in this land has truly died for forty years: graves stay sealed, yet the voices of the buried leak through cellar walls at dusk. Families lay thick rugs over their floors so they need not hear their grandmothers counting the days.
+
+Question: Whose buried voice would your hero recognise among them, and why do the living refuse to listen?",PURPOSE,05,STORY SENTENCE
+Heal the Wounded Land,"to heal the wounded land,
+
+LORE: A scar of grey, barren ground splits the countryside, widening by one stride every dawn and swallowing fence posts without a sound. Wells along its edge taste of iron, and farmers salt their thresholds against pale roots that creep indoors.
+
+Question: What stood where that scar opened, and what did your hero lose to it?",PURPOSE,06,STORY SENTENCE
+Reopen the Road Home,"to reopen the road home,
+
+LORE: The old roads shift out of maps overnight, leaving caravans walking in circles back to the same milestone for months. Waymarkers point inward toward towns rather than outward, and guides are paid before departure because half never return.
+
+Question: Who is your hero trying to find a way back to, and what keeps them from setting out alone?",PURPOSE,07,STORY SENTENCE
+Stop the Coming Darkness,"to stop the coming darkness,
+
+LORE: Each evening the sun sinks a finger's width lower behind the western hills, and astronomers have quietly stopped publishing tables. Lantern oil costs more than bread, shutters are nailed shut at noon, and children are forbidden to speak the names of stars.
+
+Question: What does your hero refuse to do in the dark, and what do people here do to keep hope alive?",PURPOSE,08,STORY SENTENCE
+Give the Dead Their Voices,"to give the dead back their voices,
+
+LORE: For three generations the dying have passed without farewell words: mourners hear only wind at the bedside, and priests sign papers on behalf of the speechless. Grief has grown so private in these streets that neighbours forget to knock.
+
+Question: What unheard farewell does your hero carry, and who forbids asking for it?",PURPOSE,09,STORY SENTENCE
+End the Plague,"to end the plague,
+
+LORE: The sickness begins with a silver taste on the tongue and ends with long sleep, and whole quarters are marked with chalk on their doors once a household is touched. Physicians burn their own case notes weekly so a failed cure never outlives a patient.
+
+Question: Who did the sickness take from your hero's life, and what rule here do they quietly break to survive?",PURPOSE,10,STORY SENTENCE
+Restore What Was Forgotten,"to restore what was forgotten,
+
+LORE: Whole histories have vanished from memory while their monuments remain: statues stand nameless, songs lack verses nobody can finish, and bridges cross ravines whose builders nobody recalls. Scribes copy records twice daily because a page can lose its words overnight.
+
+Question: What lost memory haunts your hero, and what keepsake proves it once existed?",PURPOSE,11,STORY SENTENCE
+Save the Last Refuge,"to save the last refuge,
+
+LORE: This is the final walled haven still flying its lamps at night, and newcomers arrive each week with tales of havens that fell behind them. Bread is cut into thirty slivers per loaf, and councillors argue over sealing the gates even against family.
+
+Question: Who inside this refuge does your hero owe protection to, and who is pounding at the gates?",PURPOSE,12,STORY SENTENCE
+Break the Cycle of Vengeance,"to break the cycle of vengeance,
+
+LORE: Every household keeps a ledger of unavenged dead, and weddings between rival houses are treated as treason. Bards sing rival versions of the first killing, each side certain their verse is holy law.
+
+Question: Whose side of this blood-debt is your hero born into, and whose peace would their Motive betray?",PURPOSE,13,STORY SENTENCE
+Return the Stolen Seasons,"to return the stolen seasons,
+
+LORE: Autumn and spring have not visited in seventy years, leaving only the cold half and the hot half of the year locked against each other. Fruit never ripens and grain never softens, so bakers grind brittle husks with limestone dust.
+
+Question: Which vanished season does your hero long for, and what festival died alongside it?",PURPOSE,14,STORY SENTENCE
+Awaken the Sleeping Land,"to awaken the sleeping land,
+
+LORE: Half the people here fall into a sleep no drum can break, breathing gently while their towns go on living around their beds. Sleepwalkers carry letters between houses each night, never waking and never dropping a single envelope.
+
+Question: Who is sleeping that your hero cannot abandon, and what have they whispered in sleep?",PURPOSE,15,STORY SENTENCE
+End an Immortal's Reign,"to end an immortal's reign,
+
+LORE: The same ruler has signed every decree for four hundred years, and three generations of officials have aged and died beneath one portrait. Every infant born under this reign bears a small royal mark on its heel, and schoolchildren learn the ruler's birthday before their own.
+
+Question: What has this endless reign taken from your hero's family across the generations?",PURPOSE,16,STORY SENTENCE
+Reveal the Hidden Truth,"to reveal the hidden truth,
+
+LORE: Everyone here lives by a tidy story that explains where the river comes from and why the towers have no windows. Those who press too hard are answered with gifts, promotions, and sudden weddings — never with an honest argument.
+
+Question: What obvious falsehood in this place has your hero noticed and kept quiet about?",PURPOSE,17,STORY SENTENCE
+Bring the Lost Home,"to bring the lost home,
+
+LORE: Children, caravans, and whole patrols vanish on familiar paths and reappear years later aged by a single night, swearing they were gone an hour. Bells ring at every crossroads at dusk so the missing can follow the sound back.
+
+Question: Who is missing from your hero's life, and what would you risk to hear their voice again?",PURPOSE,18,STORY SENTENCE
+Prevent the Last Door Opening,"to prevent the last door from opening,
+
+LORE: Old doorways here bear wax seals older than the kingdom itself, and fresh wax is pressed over them after every new moon. Lately the seals sweat brine, and villagers have begun nailing shutters over doors nobody remembers building.
+
+Question: Where is the one door your hero has sworn never to open, and why?",PURPOSE,19,STORY SENTENCE
+Keep an Ancient Promise,"to keep an ancient promise,
+
+LORE: An oath carved in stone four centuries ago binds this people to a duty whose reason is forgotten, yet its penalties still fall on the unfaithful. Priests perform its annual rites in robes whose meaning nobody alive can explain.
+
+Question: Why does your hero still honour this old promise when others call it meaningless?",PURPOSE,20,STORY SENTENCE

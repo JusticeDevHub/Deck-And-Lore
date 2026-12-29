@@ -7,7 +7,7 @@ export type BoardView = BoardPoint & {
   scale: number;
 };
 
-export const CARD_ASPECT_RATIO = 0.69;
+export const CARD_ASPECT_RATIO = 0.716;
 export const DEFAULT_GRID_SIZE = 30;
 export const MIN_GRID_SIZE = 20;
 export const MAX_GRID_SIZE = 200;
@@ -17,8 +17,8 @@ const MOBILE_BREAKPOINT = 800;
 
 export function getCardSize(viewportWidth: number): { width: number; height: number } {
   const width = viewportWidth <= MOBILE_BREAKPOINT
-    ? Math.min(174, Math.max(136, viewportWidth * 0.42))
-    : Math.min(196, Math.max(148, viewportWidth * 0.14));
+    ? Math.min(172, Math.max(148, viewportWidth * 0.44))
+    : Math.min(248, Math.max(204, viewportWidth * 0.172));
   return { width, height: width / CARD_ASPECT_RATIO };
 }
 

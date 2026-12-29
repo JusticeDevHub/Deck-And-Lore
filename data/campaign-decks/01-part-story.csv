@@ -1,0 +1,101 @@
+name,front,typeLabel,symbol,brandLabel
+The Hiring Knight,"Morning mist lifts off a castle courtyard where pennants with silver griffins snap in a brisk wind. You stand beside your packs before the knight-captain's tent while a page holds her helmet under his arm.
+
+Dame Cerys Vale is tall in dented plate mail, grey eyes sharp under a close-cropped helm of dark hair. She studies each face in turn, taps her gauntlet once on her breastplate, and says in a clear, carrying voice: ""I don't hire names, I hire strengths. Every one of you — give me yours, and tell me what I can count on you for.""
+
+""Good. Now listen up, travellers — your first mission is here.""",PART STORY,01,PART STORY
+The Caravan Roster,"Dawn breaks amber over a desert caravanserai where thirty wagons creak and pack-camels groan into their harnesses. Spice sacks, rolled carpets and brass lanterns are being loaded all around you.
+
+Master Rashid steps out of his pavilion in sand-coloured robes and a blue silk turban, a brass whistle swinging on his chest. His eyes are quick, patient and hard to fool. He unrolls the muster scroll and beckons you close: ""Before the first wheel turns, I learn every traveller's name. Tell me yours, and the strength you bring on my road.""
+
+""Names I can remember. Listen up — your first task begins right here.""",PART STORY,02,PART STORY
+The Ranger's Patrol,"Silver birch leaves chime softly above a narrow forest track carpeted in pale moss. Sunbeams cut down through mist between black-barked oaks, and a line of bootprints ends cleanly at a stream.
+
+Captain Lethiel steps silently from behind a tree in green-grey leathers, dark hair braided with bronze leaves, a bow unstrung across her back. Her gaze moves from your boots to your faces. She inclines her head with grave courtesy: ""Few travellers keep pace with Silverleaf. State your name, your strength, and the weakness that slows you.""
+
+""Well spoken. Now listen closely — your first task is already waiting.""",PART STORY,03,PART STORY
+The Party-Maker,"Inside the timber-beamed guild hall, a long table is crowded with painted wooden tokens for swords, bows, books and healing herbs. Boots stomp on floorboards and maps rustle everywhere.
+
+Clerk Merrow sits behind the table with her sleeves rolled precisely to the elbow, spectacles glinting as she sorts tokens into squares. She looks up and gestures for you to gather around her chair. ""Balance keeps parties alive — not four heroes all reaching for one sword. Speak up, one by one: your name, your strongest talent, and what role you leave to someone else.""
+
+""Good enough for my book. Listen up — your first mission begins the moment you leave this table.""",PART STORY,04,PART STORY
+The Shield-Wall Boast,"A small fire crackles in the stone courtyard of a ruined roadside watch-post as evening purple settles over the hills. A dented round shield hangs on the wall above a neatly stacked pile of firewood.
+
+Old Captain Dray sits on an upturned barrel, grey beard braided with a single iron ring, one milky eye glinting in the firelight. He passes a skin of spiced wine around and grins at each of you. ""My company had one rule for any new friend at the fire. Name, and your best quality — brag well enough that your mates would back you.""
+
+""I like the sound of that. Now gather round — there is work here for you in this valley.""",PART STORY,05,PART STORY
+The Mercenary Boast,"Half a dozen sellswords crowd a low-beamed tavern corner around whetstones, spilled dice and a dozen empty tankards. Rain drums on the shutters outside and pipe smoke curls under the rafters.
+
+Sergeant Vulk wears a black eyepatch over a faded scar and a mail shirt rubbed bright at the elbows. He kicks out empty stools for you and slams a fresh jug onto the table. ""New blades at my table get asked one question. Who are you — and what are you best at when steel comes out?""
+
+""You might do. Listen up — I have a task suited to people with your talents.""",PART STORY,06,PART STORY
+The Wizard's Aptitude,"Candles drift at shoulder height inside a round stone tower room lined with shelves that lean slightly toward the centre. Books flutter open of their own accord, and faint sparks dance above a brass astrolabe.
+
+Archmagus Pellen peers down from a rolling ladder in robes patterned with tiny stars, one tip singed yellow. His spectacles are perched halfway down his nose. ""Good, you're here — I can't use an untested hand in my tower. Tell me your name and one genuine gift you have, something I can build on.""
+
+""Noted and remembered. Now hear me out — your first mission is simpler than it looks.""",PART STORY,07,PART STORY
+Dwarf Forge Crew,"Three great furnaces roar inside a vaulted stone forge hall where orange light bounces off columns carved like tree trunks. Sparks shower onto flagstones as iron beams ring under sledgehammers.
+
+Foreman Brokk lowers his hammer, his iron-grey beard tucked safely into his wide leather belt. Soot marks his brow and he wipes it with a forearm before looking you over. ""Every pair of hands earns its supper here, but I like to know what I'm lending out. Give me your name and what you're strongest at.""
+
+""Solid names, solid hands. Listen up — your first commission stands right before you.""",PART STORY,08,PART STORY
+The Healer's Infirmary,"Clean linen cots stand in long rows inside a canvas infirmary tent smelling of willow-bark tea, crushed mint and carbolic. Canvas flaps breathe gently in the breeze beyond the cots.
+
+Mistress Ysolde moves between beds with her grey braid pinned tight and her sleeves rolled above scarred forearms. Her eyes are tired but completely calm. She hands you a bundle of rolled bandages and speaks briskly: ""I can use helpers today. Tell me your name and what you can actually do with your hands — I assign work to fit.""
+
+""Enough introductions. Listen up — there is work to be done and you are the ones to do it.""",PART STORY,09,PART STORY
+Smuggler's Crew Check,"Lantern light pools on dark sand inside a hidden sea-cave where a narrow-sailed sloop rocks gently against a jetty. Barrels and wrapped bales are being lowered aboard while the tide rises.
+
+Captain Vex swings down from a boulder in a red headscarf and salt-stained leather coat, a brass compass hanging from a cord at her throat. Her grin is sharp, assessing. ""You want passage on my boat, I want plain talk. Name, strength — and the one thing aboard this ship you must never be trusted with.""
+
+""Good. Now put your strengths to use — your first mission starts with what I am about to tell you.""",PART STORY,10,PART STORY
+The Survivor's Advice,"An old milestone leans beside a quiet crossroads where a covered wagon waits under elm trees. Swallows dart over the stubble fields stretching away toward blue mountains.
+
+A greying traveller sits on the stone sharpening a spearhead with slow, careful strokes. A livid burn scar runs from his left wrist into his sleeve. He sets the whetstone down and looks at each of you steadily. ""I've buried folk who lied to themselves about what they could do. Tell me your name and your honest strength — leave boasting for someone else.""
+
+""Well met, all of you. Listen up — your first task is here, and it needs doing today.""",PART STORY,11,PART STORY
+The Pirate Muster,"Salt spray whips across the black-planked deck of a square-rigged ship rolling in harbour swell. Pennants snap overhead and a brass bosun's whistle shrills from the quarterdeck.
+
+The quartermaster strolls down the gangway in sea-boots blacked with pitch, a gold hoop glinting in one ear and a coiled rope slung across her shoulder. She stops a pace away and plants both fists on her hips. ""New hands aboard get asked once. Bark your name and what you're good for at sea — rigging, blades, knots and cooking.""
+
+""A fine ring of names. Now listen — your first task is here, plain and simple.""",PART STORY,12,PART STORY
+Sage's Map Table,"A vast map of mountains, forests and faded ruins covers a cedar table in a lamplit study smelling of parchment and cedar oil. Weighted brass astrolabes pin down its curling corners.
+
+Master Aurelius looks up from the map with white hair tied back by a leather cord, ink smudged along one sleeve. His expression is kind, serious and tired around the eyes. ""We are going where the map runs out of ink. Before I write you into my company, tell me your name and the one skill gap you can fill for us.""
+
+""That settles my doubts. Listen up — here is your first mission.""",PART STORY,13,PART STORY
+The Village Muster,"Dusk settles over golden barley fields around a timber palisade, and lanterns flicker on in cottage windows as a brass bell rings twice from the watchtower. Farmers gather with billhooks and stout ash staves.
+
+Sergeant Aldith wears a boiled-leather vest over homespun, a short sword at her hip and a lantern hook in one hand. She plants herself squarely before your group. ""Every guest sleeping inside our walls takes a turn on watch. Give me your name and your strength, and I'll put you where you do most good.""
+
+""You speak like people who finish what they start. Listen up — your first mission is right here.""",PART STORY,14,PART STORY
+The Arena Pit-Master,"Torchlight gleams on freshly raked white sand inside a stone amphitheatre as evening breezes stir the banners along the tiers. Wooden practice swords clack somewhere under the stands.
+
+Cassian Rho strides across the sand in a silver-threaded tunic, moustache waxed to two sharp points, a tally ledger tucked under one arm. He looks you up and down with a showman's bright interest. ""Tomorrow's crowd wants more than bruises. Give me your name and the skill that makes people stand up and shout.""
+
+""I have written your names down. Now hear what I need done — your first mission is here.""",PART STORY,15,PART STORY
+The Fence's Condition,"Behind a swinging wine rack in a cellar shop lit by green-glass lamps, velvet trays display rings, signet seals and small painted miniatures. Wine bottles sweat cool damp against the brick walls.
+
+Silas Grey sits behind a small walnut desk in a neat grey coat, fingers pale and still beside an open coin pouch. His voice is quiet enough that you lean closer to hear it. ""I only work with people whose limits I understand. Give me your name and your best talent — and tell me one thing you refuse to do.""
+
+""Right then — no more ceremony. Listen up, your first mission is here.""",PART STORY,16,PART STORY
+The Mountain Guide,"Snow crystals hiss across black slate rocks high above the tree line, and a rope suspension bridge vanishes into drifting cloud ahead. Prayer flags snap stiffly in the thin, bitter wind.
+
+Tenzin Dorje crouches to test an iron piton in the rock, fur-lined coat crusted with frost at the shoulders, a scarred ice axe looped at his hip. He stands and faces your group without haste. ""Up there the mountain decides who is honest. Tell me your name and what you're strong at — then tell me what frightens you.""
+
+""Clear enough. Listen up — there is paying work here, and it starts now.""",PART STORY,17,PART STORY
+The Strength Circle,"Chalk circles are drawn across packed earth in a sunny tavern yard where benches form a wide ring and barrels of cider stand ready. Children and farmers cheer as someone hoists a flour sack.
+
+Bren the Bull wears a tunic stretched tight across oak-trunk shoulders and red ribbons braided into his thick beard. He presses two foaming mugs into your hands and booms a greeting. ""House rule before anyone plays in my circle: stand tall and name yourself. Give me your name and the best thing about how you're built.""
+
+""Good. That tells me who you are. Listen up — your first mission is what happens next.""",PART STORY,18,PART STORY
+Orc Chieftain's Moot,"Red-ochre banners twist above a ring of crackling fire pits on a dusty plain, where rows of orc warriors sit cross-legged on shields. The pounding of spears on wood rolls across the camp and falls silent.
+
+Chieftain Grukk Iron-Howl rises from a throne of carved dark stone, tusks capped with iron and a heavy gold torc gleaming at his throat. He steps into the open circle and fixes you with a fierce, unblinking stare. ""I listen to words spoken straight. One at a time — your name, and the strength you claim before my eyes.""
+
+""Names well spoken. Now listen — your first task is here, and there is no time to lose.""",PART STORY,19,PART STORY
+The Court Herald,"Sunlight pours through tall stained-glass windows onto silk banners inside a vaulted castle hall where courtiers whisper behind feathered fans. Incense curls beneath gilded chandeliers.
+
+Herald Valerian stands before the steps of a carved dais in a gold-threaded tabard stiff enough to stand on its own, an ivory-tipped staff held before him. He unrolls a long parchment and looks down at you over wire-rimmed spectacles. ""The court wishes to know whom it receives. Speak your name clearly — and give me one accomplishment worth announcing to a lord.""
+
+""A fine company. Listen up — your first mission is here.""",PART STORY,20,PART STORY

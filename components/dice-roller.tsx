@@ -130,7 +130,7 @@ export function DiceRoller({ inline = false }: { inline?: boolean }) {
             <label className="dice-setting">
               <span>SIDES</span>
               <select
-                aria-label="Dice sides"
+                      suppressHydrationWarning                 aria-label="Dice sides"
                 value={sides}
                 disabled={active}
                 onChange={(event) => changeSides(Number(event.target.value))}

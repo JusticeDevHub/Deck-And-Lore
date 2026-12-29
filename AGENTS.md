@@ -72,16 +72,25 @@ When the user asks you to commit, **commit by logical groups (topics) and give e
    - In your response, give the user the **new verified URL prominently** and state plainly that the old URL is dead.
 4. **Never "fix" a down dev server by running `npm run build` in its directory.** That overwrites `.next` and causes HTTP 500s. Build production/static bundles in a separate temp checkout only.
 
+
+### Mandatory end-of-message timestamp
+
+At the **very end of every final response** (even short replies, link rebuilds, or pure design/Markdown discussions), include the time of that message on its own final line, after all links and other content. Use the user's timezone (`Asia/Shanghai`, `UTC+08:00`) and read the live clock immediately before sending — never guess or reuse a timestamp from an earlier turn:
+
+- Format: `Time: YYYY-MM-DD HH:MM (UTC+08:00)`
+- Command: `TZ=Asia/Shanghai date '+Time: %Y-%m-%d %H:%M (UTC+08:00)'`
+
 ## 4. Project guardrails
 
-- **Games in the selector:**
-- **Deck & Lore** (`deck-and-lore-main`) — the Main game defined in `MAIN_DECK_SPECS` (`lib/games.ts`), including the core decks plus the `Stage Scripts` and `Experiments` groups (check `MAIN_DECK_SPECS` for current counts). Main-only CSVs live in `data/main-decks/` with `mainOnly: true` so Prototype 1 stays unchanged.
+- **Games in the selector (4 games, in order):**
+  - **Deck & Lore** (`deck-and-lore-campaign`) — the new campaign-focused game, listed first and selected by default (`games[0]`). Built from `CAMPAIGN_DECK_SPECS` in `lib/games.ts` — 10 decks (288 cards): the 3 Character Development decks (`Attribute Talents` 20, `Weapons` 30, `Abilities` 30), plus `campaignOnly: true` CSVs from `data/campaign-decks/`: `Part Story` (20, scene + NPC description + dialogue with name/strength intro and mission hand-off), `Commissions` (30, pure spoken task statements, `typeLabel` `COMMISSION`), `Major Incident` (20, all `typeLabel` `INCIDENT` personal-stake hooks with zero mechanics text), `Supplies` (normal 48-card deck of `0`–`5`, 8 copies each, zero counter logic), and `Core Story` / `BUT` / `Therefore` (30 each in `But & Therefore` group; short clauses, `BUT` and `Therefore` share six family tags `BEAST`, `LAW`, `SEAL`, `RIVAL`, `OATH`, `TIME` with 5 per family). New campaign CSVs go in `data/campaign-decks/` with `campaignOnly: true` so Prototype 1 and Prototype 2 stay untouched.
+  - **Prototype 2** (`deck-and-lore-main`) — the former Main game loaded from `MAIN_DECK_SPECS` in `lib/games.ts` (22 decks, 470 cards including `Stage Scripts`, `Experiments`, `Motives`, flavoured Main-only `Purpose`). Keeps its `deck-and-lore-main` ID and derived storage key so existing saved tables are not orphaned. `STAGE_GUIDE.md` documents this game's stage procedures.
   - **Prototype 1** (`deck-and-lore`) — the pool controlled by `data/decks.json`. It intentionally keeps the legacy game ID `deck-and-lore` and storage key `deck-and-lore-playtest-v3` so existing browser tables are not orphaned. Do not rename game IDs casually.
   - **Tarot & Poker** (`tarot-and-poker`).
 - **Deck files:**
   - Main-only CSVs belong in `data/main-decks/` so they are not auto-loaded into Prototype 1. Prototype 1 CSVs live in `data/decks/` and are configured by `data/decks.json`.
   - Do not change existing card text (`name`, `front`) or CSV counts unless the user explicitly asks. When adding rows, keep UTF-8 CSV quoting valid and run the app’s loader or build to confirm row counts.
-  - Presets and specialised draw rules reference deck IDs and `typeLabel`/`symbol` values. Check `lib/character-attributes.ts` and `components/draw-set-controls.tsx` before renaming files or fields.
+  - All draw sets live in the unified registry `DRAW_PRESETS` in `lib/draw-presets.ts` (pure `canPlan`/`plan` functions; simple presets use `topOfDeckPreset`). `DrawSetControls` and `MobileToolsSheet` call `onSelectPreset(presetId, amount)`; custom sets use `onDrawCustomSet`. **All placement is face down only** — `PendingDraw` has `items`, `amount`, `perSet`, `positions` (no `faceUp` flag), and `placePendingDraw` hardcodes `flipped: true`; manual tap-to-flip on the board still works. Only `placePendingDraw` mutates `drawPiles` (Esc/right-click cancel never consumes cards). `Next Story Beat` counts `sourceDeckId` in `tableCards` to draw `Part Story` → `Commission` → `Major Incident` from the full decks (no `CLIMAX` or `filterTypeLabel` filtering anywhere) and disables after 4 incidents. But & Therefore chain presets (`story-chain`, `but-then-therefore`) match `BUT` and `Therefore` by shared `typeLabel` family; single `core-story-card`/`but-card`/`therefore-card` presets allow manual mixing. `Character Loadout` returns 5 cards ordered `Weapon, Ability, +2, +1, −1` placed face down. On load, `playtest-table.tsx` refreshes placed `03-major-incident` cards' text from current CSV rows (preserving position and face-down state). Keep card prose free of standalone `\bor\b` and avoid placing CSS changes without updating `getCardSize` in `lib/board-layout.ts` (cards use `0.716` ratio, `clamp(204px, 17.2vw, 248px)` desktop width).
 - **Placement semantics:** drawing or choosing Add character stages a pending placement. Mutations to `drawPiles` or board items happen only when placed on the board; cancelling placement must leave them unchanged.
 - **Documentation:** update `readme.md` whenever controls, deck composition, setup commands, or file paths change. Stage procedures and draw/check rules for the five Main Stage Lore decks live in [STAGE_GUIDE.md](STAGE_GUIDE.md) — keep rule text in that guide (or a rulebook), not in Stage Lore card CSVs. Keep the twelve-stage design files clearly labelled as legacy v2.0 references unless the user asks to redesign that model.
 
@@ -91,3 +100,4 @@ When the user asks you to commit, **commit by logical groups (topics) and give e
 - **Markdown changes:** verify all relative links and heading anchors resolve, code fences and pipe tables are well-formed, referenced file paths exist, and counts match the code/CSV data. Render with a GFM parser when available.
 - Report clearly which checks passed and which tests the user still needs to run on their device.
 - **Last step before final answer:** run the Mandatory end-of-response link check (Section 3). Rebuild a fresh tunnel/server automatically if the public link is down, and only paste URLs that returned two HTTP `200`s just now.
+- **Final line of every response:** append the live message timestamp per the Mandatory end-of-message timestamp rule (Section 3).

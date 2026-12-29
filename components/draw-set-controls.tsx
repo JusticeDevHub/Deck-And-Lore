@@ -2,94 +2,25 @@
 
 import { Layers2, Minus, Plus, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { Deck } from "@/lib/csv";
-import { ATTRIBUTE_TALENTS_DECK_ID, canDrawCharacterAttributes } from "@/lib/character-attributes";
+import type { Deck, TableCard } from "@/lib/csv";
+import { canPlanTopOfDeckDraw, presetsForDecks } from "@/lib/draw-presets";
 
 const MAX_SETS = 4;
-
-const DRAW_SET_PRESETS = [
-  {
-    id: "story1-world-test",
-    label: "STORY 1 TEST",
-    title: "Setting + Culture + Incident",
-    description: "Draw one Setting, one Culture & Tension, and one Incident card together to build a Story 1 opening.",
-    deckIds: ["test-story1-setting", "test-story1-culture", "test-story1-incident"],
-    singleSet: true,
-  },
-  {
-    id: "complete-story-sentence",
-    label: "COMPLETE STORY SENTENCE",
-    title: "Task + Mythic + Source + Purpose + Price",
-    description: "Read five fragments together to generate an action, target, source, purpose, and independent cost.",
-    deckIds: [
-      "25-story-seed-task",
-      "26-story-seed-mythic",
-      "31-story-source",
-      "32-story-purpose",
-      "33-story-price",
-    ],
-    singleSet: true,
-  },
-  {
-    id: "apparent-quest",
-    label: "APPARENT QUEST",
-    title: "Task + Mythic + Source + Purpose",
-    description: "Generate the opening sentence without its Price. Discover the Price later during play.",
-    deckIds: [
-      "25-story-seed-task",
-      "26-story-seed-mythic",
-      "31-story-source",
-      "32-story-purpose",
-    ],
-    singleSet: true,
-  },
-  {
-    id: "story-opening",
-    label: "STORY OPENING",
-    title: "Task + Mythic + Source",
-    description: "Generate only the action, target, and source. Discover Purpose and Price during play.",
-    deckIds: [
-      "25-story-seed-task",
-      "26-story-seed-mythic",
-      "31-story-source",
-    ],
-    singleSet: true,
-  },
-  {
-    id: "character-bond",
-    label: "CHARACTER BOND",
-    title: "Relationship + History",
-    description: "Generate two parts of a relationship in reading order.",
-    deckIds: ["21-relationship", "22-history"],
-  },
-  {
-    id: "ordinary-situation",
-    label: "ORDINARY SITUATION",
-    title: "Event + Focus",
-    description: "What happens? What is involved or affected?",
-    deckIds: ["18-oracle-event", "19-oracle-focus"],
-  },
-  {
-    id: "important-encounter",
-    label: "IMPORTANT ENCOUNTER",
-    title: "Event + Focus + Twist",
-    description: "Add how or under what circumstances the event happens.",
-    deckIds: ["18-oracle-event", "19-oracle-focus", "20-oracle-twist"],
-  },
-];
 
 export function DrawSetControls({
   decks,
   drawPiles,
-  onDraw,
-  onDrawCharacterAttributes,
+  tableCards,
+  onSelectPreset,
+  onDrawCustomSet,
   disabled = false,
   inline = false,
 }: {
   decks: Deck[];
   drawPiles: Record<string, string[]>;
-  onDraw: (deckIds: string[], amount: number) => void;
-  onDrawCharacterAttributes: () => void;
+  tableCards: TableCard[];
+  onSelectPreset: (presetId: string, amount: number) => void;
+  onDrawCustomSet: (deckIds: string[], amount: number) => void;
   disabled?: boolean;
   inline?: boolean;
 }) {
@@ -97,11 +28,8 @@ export function DrawSetControls({
   const [amount, setAmount] = useState(1);
   const [selectedDeckIds, setSelectedDeckIds] = useState<string[]>([]);
   const rootRef = useRef<HTMLDivElement>(null);
-  const presets = DRAW_SET_PRESETS.filter((preset) =>
-    preset.deckIds.every((deckId) => decks.some((deck) => deck.id === deckId)),
-  );
-  const attributeDeck = decks.find((deck) => deck.id === ATTRIBUTE_TALENTS_DECK_ID);
-  const canDrawAttributes = canDrawCharacterAttributes(attributeDeck, drawPiles[attributeDeck?.id ?? ""] ?? []);
+  const presets = presetsForDecks(decks);
+  const context = { decks, drawPiles, tableCards };
 
   useEffect(() => {
     if (!open || inline) return;
@@ -121,17 +49,6 @@ export function DrawSetControls({
     };
   }, [open, inline]);
 
-  function canDraw(deckIds: string[], setAmount = amount) {
-    return deckIds.every((deckId) => (drawPiles[deckId]?.length ?? 0) >= setAmount);
-  }
-
-  function draw(deckIds: string[], singleSet = false) {
-    const setAmount = singleSet ? 1 : amount;
-    if (!canDraw(deckIds, setAmount)) return;
-    setOpen(false);
-    onDraw(deckIds, setAmount);
-  }
-
   function toggleDeck(deckId: string) {
     setSelectedDeckIds((current) =>
       current.includes(deckId)
@@ -141,11 +58,11 @@ export function DrawSetControls({
   }
 
   const customCardCount = selectedDeckIds.length * amount;
-  const canDrawCustom = selectedDeckIds.length >= 2 && canDraw(selectedDeckIds);
+  const canDrawCustom = selectedDeckIds.length >= 2 && canPlanTopOfDeckDraw(context, selectedDeckIds, amount);
 
   const panelBody = (
 <>
-          <p className="draw-set-intro">Draw cards in reading order. Story presets draw one set; other presets and custom draws use the selected set count.</p>
+          <p className="draw-set-intro">Draw cards in reading order. Character and story presets draw one set; other presets and custom draws use the selected set count.</p>
 
           <div className="draw-set-amount">
             <span>SETS PER DRAW</span>
@@ -160,47 +77,32 @@ export function DrawSetControls({
             </div>
           </div>
 
-          {(presets.length > 0 || attributeDeck) && (
+          {presets.length > 0 && (
             <div className="draw-set-options">
-              {attributeDeck && (
-                <button
-                  className="draw-set-option"
-                  type="button"
-                  data-preset="character-attributes"
-                  disabled={disabled || !canDrawAttributes}
-                  onClick={() => {
-                    setOpen(false);
-                    onDrawCharacterAttributes();
-                  }}
-                >
-                  <span className="draw-set-option-heading">
-                    <span className="draw-set-option-label">CHARACTER ATTRIBUTES</span>
-                    <span className="draw-set-option-count">3 CARDS</span>
-                  </span>
-                  <strong>Random +2, +1, and −1</strong>
-                  <span>
-                    {canDrawAttributes
-                      ? "Three cards from three different attributes in +2, +1, −1 order. Removes them from Attribute Talents; −2 cards stay in the deck."
-                      : "Not enough +2, +1, and −1 cards remain in three distinct attributes. Return cards to the deck or reset the table."}
-                  </span>
-                </button>
-              )}
-              {presets.map((preset) => (
-                <button
-                  className="draw-set-option"
-                  type="button"
-                  key={preset.id}
-                  disabled={!canDraw(preset.deckIds, preset.singleSet ? 1 : amount)}
-                  onClick={() => draw(preset.deckIds, preset.singleSet)}
-                >
-                  <span className="draw-set-option-heading">
-                    <span className="draw-set-option-label">{preset.label}</span>
-                    <span className="draw-set-option-count">{preset.deckIds.length * (preset.singleSet ? 1 : amount)} CARDS</span>
-                  </span>
-                  <strong>{preset.title}</strong>
-                  <span>{preset.description}</span>
-                </button>
-              ))}
+              {presets.map((preset) => {
+                const effectiveAmount = preset.singleSet ? 1 : amount;
+                const available = preset.canPlan(context, effectiveAmount);
+                return (
+                  <button
+                    className="draw-set-option"
+                    type="button"
+                    data-preset={preset.id}
+                    key={preset.id}
+                    disabled={disabled || !available}
+                    onClick={() => {
+                      setOpen(false);
+                      onSelectPreset(preset.id, effectiveAmount);
+                    }}
+                  >
+                    <span className="draw-set-option-heading">
+                      <span className="draw-set-option-label">{preset.label}</span>
+                      <span className="draw-set-option-count">{preset.cardsPerSet * effectiveAmount} CARDS</span>
+                    </span>
+                    <strong>{preset.title}</strong>
+                    <span>{available ? preset.description : preset.unavailableDescription}</span>
+                  </button>
+                );
+              })}
             </div>
           )}
 
@@ -243,7 +145,10 @@ export function DrawSetControls({
               className="custom-draw-button"
               type="button"
               disabled={!canDrawCustom}
-              onClick={() => draw(selectedDeckIds)}
+              onClick={() => {
+                setOpen(false);
+                onDrawCustomSet(selectedDeckIds, amount);
+              }}
             >
               <Layers2 size={16} />
               {selectedDeckIds.length < 2

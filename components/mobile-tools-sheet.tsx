@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import type { Deck } from "@/lib/csv";
+import type { Deck, TableCard } from "@/lib/csv";
 import { MAX_GRID_SIZE, MIN_GRID_SIZE } from "@/lib/board-layout";
 import { CardSearch } from "@/components/card-search";
 import { DrawSetControls } from "@/components/draw-set-controls";
@@ -46,9 +46,10 @@ type MobileToolsSheetProps = {
   drawCardLabel: string;
   onFindCard: (deckId: string, cardId: string) => void;
   drawPiles: Record<string, string[]>;
+  tableCards: TableCard[];
   hasDrawSets: boolean;
-  onDrawSet: (deckIds: string[], amount: number) => void;
-  onDrawCharacterAttributes: () => void;
+  onSelectPreset: (presetId: string, amount: number) => void;
+  onDrawCustomSet: (deckIds: string[], amount: number) => void;
   onAddCharacter: () => void;
   placingDisabled: boolean;
   gridSize: number;
@@ -110,9 +111,10 @@ export function MobileToolsSheet({
   drawCardLabel,
   onFindCard,
   drawPiles,
+  tableCards,
   hasDrawSets,
-  onDrawSet,
-  onDrawCharacterAttributes,
+  onSelectPreset,
+  onDrawCustomSet,
   onAddCharacter,
   placingDisabled,
   gridSize,
@@ -245,7 +247,7 @@ export function MobileToolsSheet({
                   <label className="mobile-sheet-select-wrap">
                     <span className="mobile-sheet-field-label">Current deck · {drawPileLength} left</span>
                     <select
-                      aria-label="Sheet deck selector"
+                      suppressHydrationWarning                       aria-label="Sheet deck selector"
                       value={activeDeck?.id ?? ""}
                       onChange={(event) => handleSelectDeck(event.target.value)}
                       disabled={placingDisabled}
@@ -289,7 +291,7 @@ export function MobileToolsSheet({
                 <ActionRow
                   icon={<Search size={20} />}
                   title="Find card"
-                  subtitle="Search remaining cards and place face up"
+                  subtitle="Search remaining cards and place face down"
                   onClick={() => setView("search")}
                 />
                 {hasDrawSets && (
@@ -368,14 +370,15 @@ export function MobileToolsSheet({
               inline
               decks={decks}
               drawPiles={drawPiles}
+              tableCards={tableCards}
               disabled={placingDisabled}
-              onDraw={(deckIds, amount) => {
+              onSelectPreset={(presetId, amount) => {
                 onClose();
-                onDrawSet(deckIds, amount);
+                onSelectPreset(presetId, amount);
               }}
-              onDrawCharacterAttributes={() => {
+              onDrawCustomSet={(deckIds, amount) => {
                 onClose();
-                onDrawCharacterAttributes();
+                onDrawCustomSet(deckIds, amount);
               }}
             />
           )}
