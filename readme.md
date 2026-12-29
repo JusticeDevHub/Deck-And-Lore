@@ -1,6 +1,6 @@
 # Deck & Lore Playtest Table
 
-A browser-based tabletop card playtester for running and testing several card systems on a shared pan-and-zoom board. Decks are loaded from CSV files in the repository; nothing is uploaded through the browser.
+A browser-based tabletop card playtester with four independent game modes on a shared pan-and-zoom board: **Deck & Lore** (the new campaign mode and default on load), **Prototype 2** (the former main game), **Prototype 1** (the original enabled deck pool), and **Tarot & Poker**. Decks are loaded from CSV files in the repository; nothing is uploaded through the browser.
 
 ## Run locally
 
@@ -68,53 +68,74 @@ In ephemeral cloud sandboxes, background dev and tunnel processes can be killed 
 
 ## Games in the selector
 
-Use the **Game** selector in the top bar to switch between three independent games. Each game keeps its own saved board, draw-pile order, grid settings, and dock-minimised preference in browser `localStorage`. Switching games does not copy cards or progress between them.
+Use the **Game** selector in the top bar to switch between four independent games. Each game keeps its own saved board, draw-pile order, grid settings, and dock-minimised preference in browser `localStorage`. Switching games does not copy cards or progress between them.
 
 | Selector label | Purpose | Decks and cards | Internal game ID |
 |---|---|---|---|
-| **Deck & Lore** | Current main Story Sentence game (default on load) | 21 decks, 445 cards (core 12 + Stage Scripts + Experiments) | `deck-and-lore-main` |
-| **Prototype 1** | Previous combined playtest pool controlled by `data/decks.json` | 27 enabled decks, 515 enabled cards | `deck-and-lore` (kept for saved-table compatibility) |
+| **Deck & Lore** | New campaign-mode game (default on load) | 10 decks, 288 cards (3 Character Development + 7 campaign-only decks) | `deck-and-lore-campaign` |
+| **Prototype 2** | Former main game (Story Sentence, Stage Scripts, Motives, Experiments) | 22 decks, 470 cards | `deck-and-lore-main` (ID and storage key unchanged from old Main) |
+| **Prototype 1** | Original combined playtest pool controlled by `data/decks.json` | Enabled decks listed in `data/decks.json` | `deck-and-lore` (storage key `deck-and-lore-playtest-v3`) |
 | **Tarot & Poker** | Standard Tarot and poker decks for standalone draws | 2 decks, 130 cards | `tarot-and-poker` |
 
-> **Developer note:** Prototype 1 intentionally keeps the internal ID `deck-and-lore` and storage key `deck-and-lore-playtest-v3` so existing browser-saved tables stay attached to it. Do not rename game IDs casually.
+> **Developer note:** Prototype 1 intentionally keeps the internal ID `deck-and-lore` and storage key `deck-and-lore-playtest-v3`, and Prototype 2 keeps `deck-and-lore-main`, so existing browser-saved tables stay attached. Do not rename game IDs casually.
 
-## Main Deck & Lore deck list
+## Deck & Lore (campaign) deck list
 
-The main **Deck & Lore** game loads 21 decks and 445 cards from its manifest defined explicitly in `MAIN_DECK_SPECS` in `lib/games.ts`, independent of `data/decks.json`. The core set is 12 decks (265 cards); five Main-only **Stage Scripts** decks (20 cards each) and four Main-only **Experiments** decks (20 cards each) extend it. See [STAGE_GUIDE.md](STAGE_GUIDE.md) for the five-part stage rules.
+The default **Deck & Lore** game (`deck-and-lore-campaign`) loads 10 decks (288 cards) from `CAMPAIGN_DECK_SPECS` in `lib/games.ts`. Three Character Development decks load shared CSVs from `data/decks/`; seven `campaignOnly: true` entries load CSVs from `data/campaign-decks/` so they never leak into Prototype 1 or Prototype 2.
 
-| Group | Deck label in Main | Source CSV | Cards |
+| Group | Deck label | Source CSV | Cards | Card content |
+|---|---|---|---:|---|
+| Character Development | Attribute Talents | `data/decks/30-attribute-talents.csv` | 20 | `+2`, `+1`, `−1`, `−2` per attribute |
+| Character Development | Weapons | `data/decks/34-attribute-weapons.csv` | 30 | Attribute weapons with flavour text |
+| Character Development | Abilities | `data/decks/35-abilities.csv` | 30 | Attribute abilities |
+| Story Beats | Part Story | `data/campaign-decks/01-part-story.csv` | 20 | Pure scene + character description + NPC dialogue setting the scene and asking the heroes' names and strengths; ends with an NPC mission hand-off |
+| Story Beats | Commissions | `data/campaign-decks/02-mission-weird.csv` | 30 | Pure spoken task statements (`typeLabel` `COMMISSION`), placed like any normal card |
+| Story Beats | Major Incident | `data/campaign-decks/03-major-incident.csv` | 20 | All 20 `typeLabel` `INCIDENT`: personal-stake hooks that strike the heroes directly and give a reason to take part in a bigger journey; no mechanics text |
+| Resources | Supplies | `data/campaign-decks/04-supplies.csv` | 48 | Plain normal cards (`0`–`5`, 8 of each) with zero custom counter logic |
+| But & Therefore | Core Story | `data/campaign-decks/05-core-story.csv` | 30 | Short goal clauses (`typeLabel` `CORE`) |
+| But & Therefore | BUT | `data/campaign-decks/06-but.csv` | 30 | Obstacle clauses tagged by family (`BEAST`, `LAW`, `SEAL`, `RIVAL`, `OATH`, `TIME` — 5 each) |
+| But & Therefore | Therefore | `data/campaign-decks/07-therefore.csv` | 30 | Action clauses tagged by the same six families (5 each) for family-matched chains |
+
+All cards in this game place **face down**; tap a placed card to flip it manually.
+
+## Prototype 2 (former Main) deck list
+
+Prototype 2 (`deck-and-lore-main`) loads 22 decks (470 cards) from `MAIN_DECK_SPECS` in `lib/games.ts`, independent of `data/decks.json`. `mainOnly: true` entries load from `data/main-decks/`. See [STAGE_GUIDE.md](STAGE_GUIDE.md) for its five-part stage rules (Sealed Sentence with `Purpose` in slot 1 and Motives).
+
+| Group | Deck label in Prototype 2 | Source CSV | Cards |
 |---|---|---|---:|
+| Story | Purpose | `data/main-decks/32-story-purpose.csv` (`mainOnly`) | 20 |
 | Story | Task | `data/decks/25-story-seed-task.csv` | 20 |
 | Story | Mythic | `data/decks/26-story-seed-mythic.csv` | 20 |
 | Story | Source | `data/decks/31-story-source.csv` | 20 |
-| Story | Purpose | `data/decks/32-story-purpose.csv` | 20 |
 | Story | Price | `data/decks/33-story-price.csv` | 20 |
 | Road | Road Scenario | `data/main-decks/road-scenarios.csv` | 40 |
 | Attributes | Attribute | `data/decks/36-story-attributes.csv` | 5 |
 | Attributes | Attribute Talents | `data/decks/30-attribute-talents.csv` | 20 |
+| Motives | Motive | `data/main-decks/motives.csv` (`mainOnly`) | 25 |
 | Weapons & Abilities | Weapons | `data/decks/34-attribute-weapons.csv` | 30 |
 | Weapons & Abilities | Abilities | `data/decks/35-abilities.csv` | 30 |
 | Oracle | Event | `data/decks/18-oracle-event.csv` | 20 |
 | Oracle | Focus | `data/decks/19-oracle-focus.csv` | 20 |
 
-Additional Main-only groups:
+Additional Prototype 2-only groups (all `data/main-decks/`, 20 cards each unless noted):
 
-| Group | Deck label in Main | Source CSV | Cards |
-|---|---|---|---:|
-| Stage Scripts | Part 1: The Call | `data/main-decks/part-1-call.csv` | 20 |
-| Stage Scripts | Part 2: Mythic & Master | `data/main-decks/part-2-mythic.csv` | 20 |
-| Stage Scripts | Part 3: The Villain | `data/main-decks/part-3-villain.csv` | 20 |
-| Stage Scripts | Part 4: The Climax | `data/main-decks/part-4-climax.csv` | 20 |
-| Stage Scripts | Part 5: The Price | `data/main-decks/part-5-price.csv` | 20 |
-| Experiments | Experiment: Setting & Culture | `data/main-decks/experiment-setting-culture.csv` | 20 |
-| Experiments | Test 1A: Setting | `data/main-decks/test-story1-setting.csv` | 20 |
-| Experiments | Test 1B: Culture & Tension | `data/main-decks/test-story1-culture.csv` | 20 |
-| Experiments | Test 1C: Incident | `data/main-decks/test-story1-incident.csv` | 20 |
+| Group | Deck label | Source CSV |
+|---|---|---|
+| Stage Scripts | Part 1: The Call | `part-1-call.csv` |
+| Stage Scripts | Part 2: Mythic & Master | `part-2-mythic.csv` |
+| Stage Scripts | Part 3: The Villain | `part-3-villain.csv` |
+| Stage Scripts | Part 4: The Climax | `part-4-climax.csv` |
+| Stage Scripts | Part 5: The Price | `part-5-price.csv` |
+| Experiments | Experiment: Setting & Culture | `experiment-setting-culture.csv` |
+| Experiments | Test 1A: Setting | `test-story1-setting.csv` |
+| Experiments | Test 1B: Culture & Tension | `test-story1-culture.csv` |
+| Experiments | Test 1C: Incident | `test-story1-incident.csv` |
 
-Notes on shared CSVs and names:
+Notes:
 
-- Some source CSVs are shared with Prototype 1 under a different display label: Main **Weapons** is called **Attribute Weapons** in Prototype 1, and Main **Attribute** is called **Story Attributes** in Prototype 1.
-- **Road Scenario (40)** lives in `data/main-decks/` so it does not appear inside Prototype 1. Its first 20 cards are the existing Road Scenes copied verbatim, followed by 20 new matching scenarios.
+- Prototype 2's `Purpose` cards carry flavour (`LORE` + `Question`) below the pure fragment, and draw sets list `Purpose` first. Original fragment CSVs in `data/decks/32-story-purpose.csv` are unchanged.
+- `test-story1-incident.csv` links Incidents and Threads back to revealed `Purpose` questions.
 - Card placement order in multi-card draws follows reading order (left to right, wrapping onto additional rows when the viewport is narrow).
 
 ## Controls and board interaction
@@ -138,24 +159,25 @@ Drawing is a two-step interaction so cards land where you want them:
 
 ### Draw sets
 
-The **Draw set** button opens multi-deck presets and a custom set builder. **Only presets whose required decks exist in the active game are shown.**
+The **Draw set** button (or mobile **Tools → Draw sets**) opens multi-deck presets and a custom set builder. All presets live in one pure registry (`DRAW_PRESETS` in `lib/draw-presets.ts`) and appear only when their `requiredDeckIds` exist in the active game. **Every preset places cards face down.** Cancelling placement (Esc or right-click) leaves draw piles untouched.
 
-| Preset | What it draws | Main | Prototype 1 |
-|---|---|---|---|
-| **Character Attributes** | One random `+2`, one random `+1`, and one random `−1` card from **Attribute Talents**, each with a different attribute. `−2` cards are never drawn. Consumes the 3 cards when placed. | Yes | Yes |
-| **Complete Story Sentence** | One card each from Task, Mythic, Source, Purpose, Price (5 cards). | Yes | Yes |
-| **Apparent Quest** | Task, Mythic, Source, Purpose—omits Price to discover later (4 cards). | Yes | Yes |
-| **Story Opening** | Task, Mythic, Source (3 cards). | Yes | Yes |
-| **Story 1 Test** | One `Test 1A: Setting`, one `Test 1B: Culture & Tension`, and one `Test 1C: Incident` card (3 cards, one set per click). | Yes | No (Experiment decks absent) |
-| **Ordinary Situation** | Event + Focus (2 cards). | Yes | Yes |
-| **Character Bond** | Relationship + History (2 cards). | No (decks absent) | Yes |
-| **Important Encounter** | Event + Focus + Twist (3 cards). | No (Twist absent) | Yes |
+| Preset | What it draws | Games where shown |
+|---|---|---|
+| **Story Chain** | One `Core Story` clause plus a random `BUT` and a `Therefore` from the same family per set (`perSet` 3 rows) | Deck & Lore |
+| **BUT → THEREFORE** | One random `BUT` plus a matching-family `Therefore` pair to extend a chain (avoids repeating the last `BUT` family on the table where possible) | Deck & Lore |
+| **Core Story / BUT / Therefore** | Single card from each of the three `But & Therefore` decks for free mixing | Deck & Lore |
+| **Next Story Beat** | Next card of a 4-Part loop counted from placed `tableCards`: `Part Story` → `Commission` → `Major Incident` from full decks, stopping after 4 Incidents | Deck & Lore |
+| **Part Story / Commission / Major Incident / Supplies** | Single card from that deck (`Major Incident` draws from all 20 cards with no type filter) | Deck & Lore |
+| **Character Loadout** | 5 cards ordered `Weapon, Ability, +2, +1, −1` (Weapon from drawn `+2` card's listed weapons, Ability from drawn `+1` card's listed abilities; `+2`/`+1`/`−1` from three distinct attributes). Always face down. | Deck & Lore, Prototype 2 |
+| **Character Attributes** | 3 Talents (`+2`, `+1`, `−1`) from three distinct attributes (`−2` cards stay in deck) | Deck & Lore, Prototype 2 |
+| **Hero Motive / Story 1 Test** | One `Motive` card / one card each from `Test 1A`, `Test 1B`, `Test 1C` | Prototype 2 |
+| **Complete Story Sentence / Apparent Quest** | Five cards `Purpose + Task + Mythic + Source + Price` (`Purpose` first in placement order) / four cards without `Price` | Prototype 2 |
+| **Story Opening / Ordinary Situation** | `Task + Mythic + Source` / `Event + Focus` | Prototype 2 |
 
 Additional rules:
 
-- Story Sentence presets and **Character Attributes** always draw **one set per click**. The **Sets per draw** stepper (1–4) applies to the other presets and custom sets.
-- **Character Attributes** consumes cards from the Attribute Talents draw pile. After five sets are placed without returning cards, all `+2`, `+1`, and `−1` cards are gone and only five `−2` cards remain; the preset then disables until cards are returned to the deck or the table is reset. Cancelling placement never removes cards.
-- The custom set builder lets you pick **two or more decks** in any order and draws one or more sets from that selection.
+- **Character Attributes** disables once fewer than three distinct attributes have `+2`/`+1`/`−1` cards left in their draw pile; **Character Loadout** disables when matching weapon or ability pools or attribute pools are exhausted. Buttons explain why in their unavailable description.
+- The custom set builder lets you pick **two or more decks** in any order and draws one or more sets from that selection (`Sets per draw` stepper 1–4 applies where presets are not single-set).
 
 ### Find card
 
@@ -179,7 +201,7 @@ Remove a token from the table with its small `×` button.
 
 **Board settings** (grid icon) toggles grid visibility, changes cell size from **20 to 200 px**, and toggles grid snapping. Snapping is enabled by default and applies when cards are placed, when character placement points are chosen, and when cards or tokens are dragged—even while the grid is hidden. Grid settings are saved per game and retained on **Reset**.
 
-## Deck systems in the main game
+## Deck systems in Prototype 2
 
 ### Story Sentence (five 20-card decks)
 
@@ -197,7 +219,7 @@ Example:
 
 > The group must destroy the **Rune** of the Dying God to restore the balance, but someone must confess a buried truth.
 
-On the board, face-up Story Sentence cards display **only their `front` sentence fragment** as the card heading so they can be read straight through; the CSV `name` values are unchanged.
+On the board, face-up Story Sentence cards display their fragment (`cardParagraphs(front)[0]`) as the card heading, with any extra paragraphs below as normal body text — so Prototype 2's flavoured `Purpose` `LORE` / `Question` paragraphs render cleanly below the fragment and shared plain CSVs stay unchanged.
 
 A drawn sentence is an **apparent quest**, not a fixed ending. Play reveals the Mythic's true nature, the Source's relationship to it, whether the Purpose is possible or desirable, how the Price applies, and whether to complete or change the Task. Missing fragments from **Story Opening** or **Apparent Quest** can be drawn later as they emerge.
 
@@ -267,16 +289,14 @@ A card's face-down state shows only the shared card back and never its front tex
    - `name`: optional display-name override.
 3. Every key in `data/decks.json` must correspond to an existing CSV in `data/decks/`—the app fails fast at startup/build if a configured file is missing.
 
-### For the main Deck & Lore game
+### For Deck & Lore (campaign) and Prototype 2
 
-Main loads only the entries listed in `MAIN_DECK_SPECS` in `lib/games.ts` (plus Tarot & Poker as a separate game). To add or replace a Main deck:
+Both games use explicit manifests in `lib/games.ts` rather than `data/decks.json`:
 
-- Put a Main-only CSV in `data/main-decks/` (so it is not automatically pulled into Prototype 1) or point to a shared CSV in `data/decks/`, and add a `MainDeckSpec` entry with its `fileName`, display `name`, and `group`.
-- **Keep deck IDs stable when presets depend on them.** A deck's ID is its CSV filename without `.csv` (loaded via `loadDeck`). Presets and rules reference IDs directly:
-  - Story Sentence presets: `25-story-seed-task`, `26-story-seed-mythic`, `31-story-source`, `32-story-purpose`, `33-story-price`.
-  - Character Attributes preset: `30-attribute-talents`.
-  - Ordinary Situation: `18-oracle-event` and `19-oracle-focus`.
-  - Character Bond / Important Encounter also require `21-relationship` + `22-history` and `20-oracle-twist` respectively.
+- **Prototype 2:** `MAIN_DECK_SPECS`. Use `mainOnly: true` for CSVs in `data/main-decks/` or omit it to share CSVs from `data/decks/`.
+- **Deck & Lore (campaign):** `CAMPAIGN_DECK_SPECS`. Put campaign CSVs in `data/campaign-decks/` with `campaignOnly: true` so they are never auto-loaded into Prototype 1 or Prototype 2.
+
+**Keep deck IDs stable when presets depend on them.** A deck's ID is its CSV filename without `.csv` (loaded via `loadDeck`). Presets in `lib/draw-presets.ts` reference IDs via `requiredDeckIds` (for example `01-part-story`, `02-mission-weird`, `03-major-incident`, `04-supplies`, `05-core-story`, `06-but`, `07-therefore`, `30-attribute-talents`, `34-attribute-weapons`, `35-abilities`). Add new presets directly to `DRAW_PRESETS` using `topOfDeckPreset(...)` or a pure `canPlan`/`plan` pair — do not hardcode preset buttons in components.
 
 ## Git and AI chat workflow
 
