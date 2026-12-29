@@ -99,8 +99,8 @@ button:disabled { cursor: not-allowed; }
 .play-card {
   position: absolute;
   z-index: 3;
-  width: clamp(148px, 14vw, 196px);
-  aspect-ratio: .69;
+  width: clamp(204px, 17.2vw, 248px);
+  aspect-ratio: .716;
   pointer-events: auto;
   touch-action: none;
   user-select: none;
@@ -198,7 +198,7 @@ button:disabled { cursor: not-allowed; }
   display: flex;
   height: 100%;
   flex-direction: column;
-  padding: 11px;
+  padding: 9px 9px 8px;
 }
 
 .card-topline, .card-actions {
@@ -206,13 +206,13 @@ button:disabled { cursor: not-allowed; }
   align-items: center;
   justify-content: space-between;
 }
-.card-topline { min-height: 19px; }
+.card-topline { min-height: 15px; }
 .card-type, .card-bottomline, .dock-label, .brand-tag, .save-status, .card-total, .count-caption {
   font-family: var(--mono);
   letter-spacing: .11em;
 }
-.card-type { color: #929a8b; font-size: 7px; }
-.card-index { color: #8b9b80; font-size: 11px; }
+.card-type { color: #929a8b; font-size: 9px; }
+.card-index { color: #8b9b80; font-size: 10px; }
 .red-card .card-front-content { color: #934d48; }
 .red-card .card-index, .red-card .card-copy p { color: #ad625b; }
 
@@ -220,14 +220,14 @@ button:disabled { cursor: not-allowed; }
   display: flex;
   align-items: center;
   gap: 5px;
-  margin: 12px 0 8px;
+  margin: 3px 0 5px;
 }
-.card-ornament span { height: 1px; flex: 1; background: #dedacb; }
+.card-ornament span { height: 2px; flex: 1; background: #d9cfb5; }
 .card-ornament span:nth-child(2) {
-  width: 6px;
-  height: 6px;
-  flex: 0 0 6px;
-  border: 1px solid #a5ad94;
+  width: 4px;
+  height: 4px;
+  flex: 0 0 4px;
+  border: none;
   border-radius: 50%;
   background: transparent;
 }
@@ -241,10 +241,10 @@ button:disabled { cursor: not-allowed; }
   overflow: auto;
   touch-action: none;
   scrollbar-color: #82927d #e8e8dc;
-  scrollbar-width: auto;
+  scrollbar-width: thin;
 }
 .card-copy::-webkit-scrollbar {
-  width: 10px;
+  width: 6px;
 }
 .card-copy::-webkit-scrollbar-track {
   border-radius: 5px;
@@ -259,31 +259,34 @@ button:disabled { cursor: not-allowed; }
   background: #5d765f;
 }
 .card-copy h2 {
-  margin: 0 0 11px;
+  margin: 0 0 6px;
   color: inherit;
   font-family: var(--serif);
-  font-size: clamp(14px, 1.3vw, 18px);
+  font-size: 15px;
   line-height: 1.2;
   font-weight: 600;
 }
 .card-copy h2.sentence-fragment {
-  margin: 0;
-  font-size: clamp(15px, 1.4vw, 19px);
-  line-height: 1.35;
+  margin: 0 0 7px;
+  font-size: 16px;
+  line-height: 1.25;
+}
+.card-copy h2.sentence-fragment:last-child {
+  margin-bottom: 0;
 }
 .card-copy p {
-  margin: 0 0 9px;
+  margin: 0 0 5px;
   color: #69756a;
-  font-size: clamp(10px, .92vw, 12px);
-  line-height: 1.55;
+  font-size: 11.5px;
+  line-height: 1.3;
   white-space: pre-line;
 }
 .card-copy p:last-child { margin-bottom: 0; }
 .card-bottomline {
-  padding-top: 8px;
+  padding-top: 4px;
   border-top: 1px solid #e6e1d2;
   color: #9a9d8b;
-  font-size: 6px;
+  font-size: 7px;
 }
 
 .card-actions {
@@ -1255,7 +1258,7 @@ button, select, .board-topbar, .tool-dock, .placement-banner, .card-search-popov
   .character-label { font-size: 21px; }
   .character-remove { width: 23px; height: 23px; opacity: .9; }
   .board-hint { display: none; }
-  .play-card { width: clamp(136px, 42vw, 174px); }
+  .play-card { width: clamp(148px, 44vw, 172px); }
   .oracle-card .card-copy h2 { font-size: 20px; }
   .card-front-content { padding: 9px; }
   .card-copy h2 { font-size: 15px; }
@@ -1639,4 +1642,18 @@ button, select, .board-topbar, .tool-dock, .placement-banner, .card-search-popov
 
 @media (max-height: 540px) {
   .mobile-tools-sheet { max-height: calc(100dvh - 14px); }
+}
+
+
+@media (max-width: 800px) {
+  .card-front-content { padding: 8px; }
+  .card-topline { min-height: 13px; }
+  .card-type { font-size: 8px; }
+  .card-index { font-size: 9px; }
+  .card-ornament { margin: 2px 0 4px; }
+  .card-ornament span { height: 1px; }
+  .card-copy h2 { font-size: 13px; margin-bottom: 4px; }
+  .card-copy h2.sentence-fragment { font-size: 14px; margin-bottom: 5px; }
+  .card-copy p { font-size: 10px; line-height: 1.28; margin-bottom: 4px; }
+  .card-bottomline { padding-top: 3px; font-size: 6px; }
 }
